@@ -1,0 +1,60 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 2,540,047 rows x 38 numeric + 3 categorical features in 1s
+data=~/datasets/UNSW-NB15.parquet  meta=~/datasets/UNSW-NB15.meta.json  split=benign-loo  dropped=none
+numeric: ['dur', 'sbytes', 'dbytes', 'sttl', 'dttl', 'sloss', 'dloss', 'Sload', 'Dload', 'Spkts', 'Dpkts', 'swin', 'dwin', 'stcpb', 'dtcpb', 'smeansz', 'dmeansz', 'trans_depth', 'res_bdy_len', 'Sjit', 'Djit', 'Sintpkt', 'Dintpkt', 'tcprtt', 'synack', 'ackdat', 'is_sm_ips_ports', 'ct_state_ttl', 'ct_flw_http_mthd', 'is_ftp_login', 'ct_ftp_cmd', 'ct_srv_src', 'ct_srv_dst', 'ct_dst_ltm', 'ct_src_ltm', 'ct_src_dport_ltm', 'ct_dst_sport_ltm', 'ct_dst_src_ltm']
+categorical: ['proto', 'state', 'service']
+File split (cap=0.3): 341,832 test rows (17.1%)
+  Analysis                   file holdout: 1/4 files in test (25% of rows)
+  Backdoor                   file holdout: 1/4 files in test (16% of rows)
+  DoS                        file holdout: 1/4 files in test (7% of rows)
+  Exploits                   file holdout: 1/4 files in test (25% of rows)
+  Fuzzers                    file holdout: 1/4 files in test (22% of rows)
+  Generic                    file holdout: 1/4 files in test (29% of rows)
+  Normal                     file holdout: 1/4 files in test (16% of rows)
+  Reconnaissance             file holdout: 1/4 files in test (12% of rows)
+  Shellcode                  file holdout: 1/4 files in test (24% of rows)
+  Worms                      file holdout: 1/4 files in test (15% of rows)
+benign-loo: 4 folds; 0 smaller benign capture(s) always in train
+  fold 0: UNSW-NB15_1.csv  (533,389 benign rows, 30.5% of benign)
+  fold 1: UNSW-NB15_2.csv  (509,596 benign rows, 29.2% of benign)
+  fold 2: UNSW-NB15_3.csv  (427,243 benign rows, 24.5% of benign)
+  fold 3: UNSW-NB15_4.csv  (276,574 benign rows, 15.8% of benign)
+[binary] categorical levels (train / kept / share coded 'other'): proto 134/64/0.36%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=binary fold=0: 2 classes, train 1,401,353, test 598,647
+  RandomForest acc=0.9908  macroF1=0.9765  weightedF1=0.9908  benignR=0.9940  attackR=0.9645  fit=12s  top=[('sttl', 0.2409), ('ct_state_ttl', 0.2028), ('sbytes', 0.1371)]
+  XGBoost      acc=0.9887  macroF1=0.9713  weightedF1=0.9888  benignR=0.9922  attackR=0.9601  fit=2s  top=[('ct_state_ttl', 0.8007), ('sttl', 0.1001), ('is_sm_ips_ports', 0.0216)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 135/64/0.36%, state 16/16/0.00%, service 13/13/0.00%
+
+=== task=binary fold=1: 2 classes, train 1,425,146, test 574,854
+  RandomForest acc=0.9937  macroF1=0.9842  weightedF1=0.9937  benignR=0.9967  attackR=0.9703  fit=13s  top=[('sttl', 0.2464), ('ct_state_ttl', 0.211), ('sbytes', 0.1351)]
+  XGBoost      acc=0.9940  macroF1=0.9850  weightedF1=0.9940  benignR=0.9972  attackR=0.9690  fit=3s  top=[('ct_state_ttl', 0.4996), ('is_sm_ips_ports', 0.2389), ('sttl', 0.2099)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 135/64/0.36%, state 16/16/0.00%, service 13/13/0.00%
+
+=== task=binary fold=2: 2 classes, train 1,507,499, test 492,501
+  RandomForest acc=0.9875  macroF1=0.9733  weightedF1=0.9876  benignR=0.9893  attackR=0.9758  fit=12s  top=[('sttl', 0.267), ('ct_state_ttl', 0.17), ('sbytes', 0.1152)]
+  XGBoost      acc=0.9877  macroF1=0.9738  weightedF1=0.9878  benignR=0.9894  attackR=0.9765  fit=3s  top=[('sttl', 0.9205), ('ct_state_ttl', 0.0141), ('ct_dst_sport_ltm', 0.0098)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 135/64/0.36%, state 16/16/0.00%, service 13/13/0.00%
+
+=== task=binary fold=3: 2 classes, train 1,658,168, test 341,832
+  RandomForest acc=0.9898  macroF1=0.9835  weightedF1=0.9898  benignR=0.9939  attackR=0.9727  fit=15s  top=[('sttl', 0.231), ('ct_state_ttl', 0.2097), ('sbytes', 0.1138)]
+  XGBoost      acc=0.9898  macroF1=0.9834  weightedF1=0.9897  benignR=0.9945  attackR=0.9697  fit=3s  top=[('sttl', 0.4964), ('ct_state_ttl', 0.4291), ('ct_dst_sport_ltm', 0.0178)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     0       2    0.9908   0.9765   0.9908   0.9940   0.9645     12
+binary    XGBoost          0       2    0.9887   0.9713   0.9888   0.9922   0.9601      2
+binary    RandomForest     1       2    0.9937   0.9842   0.9937   0.9967   0.9703     13
+binary    XGBoost          1       2    0.9940   0.9850   0.9940   0.9972   0.9690      3
+binary    RandomForest     2       2    0.9875   0.9733   0.9876   0.9893   0.9758     12
+binary    XGBoost          2       2    0.9877   0.9738   0.9878   0.9894   0.9765      3
+binary    RandomForest     3       2    0.9898   0.9835   0.9898   0.9939   0.9727     15
+binary    XGBoost          3       2    0.9898   0.9834   0.9897   0.9945   0.9697      3
+
+benign-loo over folds (mean / min):
+  binary    RandomForest macroF1 0.9794 / 0.9733   benign recall 0.9935 / 0.9893 (worst: UNSW-NB15_3.csv)
+  binary    XGBoost      macroF1 0.9784 / 0.9713   benign recall 0.9933 / 0.9894 (worst: UNSW-NB15_3.csv)
+
+Per-class reports and baselines.json in ~/ciciot2023/results/loo_UNSW-NB15_s4

@@ -1,0 +1,45 @@
+  UNSW-NB15_1.csv: 700,001 rows
+  UNSW-NB15_2.csv: 700,001 rows
+  UNSW-NB15_3.csv: 700,001 rows
+  UNSW-NB15_4.csv: 440,044 rows
+  NOTE: label = attack_cat with whitespace stripped, blank -> Normal, Backdoors -> Backdoor; category = label
+
+== UNSW-NB15: 2,540,047 rows, 4 files, 0.13 GB, 78s
+   38 numeric features, 3 categorical, 6 id columns
+   is_attack (2): 0=2,218,764, 1=321,283
+   category  (10): Normal=2,218,764, Generic=215,481, Exploits=44,525, Fuzzers=24,246, DoS=16,353, Reconnaissance=13,987, Analysis=2,677, Backdoor=2,329, Shellcode=1,511, Worms=174
+   label     (10): Normal=2,218,764, Generic=215,481, Exploits=44,525, Fuzzers=24,246, DoS=16,353, Reconnaissance=13,987, Analysis=2,677, Backdoor=2,329, Shellcode=1,511, Worms=174
+
+== UNSW-NB15_trainset: 82,332 rows, 1 files, 0.00 GB, 1s
+   39 numeric features, 3 categorical, 1 id columns
+   is_attack (2): 1=45,332, 0=37,000
+   category  (10): Normal=37,000, Generic=18,871, Exploits=11,132, Fuzzers=6,062, DoS=4,089, Reconnaissance=3,496, Analysis=677, Backdoor=583, Shellcode=378, Worms=44
+   label     (10): Normal=37,000, Generic=18,871, Exploits=11,132, Fuzzers=6,062, DoS=4,089, Reconnaissance=3,496, Analysis=677, Backdoor=583, Shellcode=378, Worms=44
+
+== UNSW-NB15_testset: 175,341 rows, 1 files, 0.01 GB, 1s
+   39 numeric features, 3 categorical, 1 id columns
+   is_attack (2): 1=119,341, 0=56,000
+   category  (10): Normal=56,000, Generic=40,000, Exploits=33,393, Fuzzers=18,184, DoS=12,264, Reconnaissance=10,491, Analysis=2,000, Backdoor=1,746, Shellcode=1,133, Worms=130
+   label     (10): Normal=56,000, Generic=40,000, Exploits=33,393, Fuzzers=18,184, DoS=12,264, Reconnaissance=10,491, Analysis=2,000, Backdoor=1,746, Shellcode=1,133, Worms=130
+  NOTE: biflow_mqtt_bruteforce.csv: 2152 of 16696 flows have is_attack=0 -> labelled Normal
+  NOTE: biflow_scan_A.csv: 5786 of 25693 flows have is_attack=0 -> labelled Normal
+  NOTE: biflow_scan_sU.csv: 17230 of 39664 flows have is_attack=0 -> labelled Normal
+  NOTE: biflow_sparta.csv: 77202 of 91318 flows have is_attack=0 -> labelled Normal
+  NOTE: label from file name for is_attack=1 flows, Normal for is_attack=0 flows
+
+== MQTT-IoT-IDS2020_biflow: 259,379 rows, 5 files, 0.01 GB, 2s
+   26 numeric features, 1 categorical, 4 id columns
+   is_attack (2): 0=188,378, 1=71,001
+   category  (3): Benign=188,378, Scan=42,341, BruteForce=28,660
+   label     (5): Normal=188,378, Scan_sU=22,434, Scan_A=19,907, MQTT_BruteForce=14,544, Sparta_SSH_BruteForce=14,116
+  NOTE: uniflow_mqtt_bruteforce.csv: 4205 of 33079 flows have is_attack=0 -> labelled Normal
+  NOTE: uniflow_scan_A.csv: 11561 of 51358 flows have is_attack=0 -> labelled Normal
+  NOTE: uniflow_scan_sU.csv: 34409 of 56845 flows have is_attack=0 -> labelled Normal
+  NOTE: uniflow_sparta.csv: 154175 of 182407 flows have is_attack=0 -> labelled Normal
+  NOTE: label from file name for is_attack=1 flows, Normal for is_attack=0 flows
+
+== MQTT-IoT-IDS2020_uniflow: 495,525 rows, 5 files, 0.01 GB, 2s
+   13 numeric features, 1 categorical, 4 id columns
+   is_attack (2): 0=376,186, 1=119,339
+   category  (3): Benign=376,186, Scan=62,233, BruteForce=57,106
+   label     (5): Normal=376,186, Scan_A=39,797, MQTT_BruteForce=28,874, Sparta_SSH_BruteForce=28,232, Scan_sU=22,436

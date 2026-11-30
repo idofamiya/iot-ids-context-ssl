@@ -1,0 +1,64 @@
+sampled 360,536 of 71,370,443 flows; per label: Normal=9472, Reconnaissance_Service_Scan=50000, Reconnaissance_OS_Fingerprint=50000, Theft_Keylogging=1469, Theft_Data_Exfiltration=118, DoS_HTTP=29706, DoS_TCP=50000, DoS_UDP=50000, DDoS_HTTP=19771, DDoS_TCP=50000, DDoS_UDP=50000
+context: 86 features; read + context 258s
+train 285,542 / test 74,994 flows
+  DDoS_HTTP                      block split inside 1 file(s): last 20% of rows in test
+  DDoS_TCP                       file holdout: 5/21 files in test (23% of rows)
+  DDoS_UDP                       file holdout: 5/20 files in test (21% of rows)
+  DoS_HTTP                       block split inside 1 file(s): last 20% of rows in test
+  DoS_TCP                        file holdout: 3/14 files in test (25% of rows)
+  DoS_UDP                        file holdout: 4/19 files in test (21% of rows)
+  Normal                         file holdout: 17/72 files in test (20% of rows)
+  Reconnaissance_OS_Fingerprint  block split inside 1 file(s): last 20% of rows in test
+  Reconnaissance_Service_Scan    block split inside 2 file(s): last 20% of rows in test
+  Theft_Data_Exfiltration        block split inside 1 file(s): last 20% of rows in test
+  Theft_Keylogging               block split inside 1 file(s): last 20% of rows in test
+  mixed slice1  : test 0.355  benign 0.877  attack 0.352
+  mixed slice10 : test 0.711  benign 0.929  attack 0.709
+  mixed dst1    : test 0.111  benign 0.360  attack 0.110
+  mixed dst10   : test 0.271  benign 0.371  attack 0.270
+  mixed src1    : test 0.117  benign 0.038  attack 0.117
+  mixed src10   : test 0.218  benign 0.117  attack 0.219
+  binary   row    [none] macroF1=0.9891  benignR=0.9981  attackR=0.9997  1s
+  binary   slice1 [none] macroF1=0.9910  benignR=1.0000  attackR=0.9997  1s
+  binary   host1  [none] macroF1=0.9900  benignR=0.9981  attackR=0.9997  1s
+  binary   all1   [none] macroF1=0.9919  benignR=0.9962  attackR=0.9998  1s
+  binary   slice10[none] macroF1=0.9919  benignR=0.9981  attackR=0.9998  1s
+  binary   host10 [none] macroF1=0.9919  benignR=0.9981  attackR=0.9998  1s
+  binary   all10  [none] macroF1=0.9933  benignR=0.9981  attackR=0.9998  1s
+  binary   row    [sqrt] macroF1=0.9882  benignR=1.0000  attackR=0.9997  1s
+  binary   slice1 [sqrt] macroF1=0.9891  benignR=1.0000  attackR=0.9997  1s
+  binary   host1  [sqrt] macroF1=0.9882  benignR=1.0000  attackR=0.9997  1s
+  binary   all1   [sqrt] macroF1=0.9910  benignR=1.0000  attackR=0.9997  2s
+  binary   slice10[sqrt] macroF1=0.9910  benignR=1.0000  attackR=0.9997  1s
+  binary   host10 [sqrt] macroF1=0.9919  benignR=1.0000  attackR=0.9998  1s
+  binary   all10  [sqrt] macroF1=0.9933  benignR=1.0000  attackR=0.9998  2s
+  category row    [none] macroF1=0.8991  benignR=1.0000  attackR=0.9997  DoS->DDoS=0.1292 DDoS->DoS=0.2354  3s
+  category slice1 [none] macroF1=0.9514  benignR=0.9981  attackR=0.9998  DoS->DDoS=0.0728 DDoS->DoS=0.1158  4s
+  category host1  [none] macroF1=0.9595  benignR=0.9981  attackR=0.9997  DoS->DDoS=0.0479 DDoS->DoS=0.0890  4s
+  category all1   [none] macroF1=0.9583  benignR=0.9981  attackR=0.9998  DoS->DDoS=0.0635 DDoS->DoS=0.0816  5s
+  category slice10[none] macroF1=0.9121  benignR=0.9904  attackR=0.9998  DoS->DDoS=0.1216 DDoS->DoS=0.0899  4s
+  category host10 [none] macroF1=0.9571  benignR=0.9962  attackR=0.9998  DoS->DDoS=0.0611 DDoS->DoS=0.1151  4s
+  category all10  [none] macroF1=0.9660  benignR=0.9981  attackR=0.9998  DoS->DDoS=0.0916 DDoS->DoS=0.0327  8s
+  category row    [sqrt] macroF1=0.8913  benignR=1.0000  attackR=0.9997  DoS->DDoS=0.1350 DDoS->DoS=0.2283  3s
+  category slice1 [sqrt] macroF1=0.9429  benignR=0.9981  attackR=0.9997  DoS->DDoS=0.0807 DDoS->DoS=0.1315  4s
+  category host1  [sqrt] macroF1=0.9552  benignR=1.0000  attackR=0.9997  DoS->DDoS=0.0511 DDoS->DoS=0.0918  4s
+  category all1   [sqrt] macroF1=0.9540  benignR=1.0000  attackR=0.9997  DoS->DDoS=0.0667 DDoS->DoS=0.0834  5s
+  category slice10[sqrt] macroF1=0.9377  benignR=0.9942  attackR=0.9997  DoS->DDoS=0.1145 DDoS->DoS=0.0870  4s
+  category host10 [sqrt] macroF1=0.9477  benignR=1.0000  attackR=0.9998  DoS->DDoS=0.0628 DDoS->DoS=0.1237  4s
+  category all10  [sqrt] macroF1=0.9364  benignR=1.0000  attackR=0.9998  DoS->DDoS=0.0842 DDoS->DoS=0.0322  5s
+  label    row    [none] macroF1=0.7529  benignR=0.9981  attackR=0.9997  6s
+  label    slice1 [none] macroF1=0.8645  benignR=0.9962  attackR=0.9998  7s
+  label    host1  [none] macroF1=0.8460  benignR=1.0000  attackR=0.9997  9s
+  label    all1   [none] macroF1=0.8846  benignR=0.9981  attackR=0.9998  10s
+  label    slice10[none] macroF1=0.8717  benignR=0.9904  attackR=0.9998  7s
+  label    host10 [none] macroF1=0.8718  benignR=0.9981  attackR=0.9998  9s
+  label    all10  [none] macroF1=0.9060  benignR=0.9981  attackR=0.9998  10s
+  label    row    [sqrt] macroF1=0.7453  benignR=0.9981  attackR=0.9997  6s
+  label    slice1 [sqrt] macroF1=0.8685  benignR=0.9981  attackR=0.9997  7s
+  label    host1  [sqrt] macroF1=0.8585  benignR=1.0000  attackR=0.9996  9s
+  label    all1   [sqrt] macroF1=0.8893  benignR=1.0000  attackR=0.9997  10s
+  label    slice10[sqrt] macroF1=0.8448  benignR=0.9942  attackR=0.9997  7s
+  label    host10 [sqrt] macroF1=0.8734  benignR=1.0000  attackR=0.9998  8s
+  label    all10  [sqrt] macroF1=0.9071  benignR=0.9981  attackR=0.9998  9s
+
+mixed.json in ~/ciciot2023/results/trail_bot_s1  (454s)

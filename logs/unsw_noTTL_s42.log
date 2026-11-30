@@ -1,0 +1,44 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 2,540,047 rows x 35 numeric + 3 categorical features in 2s
+data=~/datasets/UNSW-NB15.parquet  meta=~/datasets/UNSW-NB15.meta.json  split=file  dropped=['sttl', 'dttl', 'ct_state_ttl']
+numeric: ['dur', 'sbytes', 'dbytes', 'sloss', 'dloss', 'Sload', 'Dload', 'Spkts', 'Dpkts', 'swin', 'dwin', 'stcpb', 'dtcpb', 'smeansz', 'dmeansz', 'trans_depth', 'res_bdy_len', 'Sjit', 'Djit', 'Sintpkt', 'Dintpkt', 'tcprtt', 'synack', 'ackdat', 'is_sm_ips_ports', 'ct_flw_http_mthd', 'is_ftp_login', 'ct_ftp_cmd', 'ct_srv_src', 'ct_srv_dst', 'ct_dst_ltm', 'ct_src_ltm', 'ct_src_dport_ltm', 'ct_dst_sport_ltm', 'ct_dst_src_ltm']
+categorical: ['proto', 'state', 'service']
+File split (cap=None): 683,729 test rows (34.2%)
+  Analysis                   file holdout: 1/4 files in test (25% of rows)
+  Backdoor                   file holdout: 1/4 files in test (29% of rows)
+  DoS                        file holdout: 2/4 files in test (37% of rows)
+  Exploits                   file holdout: 1/4 files in test (37% of rows)
+  Fuzzers                    file holdout: 1/4 files in test (38% of rows)
+  Generic                    file holdout: 3/4 files in test (71% of rows)
+  Normal                     file holdout: 1/4 files in test (31% of rows)
+  Reconnaissance             file holdout: 1/4 files in test (22% of rows)
+  Shellcode                  file holdout: 2/4 files in test (40% of rows)
+  Worms                      file holdout: 1/4 files in test (21% of rows)
+[binary] categorical levels (train / kept / share coded 'other'): proto 134/64/0.35%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=binary: 2 classes, train 1,316,271, test 683,729
+  RandomForest acc=0.9884  macroF1=0.9830  weightedF1=0.9884  benignR=0.9940  attackR=0.9686  fit=26s  top=[('sbytes', 0.2108), ('smeansz', 0.1674), ('Sload', 0.0756)]
+  XGBoost      acc=0.9872  macroF1=0.9813  weightedF1=0.9872  benignR=0.9929  attackR=0.9668  fit=3s  top=[('Dload', 0.2821), ('ackdat', 0.1743), ('sbytes', 0.122)]
+[category] categorical levels (train / kept / share coded 'other'): proto 134/64/0.35%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=category: 10 classes, train 1,316,271, test 683,729
+  RandomForest acc=0.9678  macroF1=0.4618  weightedF1=0.9678  benignR=0.9944  attackR=0.9651  fit=29s  top=[('sbytes', 0.2199), ('smeansz', 0.1438), ('Sload', 0.0739)]
+  XGBoost      acc=0.9675  macroF1=0.4705  weightedF1=0.9667  benignR=0.9926  attackR=0.9605  fit=17s  top=[('sbytes', 0.2263), ('proto', 0.1317), ('ackdat', 0.1114)]
+[label] categorical levels (train / kept / share coded 'other'): proto 134/64/0.35%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=label: 10 classes, train 1,316,271, test 683,729
+  RandomForest acc=0.9678  macroF1=0.4618  weightedF1=0.9678  benignR=0.9944  attackR=0.9651  fit=29s  top=[('sbytes', 0.2199), ('smeansz', 0.1438), ('Sload', 0.0739)]
+  XGBoost      acc=0.9675  macroF1=0.4705  weightedF1=0.9667  benignR=0.9926  attackR=0.9605  fit=21s  top=[('sbytes', 0.2263), ('proto', 0.1317), ('ackdat', 0.1114)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.9884   0.9830   0.9884   0.9940   0.9686     26
+binary    XGBoost          -       2    0.9872   0.9813   0.9872   0.9929   0.9668      3
+category  RandomForest     -      10    0.9678   0.4618   0.9678   0.9944   0.9651     29
+category  XGBoost          -      10    0.9675   0.4705   0.9667   0.9926   0.9605     17
+label     RandomForest     -      10    0.9678   0.4618   0.9678   0.9944   0.9651     29
+label     XGBoost          -      10    0.9675   0.4705   0.9667   0.9926   0.9605     21
+
+Per-class reports and baselines.json in ~/ciciot2023/results/unsw_noTTL_s42

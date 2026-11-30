@@ -1,0 +1,289 @@
+mode=loo seed=42 device=cuda (Quadro GP100) ssl=both methods=xgb,vote,linear,ft,scratch weights=sqrt,bal fractions=0.1,1.0
+
+W=100: 159,903 windows (10,000 benign in 4 captures, 34,293 attack test); read 17s
+  fold BenignTraffic.pcap.csv: train 122,302 windows (6,692 benign), test 37,601 (3,308 benign)
+    pretraining [fold] on 122,302 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.6258 (mask 0.8960, contrast 2.7298) 17s
+    pretrain[both] epoch 2/20 loss 3.1147 (mask 0.7206, contrast 2.3941) 34s
+    pretrain[both] epoch 3/20 loss 3.0179 (mask 0.7050, contrast 2.3129) 50s
+    pretrain[both] epoch 4/20 loss 2.9414 (mask 0.6970, contrast 2.2444) 67s
+    pretrain[both] epoch 5/20 loss 2.8861 (mask 0.6904, contrast 2.1958) 84s
+    pretrain[both] epoch 6/20 loss 2.8555 (mask 0.6852, contrast 2.1703) 100s
+    pretrain[both] epoch 7/20 loss 2.8319 (mask 0.6814, contrast 2.1506) 117s
+    pretrain[both] epoch 8/20 loss 2.8076 (mask 0.6778, contrast 2.1298) 134s
+    pretrain[both] epoch 9/20 loss 2.7923 (mask 0.6750, contrast 2.1173) 150s
+    pretrain[both] epoch 10/20 loss 2.7726 (mask 0.6724, contrast 2.1002) 167s
+    pretrain[both] epoch 11/20 loss 2.7614 (mask 0.6699, contrast 2.0914) 184s
+    pretrain[both] epoch 12/20 loss 2.7468 (mask 0.6679, contrast 2.0789) 200s
+    pretrain[both] epoch 13/20 loss 2.7393 (mask 0.6662, contrast 2.0731) 217s
+    pretrain[both] epoch 14/20 loss 2.7252 (mask 0.6644, contrast 2.0609) 233s
+    pretrain[both] epoch 15/20 loss 2.7129 (mask 0.6630, contrast 2.0499) 250s
+    pretrain[both] epoch 16/20 loss 2.7071 (mask 0.6620, contrast 2.0451) 267s
+    pretrain[both] epoch 17/20 loss 2.7027 (mask 0.6610, contrast 2.0417) 283s
+    pretrain[both] epoch 18/20 loss 2.6968 (mask 0.6605, contrast 2.0362) 300s
+    pretrain[both] epoch 19/20 loss 2.6913 (mask 0.6601, contrast 2.0312) 317s
+    pretrain[both] epoch 20/20 loss 2.6936 (mask 0.6600, contrast 2.0336) 333s
+    pretraining [trans] on 159,903 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.5532 (mask 0.8772, contrast 2.6760) 22s
+    pretrain[both] epoch 2/20 loss 3.0639 (mask 0.7163, contrast 2.3476) 44s
+    pretrain[both] epoch 3/20 loss 2.9446 (mask 0.7022, contrast 2.2424) 65s
+    pretrain[both] epoch 4/20 loss 2.8780 (mask 0.6929, contrast 2.1851) 87s
+    pretrain[both] epoch 5/20 loss 2.8369 (mask 0.6863, contrast 2.1506) 109s
+    pretrain[both] epoch 6/20 loss 2.8064 (mask 0.6812, contrast 2.1252) 131s
+    pretrain[both] epoch 7/20 loss 2.7868 (mask 0.6774, contrast 2.1094) 153s
+    pretrain[both] epoch 8/20 loss 2.7663 (mask 0.6739, contrast 2.0924) 175s
+    pretrain[both] epoch 9/20 loss 2.7495 (mask 0.6706, contrast 2.0789) 196s
+    pretrain[both] epoch 10/20 loss 2.7320 (mask 0.6676, contrast 2.0644) 218s
+    pretrain[both] epoch 11/20 loss 2.7178 (mask 0.6650, contrast 2.0528) 240s
+    pretrain[both] epoch 12/20 loss 2.7046 (mask 0.6622, contrast 2.0424) 262s
+    pretrain[both] epoch 13/20 loss 2.6906 (mask 0.6593, contrast 2.0314) 284s
+    pretrain[both] epoch 14/20 loss 2.6797 (mask 0.6570, contrast 2.0226) 306s
+    pretrain[both] epoch 15/20 loss 2.6703 (mask 0.6551, contrast 2.0152) 327s
+    pretrain[both] epoch 16/20 loss 2.6607 (mask 0.6535, contrast 2.0072) 349s
+    pretrain[both] epoch 17/20 loss 2.6532 (mask 0.6525, contrast 2.0008) 371s
+    pretrain[both] epoch 18/20 loss 2.6525 (mask 0.6517, contrast 2.0007) 393s
+    pretrain[both] epoch 19/20 loss 2.6469 (mask 0.6516, contrast 1.9953) 415s
+    pretrain[both] epoch 20/20 loss 2.6477 (mask 0.6513, contrast 1.9964) 437s
+    W=100 10% xgb          [sqrt] F1=0.7894 benR=0.4444 attR=0.9979 AUC=0.9913 benR@.99=0.7545 0s
+    W=100 10% vote         [sqrt] F1=0.9263 benR=0.8093 attR=0.9940 AUC=0.9946 benR@.99=0.8377 3s
+    W=100 10% linear-fold  [sqrt] F1=0.8239 benR=0.5251 attR=0.9964 AUC=0.7861 benR@.99=0.6572 7s
+    W=100 10% linear-trans [sqrt] F1=0.7434 benR=0.3603 attR=0.9971 AUC=0.7402 benR@.99=0.5311 7s
+    W=100 10% ft-fold      [sqrt] F1=0.7222 benR=0.3198 attR=0.9980 AUC=0.9803 benR@.99=0.7062 43s
+    W=100 10% ft-trans     [sqrt] F1=0.7116 benR=0.3017 attR=0.9981 AUC=0.9725 benR@.99=0.6536 44s
+    W=100 10% scratch      [sqrt] F1=0.7285 benR=0.3322 attR=0.9976 AUC=0.9070 benR@.99=0.6478 44s
+    W=100 10% xgb          [bal ] F1=0.7947 benR=0.4565 attR=0.9976 AUC=0.9913 benR@.99=0.7533 0s
+    W=100 10% vote         [bal ] F1=0.9234 benR=0.8498 attR=0.9878 AUC=0.9947 benR@.99=0.8413 3s
+    W=100 10% linear-fold  [bal ] F1=0.8437 benR=0.5813 attR=0.9946 AUC=0.8119 benR@.99=0.6787 3s
+    W=100 10% linear-trans [bal ] F1=0.7620 benR=0.3999 attR=0.9958 AUC=0.7548 benR@.99=0.5360 3s
+    W=100 10% ft-fold      [bal ] F1=0.7315 benR=0.3362 attR=0.9979 AUC=0.9416 benR@.99=0.6212 43s
+    W=100 10% ft-trans     [bal ] F1=0.7152 benR=0.3083 attR=0.9979 AUC=0.9555 benR@.99=0.5904 44s
+    W=100 10% scratch      [bal ] F1=0.7253 benR=0.3259 attR=0.9978 AUC=0.9029 benR@.99=0.5647 44s
+    W=100 100% xgb          [sqrt] F1=0.7460 benR=0.3570 attR=0.9991 AUC=0.9911 benR@.99=0.7636 2s
+    W=100 100% vote         [sqrt] F1=0.9281 benR=0.8244 attR=0.9928 AUC=0.9950 benR@.99=0.8386 8s
+    W=100 100% linear-fold  [sqrt] F1=0.8394 benR=0.5602 attR=0.9964 AUC=0.8089 benR@.99=0.6808 3s
+    W=100 100% linear-trans [sqrt] F1=0.7608 benR=0.3909 attR=0.9974 AUC=0.7810 benR@.99=0.5701 3s
+    W=100 100% ft-fold      [sqrt] F1=0.7131 benR=0.3032 attR=0.9984 AUC=0.9198 benR@.99=0.7267 171s
+    W=100 100% ft-trans     [sqrt] F1=0.7053 benR=0.2905 attR=0.9984 AUC=0.8309 benR@.99=0.5940 172s
+    W=100 100% scratch      [sqrt] F1=0.7212 benR=0.3183 attR=0.9979 AUC=0.9647 benR@.99=0.7896 172s
+    W=100 100% xgb          [bal ] F1=0.7611 benR=0.3857 attR=0.9988 AUC=0.9911 benR@.99=0.7724 2s
+    W=100 100% vote         [bal ] F1=0.9258 benR=0.9008 attR=0.9825 AUC=0.9951 benR@.99=0.8395 8s
+    W=100 100% linear-fold  [bal ] F1=0.8675 benR=0.6508 attR=0.9930 AUC=0.8391 benR@.99=0.6971 3s
+    W=100 100% linear-trans [bal ] F1=0.7887 benR=0.4553 attR=0.9953 AUC=0.7960 benR@.99=0.5629 3s
+    W=100 100% ft-fold      [bal ] F1=0.7190 benR=0.3141 attR=0.9981 AUC=0.9411 benR@.99=0.7479 171s
+    W=100 100% ft-trans     [bal ] F1=0.7130 benR=0.3035 attR=0.9983 AUC=0.8764 benR@.99=0.5611 171s
+    W=100 100% scratch      [bal ] F1=0.7204 benR=0.3183 attR=0.9976 AUC=0.9182 benR@.99=0.7503 172s
+  fold BenignTraffic1.pcap.csv: train 122,917 windows (7,307 benign), test 36,986 (2,693 benign)
+    pretraining [fold] on 122,917 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.6219 (mask 0.8972, contrast 2.7246) 17s
+    pretrain[both] epoch 2/20 loss 3.1109 (mask 0.7215, contrast 2.3894) 33s
+    pretrain[both] epoch 3/20 loss 3.0051 (mask 0.7062, contrast 2.2989) 50s
+    pretrain[both] epoch 4/20 loss 2.9288 (mask 0.6980, contrast 2.2308) 66s
+    pretrain[both] epoch 5/20 loss 2.8836 (mask 0.6917, contrast 2.1919) 82s
+    pretrain[both] epoch 6/20 loss 2.8499 (mask 0.6867, contrast 2.1633) 98s
+    pretrain[both] epoch 7/20 loss 2.8225 (mask 0.6826, contrast 2.1398) 113s
+    pretrain[both] epoch 8/20 loss 2.8029 (mask 0.6794, contrast 2.1235) 129s
+    pretrain[both] epoch 9/20 loss 2.7832 (mask 0.6766, contrast 2.1067) 145s
+    pretrain[both] epoch 10/20 loss 2.7697 (mask 0.6739, contrast 2.0958) 160s
+    pretrain[both] epoch 11/20 loss 2.7533 (mask 0.6715, contrast 2.0818) 176s
+    pretrain[both] epoch 12/20 loss 2.7402 (mask 0.6696, contrast 2.0706) 192s
+    pretrain[both] epoch 13/20 loss 2.7285 (mask 0.6677, contrast 2.0609) 207s
+    pretrain[both] epoch 14/20 loss 2.7179 (mask 0.6659, contrast 2.0519) 223s
+    pretrain[both] epoch 15/20 loss 2.7107 (mask 0.6646, contrast 2.0461) 239s
+    pretrain[both] epoch 16/20 loss 2.6998 (mask 0.6634, contrast 2.0364) 254s
+    pretrain[both] epoch 17/20 loss 2.6958 (mask 0.6627, contrast 2.0331) 270s
+    pretrain[both] epoch 18/20 loss 2.6891 (mask 0.6620, contrast 2.0271) 286s
+    pretrain[both] epoch 19/20 loss 2.6881 (mask 0.6617, contrast 2.0264) 302s
+    pretrain[both] epoch 20/20 loss 2.6858 (mask 0.6617, contrast 2.0241) 317s
+    pretraining [trans] on 159,903 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.5510 (mask 0.8761, contrast 2.6749) 20s
+    pretrain[both] epoch 2/20 loss 3.0663 (mask 0.7157, contrast 2.3506) 41s
+    pretrain[both] epoch 3/20 loss 2.9460 (mask 0.7012, contrast 2.2448) 61s
+    pretrain[both] epoch 4/20 loss 2.8808 (mask 0.6923, contrast 2.1885) 81s
+    pretrain[both] epoch 5/20 loss 2.8372 (mask 0.6857, contrast 2.1515) 102s
+    pretrain[both] epoch 6/20 loss 2.8068 (mask 0.6806, contrast 2.1262) 122s
+    pretrain[both] epoch 7/20 loss 2.7849 (mask 0.6765, contrast 2.1084) 142s
+    pretrain[both] epoch 8/20 loss 2.7653 (mask 0.6728, contrast 2.0924) 162s
+    pretrain[both] epoch 9/20 loss 2.7478 (mask 0.6697, contrast 2.0781) 183s
+    pretrain[both] epoch 10/20 loss 2.7310 (mask 0.6668, contrast 2.0643) 203s
+    pretrain[both] epoch 11/20 loss 2.7155 (mask 0.6639, contrast 2.0516) 223s
+    pretrain[both] epoch 12/20 loss 2.7028 (mask 0.6612, contrast 2.0416) 244s
+    pretrain[both] epoch 13/20 loss 2.6889 (mask 0.6586, contrast 2.0302) 264s
+    pretrain[both] epoch 14/20 loss 2.6783 (mask 0.6565, contrast 2.0218) 284s
+    pretrain[both] epoch 15/20 loss 2.6689 (mask 0.6545, contrast 2.0144) 304s
+    pretrain[both] epoch 16/20 loss 2.6589 (mask 0.6530, contrast 2.0059) 324s
+    pretrain[both] epoch 17/20 loss 2.6516 (mask 0.6520, contrast 1.9997) 344s
+    pretrain[both] epoch 18/20 loss 2.6508 (mask 0.6512, contrast 1.9996) 365s
+    pretrain[both] epoch 19/20 loss 2.6453 (mask 0.6510, contrast 1.9942) 385s
+    pretrain[both] epoch 20/20 loss 2.6461 (mask 0.6507, contrast 1.9954) 405s
+    W=100 10% xgb          [sqrt] F1=0.9773 benR=0.9777 attR=0.9950 AUC=0.9996 benR@.99=0.9985 0s
+    W=100 10% vote         [sqrt] F1=0.9286 benR=0.9937 attR=0.9770 AUC=0.9992 benR@.99=0.9866 2s
+    W=100 10% linear-fold  [sqrt] F1=0.9671 benR=0.9855 attR=0.9911 AUC=0.9993 benR@.99=0.9870 6s
+    W=100 10% linear-trans [sqrt] F1=0.9689 benR=0.9866 attR=0.9916 AUC=0.9993 benR@.99=0.9918 6s
+    W=100 10% ft-fold      [sqrt] F1=0.9794 benR=0.9799 attR=0.9955 AUC=0.9996 benR@.99=0.9974 43s
+    W=100 10% ft-trans     [sqrt] F1=0.9820 benR=0.9889 attR=0.9955 AUC=0.9997 benR@.99=0.9978 44s
+    W=100 10% scratch      [sqrt] F1=0.9799 benR=0.9829 attR=0.9954 AUC=0.9980 benR@.99=0.9900 44s
+    W=100 10% xgb          [bal ] F1=0.9769 benR=0.9859 attR=0.9942 AUC=0.9996 benR@.99=0.9981 0s
+    W=100 10% vote         [bal ] F1=0.9067 benR=0.9967 attR=0.9681 AUC=0.9992 benR@.99=0.9818 2s
+    W=100 10% linear-fold  [bal ] F1=0.9480 benR=0.9915 attR=0.9842 AUC=0.9991 benR@.99=0.9881 2s
+    W=100 10% linear-trans [bal ] F1=0.9529 benR=0.9941 attR=0.9856 AUC=0.9992 benR@.99=0.9900 2s
+    W=100 10% ft-fold      [bal ] F1=0.9801 benR=0.9933 attR=0.9946 AUC=0.9996 benR@.99=0.9989 43s
+    W=100 10% ft-trans     [bal ] F1=0.9826 benR=0.9933 attR=0.9953 AUC=0.9997 benR@.99=0.9985 44s
+    W=100 10% scratch      [bal ] F1=0.9768 benR=0.9747 attR=0.9951 AUC=0.9990 benR@.99=0.9881 44s
+    W=100 100% xgb          [sqrt] F1=0.9864 benR=0.9892 attR=0.9968 AUC=0.9999 benR@.99=0.9996 2s
+    W=100 100% vote         [sqrt] F1=0.9225 benR=0.9978 attR=0.9743 AUC=0.9994 benR@.99=0.9892 8s
+    W=100 100% linear-fold  [sqrt] F1=0.9692 benR=0.9866 attR=0.9917 AUC=0.9992 benR@.99=0.9889 2s
+    W=100 100% linear-trans [sqrt] F1=0.9723 benR=0.9896 attR=0.9924 AUC=0.9995 benR@.99=0.9937 2s
+    W=100 100% ft-fold      [sqrt] F1=0.9876 benR=0.9948 attR=0.9967 AUC=0.9999 benR@.99=0.9996 170s
+    W=100 100% ft-trans     [sqrt] F1=0.9890 benR=0.9955 attR=0.9971 AUC=0.9999 benR@.99=1.0000 171s
+    W=100 100% scratch      [sqrt] F1=0.9849 benR=0.9952 attR=0.9959 AUC=0.9999 benR@.99=0.9996 170s
+    W=100 100% xgb          [bal ] F1=0.9839 benR=0.9937 attR=0.9957 AUC=0.9999 benR@.99=0.9996 2s
+    W=100 100% vote         [bal ] F1=0.9057 benR=1.0000 attR=0.9674 AUC=0.9993 benR@.99=0.9866 8s
+    W=100 100% linear-fold  [bal ] F1=0.9486 benR=0.9952 attR=0.9840 AUC=0.9992 benR@.99=0.9915 2s
+    W=100 100% linear-trans [bal ] F1=0.9525 benR=0.9985 attR=0.9851 AUC=0.9994 benR@.99=0.9944 2s
+    W=100 100% ft-fold      [bal ] F1=0.9824 benR=0.9981 attR=0.9949 AUC=0.9999 benR@.99=0.9996 170s
+    W=100 100% ft-trans     [bal ] F1=0.9847 benR=0.9985 attR=0.9955 AUC=0.9999 benR@.99=0.9996 170s
+    W=100 100% scratch      [bal ] F1=0.9827 benR=0.9963 attR=0.9951 AUC=0.9998 benR@.99=0.9985 170s
+  fold BenignTraffic2.pcap.csv: train 122,799 windows (7,189 benign), test 37,104 (2,811 benign)
+    pretraining [fold] on 122,799 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.6196 (mask 0.8973, contrast 2.7224) 16s
+    pretrain[both] epoch 2/20 loss 3.1119 (mask 0.7218, contrast 2.3901) 31s
+    pretrain[both] epoch 3/20 loss 2.9982 (mask 0.7062, contrast 2.2920) 47s
+    pretrain[both] epoch 4/20 loss 2.9253 (mask 0.6981, contrast 2.2272) 62s
+    pretrain[both] epoch 5/20 loss 2.8788 (mask 0.6914, contrast 2.1875) 78s
+    pretrain[both] epoch 6/20 loss 2.8445 (mask 0.6865, contrast 2.1580) 93s
+    pretrain[both] epoch 7/20 loss 2.8174 (mask 0.6821, contrast 2.1352) 109s
+    pretrain[both] epoch 8/20 loss 2.7977 (mask 0.6789, contrast 2.1188) 124s
+    pretrain[both] epoch 9/20 loss 2.7814 (mask 0.6760, contrast 2.1054) 140s
+    pretrain[both] epoch 10/20 loss 2.7653 (mask 0.6733, contrast 2.0920) 155s
+    pretrain[both] epoch 11/20 loss 2.7543 (mask 0.6710, contrast 2.0833) 171s
+    pretrain[both] epoch 12/20 loss 2.7354 (mask 0.6689, contrast 2.0665) 186s
+    pretrain[both] epoch 13/20 loss 2.7260 (mask 0.6664, contrast 2.0596) 202s
+    pretrain[both] epoch 14/20 loss 2.7150 (mask 0.6647, contrast 2.0502) 218s
+    pretrain[both] epoch 15/20 loss 2.7061 (mask 0.6632, contrast 2.0429) 233s
+    pretrain[both] epoch 16/20 loss 2.6967 (mask 0.6618, contrast 2.0348) 249s
+    pretrain[both] epoch 17/20 loss 2.6900 (mask 0.6608, contrast 2.0292) 264s
+    pretrain[both] epoch 18/20 loss 2.6838 (mask 0.6602, contrast 2.0236) 280s
+    pretrain[both] epoch 19/20 loss 2.6824 (mask 0.6599, contrast 2.0225) 295s
+    pretrain[both] epoch 20/20 loss 2.6825 (mask 0.6599, contrast 2.0226) 311s
+    pretraining [trans] on 159,903 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.5512 (mask 0.8763, contrast 2.6749) 20s
+    pretrain[both] epoch 2/20 loss 3.0653 (mask 0.7155, contrast 2.3497) 40s
+    pretrain[both] epoch 3/20 loss 2.9462 (mask 0.7012, contrast 2.2450) 61s
+    pretrain[both] epoch 4/20 loss 2.8781 (mask 0.6919, contrast 2.1862) 81s
+    pretrain[both] epoch 5/20 loss 2.8354 (mask 0.6851, contrast 2.1503) 101s
+    pretrain[both] epoch 6/20 loss 2.8065 (mask 0.6803, contrast 2.1262) 122s
+    pretrain[both] epoch 7/20 loss 2.7843 (mask 0.6763, contrast 2.1079) 142s
+    pretrain[both] epoch 8/20 loss 2.7651 (mask 0.6729, contrast 2.0921) 162s
+    pretrain[both] epoch 9/20 loss 2.7482 (mask 0.6697, contrast 2.0785) 182s
+    pretrain[both] epoch 10/20 loss 2.7307 (mask 0.6668, contrast 2.0639) 203s
+    pretrain[both] epoch 11/20 loss 2.7158 (mask 0.6643, contrast 2.0515) 223s
+    pretrain[both] epoch 12/20 loss 2.7031 (mask 0.6618, contrast 2.0413) 243s
+    pretrain[both] epoch 13/20 loss 2.6884 (mask 0.6593, contrast 2.0291) 263s
+    pretrain[both] epoch 14/20 loss 2.6778 (mask 0.6572, contrast 2.0207) 283s
+    pretrain[both] epoch 15/20 loss 2.6690 (mask 0.6552, contrast 2.0137) 304s
+    pretrain[both] epoch 16/20 loss 2.6590 (mask 0.6538, contrast 2.0052) 324s
+    pretrain[both] epoch 17/20 loss 2.6516 (mask 0.6527, contrast 1.9989) 344s
+    pretrain[both] epoch 18/20 loss 2.6510 (mask 0.6520, contrast 1.9990) 364s
+    pretrain[both] epoch 19/20 loss 2.6451 (mask 0.6518, contrast 1.9933) 385s
+    pretrain[both] epoch 20/20 loss 2.6461 (mask 0.6515, contrast 1.9946) 405s
+    W=100 10% xgb          [sqrt] F1=0.9813 benR=0.9929 attR=0.9948 AUC=0.9998 benR@.99=0.9982 0s
+    W=100 10% vote         [sqrt] F1=0.9443 benR=0.9979 attR=0.9816 AUC=0.9994 benR@.99=0.9922 3s
+    W=100 10% linear-fold  [sqrt] F1=0.9709 benR=0.9865 attR=0.9920 AUC=0.9988 benR@.99=0.9868 6s
+    W=100 10% linear-trans [sqrt] F1=0.9714 benR=0.9922 attR=0.9916 AUC=0.9993 benR@.99=0.9936 6s
+    W=100 10% ft-fold      [sqrt] F1=0.9828 benR=0.9908 attR=0.9954 AUC=0.9997 benR@.99=0.9968 43s
+    W=100 10% ft-trans     [sqrt] F1=0.9826 benR=0.9929 attR=0.9952 AUC=0.9996 benR@.99=0.9975 44s
+    W=100 10% scratch      [sqrt] F1=0.9796 benR=0.9843 attR=0.9950 AUC=0.9995 benR@.99=0.9957 44s
+    W=100 10% xgb          [bal ] F1=0.9793 benR=0.9932 attR=0.9941 AUC=0.9998 benR@.99=0.9989 0s
+    W=100 10% vote         [bal ] F1=0.9110 benR=1.0000 attR=0.9683 AUC=0.9993 benR@.99=0.9897 2s
+    W=100 10% linear-fold  [bal ] F1=0.9574 benR=0.9897 attR=0.9871 AUC=0.9989 benR@.99=0.9868 2s
+    W=100 10% linear-trans [bal ] F1=0.9609 benR=0.9950 attR=0.9878 AUC=0.9993 benR@.99=0.9950 2s
+    W=100 10% ft-fold      [bal ] F1=0.9823 benR=0.9943 attR=0.9950 AUC=0.9997 benR@.99=0.9979 43s
+    W=100 10% ft-trans     [bal ] F1=0.9785 benR=0.9918 attR=0.9940 AUC=0.9998 benR@.99=0.9972 43s
+    W=100 10% scratch      [bal ] F1=0.9798 benR=0.9908 attR=0.9945 AUC=0.9996 benR@.99=0.9954 44s
+    W=100 100% xgb          [sqrt] F1=0.9884 benR=0.9961 attR=0.9967 AUC=0.9999 benR@.99=0.9996 2s
+    W=100 100% vote         [sqrt] F1=0.9261 benR=1.0000 attR=0.9745 AUC=0.9994 benR@.99=0.9936 8s
+    W=100 100% linear-fold  [sqrt] F1=0.9675 benR=0.9833 attR=0.9911 AUC=0.9988 benR@.99=0.9847 2s
+    W=100 100% linear-trans [sqrt] F1=0.9732 benR=0.9908 attR=0.9923 AUC=0.9996 benR@.99=0.9925 2s
+    W=100 100% ft-fold      [sqrt] F1=0.9894 benR=0.9968 attR=0.9970 AUC=1.0000 benR@.99=0.9993 170s
+    W=100 100% ft-trans     [sqrt] F1=0.9872 benR=0.9957 attR=0.9964 AUC=0.9999 benR@.99=0.9996 171s
+    W=100 100% scratch      [sqrt] F1=0.9848 benR=0.9957 attR=0.9956 AUC=0.9999 benR@.99=0.9986 171s
+    W=100 100% xgb          [bal ] F1=0.9846 benR=0.9961 attR=0.9955 AUC=0.9999 benR@.99=0.9989 2s
+    W=100 100% vote         [bal ] F1=0.9082 benR=1.0000 attR=0.9671 AUC=0.9993 benR@.99=0.9925 8s
+    W=100 100% linear-fold  [bal ] F1=0.9487 benR=0.9922 attR=0.9838 AUC=0.9992 benR@.99=0.9875 2s
+    W=100 100% linear-trans [bal ] F1=0.9546 benR=0.9972 attR=0.9854 AUC=0.9995 benR@.99=0.9925 2s
+    W=100 100% ft-fold      [bal ] F1=0.9832 benR=0.9979 attR=0.9950 AUC=0.9999 benR@.99=0.9989 170s
+    W=100 100% ft-trans     [bal ] F1=0.9852 benR=0.9979 attR=0.9956 AUC=0.9999 benR@.99=0.9996 171s
+    W=100 100% scratch      [bal ] F1=0.9817 benR=0.9968 attR=0.9945 AUC=0.9998 benR@.99=0.9989 171s
+  fold BenignTraffic3.pcap.csv: train 124,422 windows (8,812 benign), test 35,481 (1,188 benign)
+    pretraining [fold] on 124,422 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.6179 (mask 0.8973, contrast 2.7206) 16s
+    pretrain[both] epoch 2/20 loss 3.1082 (mask 0.7222, contrast 2.3860) 32s
+    pretrain[both] epoch 3/20 loss 2.9988 (mask 0.7075, contrast 2.2913) 47s
+    pretrain[both] epoch 4/20 loss 2.9279 (mask 0.6991, contrast 2.2289) 63s
+    pretrain[both] epoch 5/20 loss 2.8787 (mask 0.6924, contrast 2.1864) 79s
+    pretrain[both] epoch 6/20 loss 2.8456 (mask 0.6876, contrast 2.1580) 94s
+    pretrain[both] epoch 7/20 loss 2.8171 (mask 0.6834, contrast 2.1337) 110s
+    pretrain[both] epoch 8/20 loss 2.7966 (mask 0.6797, contrast 2.1168) 126s
+    pretrain[both] epoch 9/20 loss 2.7804 (mask 0.6768, contrast 2.1036) 142s
+    pretrain[both] epoch 10/20 loss 2.7638 (mask 0.6743, contrast 2.0895) 157s
+    pretrain[both] epoch 11/20 loss 2.7488 (mask 0.6718, contrast 2.0770) 173s
+    pretrain[both] epoch 12/20 loss 2.7343 (mask 0.6694, contrast 2.0648) 189s
+    pretrain[both] epoch 13/20 loss 2.7275 (mask 0.6678, contrast 2.0598) 205s
+    pretrain[both] epoch 14/20 loss 2.7141 (mask 0.6661, contrast 2.0481) 220s
+    pretrain[both] epoch 15/20 loss 2.6997 (mask 0.6645, contrast 2.0352) 236s
+    pretrain[both] epoch 16/20 loss 2.6946 (mask 0.6633, contrast 2.0313) 252s
+    pretrain[both] epoch 17/20 loss 2.6898 (mask 0.6626, contrast 2.0272) 268s
+    pretrain[both] epoch 18/20 loss 2.6828 (mask 0.6620, contrast 2.0208) 283s
+    pretrain[both] epoch 19/20 loss 2.6771 (mask 0.6617, contrast 2.0154) 299s
+    pretrain[both] epoch 20/20 loss 2.6816 (mask 0.6615, contrast 2.0201) 315s
+    pretraining [trans] on 159,903 windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.5497 (mask 0.8734, contrast 2.6763) 20s
+    pretrain[both] epoch 2/20 loss 3.0645 (mask 0.7142, contrast 2.3503) 40s
+    pretrain[both] epoch 3/20 loss 2.9473 (mask 0.7002, contrast 2.2471) 61s
+    pretrain[both] epoch 4/20 loss 2.8810 (mask 0.6913, contrast 2.1897) 81s
+    pretrain[both] epoch 5/20 loss 2.8374 (mask 0.6844, contrast 2.1530) 101s
+    pretrain[both] epoch 6/20 loss 2.8062 (mask 0.6794, contrast 2.1268) 121s
+    pretrain[both] epoch 7/20 loss 2.7861 (mask 0.6755, contrast 2.1105) 142s
+    pretrain[both] epoch 8/20 loss 2.7654 (mask 0.6719, contrast 2.0935) 162s
+    pretrain[both] epoch 9/20 loss 2.7485 (mask 0.6686, contrast 2.0798) 182s
+    pretrain[both] epoch 10/20 loss 2.7318 (mask 0.6657, contrast 2.0660) 202s
+    pretrain[both] epoch 11/20 loss 2.7154 (mask 0.6628, contrast 2.0525) 222s
+    pretrain[both] epoch 12/20 loss 2.7029 (mask 0.6602, contrast 2.0427) 243s
+    pretrain[both] epoch 13/20 loss 2.6885 (mask 0.6575, contrast 2.0309) 263s
+    pretrain[both] epoch 14/20 loss 2.6783 (mask 0.6552, contrast 2.0231) 283s
+    pretrain[both] epoch 15/20 loss 2.6688 (mask 0.6532, contrast 2.0156) 303s
+    pretrain[both] epoch 16/20 loss 2.6590 (mask 0.6517, contrast 2.0073) 324s
+    pretrain[both] epoch 17/20 loss 2.6512 (mask 0.6506, contrast 2.0006) 344s
+    pretrain[both] epoch 18/20 loss 2.6511 (mask 0.6499, contrast 2.0012) 364s
+    pretrain[both] epoch 19/20 loss 2.6448 (mask 0.6497, contrast 1.9952) 384s
+    pretrain[both] epoch 20/20 loss 2.6458 (mask 0.6493, contrast 1.9965) 404s
+    W=100 10% xgb          [sqrt] F1=0.9677 benR=0.9949 attR=0.9956 AUC=0.9999 benR@.99=0.9992 0s
+    W=100 10% vote         [sqrt] F1=0.8641 benR=1.0000 attR=0.9757 AUC=0.9995 benR@.99=0.9975 2s
+    W=100 10% linear-fold  [sqrt] F1=0.9458 benR=0.9941 attR=0.9922 AUC=0.9997 benR@.99=0.9966 6s
+    W=100 10% linear-trans [sqrt] F1=0.9469 benR=0.9941 attR=0.9924 AUC=0.9998 benR@.99=0.9958 6s
+    W=100 10% ft-fold      [sqrt] F1=0.9734 benR=0.9975 attR=0.9964 AUC=0.9999 benR@.99=1.0000 43s
+    W=100 10% ft-trans     [sqrt] F1=0.9756 benR=0.9966 attR=0.9967 AUC=0.9999 benR@.99=1.0000 44s
+    W=100 10% scratch      [sqrt] F1=0.9711 benR=0.9975 attR=0.9960 AUC=0.9999 benR@.99=0.9983 44s
+    W=100 10% xgb          [bal ] F1=0.9617 benR=0.9975 attR=0.9946 AUC=0.9999 benR@.99=0.9992 0s
+    W=100 10% vote         [bal ] F1=0.8353 benR=1.0000 attR=0.9684 AUC=0.9993 benR@.99=0.9941 2s
+    W=100 10% linear-fold  [bal ] F1=0.9161 benR=0.9975 attR=0.9868 AUC=0.9996 benR@.99=0.9966 2s
+    W=100 10% linear-trans [bal ] F1=0.9225 benR=0.9975 attR=0.9880 AUC=0.9997 benR@.99=0.9958 2s
+    W=100 10% ft-fold      [bal ] F1=0.9681 benR=0.9949 attR=0.9957 AUC=0.9999 benR@.99=0.9992 43s
+    W=100 10% ft-trans     [bal ] F1=0.9729 benR=0.9975 attR=0.9963 AUC=0.9999 benR@.99=1.0000 43s
+    W=100 10% scratch      [bal ] F1=0.9656 benR=0.9949 attR=0.9953 AUC=0.9998 benR@.99=0.9975 44s
+    W=100 100% xgb          [sqrt] F1=0.9749 benR=0.9992 attR=0.9965 AUC=1.0000 benR@.99=1.0000 2s
+    W=100 100% vote         [sqrt] F1=0.8560 benR=1.0000 attR=0.9738 AUC=0.9996 benR@.99=0.9975 8s
+    W=100 100% linear-fold  [sqrt] F1=0.9384 benR=0.9949 attR=0.9909 AUC=0.9997 benR@.99=0.9966 2s
+    W=100 100% linear-trans [sqrt] F1=0.9386 benR=0.9958 attR=0.9909 AUC=0.9998 benR@.99=0.9966 2s
+    W=100 100% ft-fold      [sqrt] F1=0.9757 benR=0.9992 attR=0.9966 AUC=1.0000 benR@.99=1.0000 170s
+    W=100 100% ft-trans     [sqrt] F1=0.9752 benR=0.9975 attR=0.9966 AUC=1.0000 benR@.99=1.0000 171s
+    W=100 100% scratch      [sqrt] F1=0.9717 benR=1.0000 attR=0.9960 AUC=1.0000 benR@.99=1.0000 170s
+    W=100 100% xgb          [bal ] F1=0.9680 benR=0.9992 attR=0.9955 AUC=1.0000 benR@.99=1.0000 2s
+    W=100 100% vote         [bal ] F1=0.8300 benR=1.0000 attR=0.9669 AUC=0.9995 benR@.99=0.9966 8s
+    W=100 100% linear-fold  [bal ] F1=0.8978 benR=0.9983 attR=0.9832 AUC=0.9996 benR@.99=0.9966 2s
+    W=100 100% linear-trans [bal ] F1=0.8991 benR=0.9992 attR=0.9834 AUC=0.9997 benR@.99=0.9958 2s
+    W=100 100% ft-fold      [bal ] F1=0.9678 benR=0.9992 attR=0.9955 AUC=1.0000 benR@.99=1.0000 169s
+    W=100 100% ft-trans     [bal ] F1=0.9688 benR=0.9992 attR=0.9956 AUC=1.0000 benR@.99=1.0000 170s
+    W=100 100% scratch      [bal ] F1=0.9642 benR=0.9992 attR=0.9949 AUC=0.9999 benR@.99=1.0000 170s
+
+ssl_window.json in ~/ciciot2023/results/sslwin_loo_s42

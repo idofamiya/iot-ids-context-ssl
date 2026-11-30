@@ -1,0 +1,453 @@
+{
+  "args": {
+    "data": "~/datasets/CICIoT2023.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "benign-loo",
+    "min_files": 4,
+    "test_cap": 0.3,
+    "loo_min_rows": 1000,
+    "drop": "IAT,Number",
+    "tasks": "binary",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 1,
+    "out": "results/loo_CICIoT2023_s1"
+  },
+  "meta_file": null,
+  "numeric_features": [
+    "Header_Length",
+    "Protocol Type",
+    "Time_To_Live",
+    "Rate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "rst_count",
+    "HTTP",
+    "HTTPS",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "TCP",
+    "UDP",
+    "DHCP",
+    "ARP",
+    "ICMP",
+    "IGMP",
+    "IPv",
+    "LLC",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size",
+    "Variance"
+  ],
+  "categorical_features": [],
+  "categorical_encoding": {
+    "binary": {}
+  },
+  "split_plan": {
+    "Backdoor_Malware": "block split inside 1 file(s): last 20% of rows in test",
+    "Benign": "file holdout: 1/4 files in test (27% of rows)",
+    "BrowserHijacking": "block split inside 1 file(s): last 20% of rows in test",
+    "CommandInjection": "block split inside 1 file(s): last 20% of rows in test",
+    "DDoS-ACK_Fragmentation": "file holdout: 3/13 files in test (25% of rows)",
+    "DDoS-HTTP_Flood": "block split inside 1 file(s): last 20% of rows in test",
+    "DDoS-ICMP_Flood": "file holdout: 6/27 files in test (22% of rows)",
+    "DDoS-ICMP_Fragmentation": "file holdout: 5/20 files in test (24% of rows)",
+    "DDoS-PSHACK_FLOOD": "file holdout: 4/16 files in test (26% of rows)",
+    "DDoS-RSTFINFLOOD": "file holdout: 4/16 files in test (26% of rows)",
+    "DDoS-SYN_Flood": "file holdout: 4/16 files in test (23% of rows)",
+    "DDoS-SlowLoris": "block split inside 1 file(s): last 20% of rows in test",
+    "DDoS-SynonymousIP_Flood": "file holdout: 3/14 files in test (22% of rows)",
+    "DDoS-TCP_Flood": "file holdout: 4/18 files in test (24% of rows)",
+    "DDoS-UDP_Flood": "file holdout: 5/21 files in test (25% of rows)",
+    "DDoS-UDP_Fragmentation": "file holdout: 3/13 files in test (21% of rows)",
+    "DNS_Spoofing": "block split inside 1 file(s): last 20% of rows in test",
+    "DictionaryBruteForce": "block split inside 1 file(s): last 20% of rows in test",
+    "DoS-HTTP_Flood": "block split inside 2 file(s): last 20% of rows in test",
+    "DoS-SYN_Flood": "file holdout: 2/8 files in test (26% of rows)",
+    "DoS-TCP_Flood": "file holdout: 3/11 files in test (28% of rows)",
+    "DoS-UDP_Flood": "file holdout: 4/17 files in test (23% of rows)",
+    "MITM-ArpSpoofing": "block split inside 2 file(s): last 20% of rows in test",
+    "Mirai-greeth_flood": "file holdout: 6/29 files in test (21% of rows)",
+    "Mirai-greip_flood": "file holdout: 5/22 files in test (23% of rows)",
+    "Mirai-udpplain": "file holdout: 6/25 files in test (22% of rows)",
+    "Recon-HostDiscovery": "block split inside 1 file(s): last 20% of rows in test",
+    "Recon-OSScan": "block split inside 1 file(s): last 20% of rows in test",
+    "Recon-PingSweep": "block split inside 1 file(s): last 20% of rows in test",
+    "Recon-PortScan": "block split inside 1 file(s): last 20% of rows in test",
+    "SqlInjection": "block split inside 1 file(s): last 20% of rows in test",
+    "Uploading_Attack": "block split inside 1 file(s): last 20% of rows in test",
+    "VulnerabilityScan": "block split inside 1 file(s): last 20% of rows in test",
+    "XSS": "block split inside 1 file(s): last 20% of rows in test"
+  },
+  "loo_folds": {
+    "1": {
+      "file": "BenignTraffic.pcap.csv",
+      "benign_test_rows": 15365,
+      "benign_share": 0.3272
+    },
+    "2": {
+      "file": "BenignTraffic1.pcap.csv",
+      "benign_test_rows": 12703,
+      "benign_share": 0.2705
+    },
+    "3": {
+      "file": "BenignTraffic2.pcap.csv",
+      "benign_test_rows": 13319,
+      "benign_share": 0.2836
+    },
+    "4": {
+      "file": "BenignTraffic3.pcap.csv",
+      "benign_test_rows": 5570,
+      "benign_share": 0.1186
+    }
+  },
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "benign-loo",
+      "fold": 1,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1517825,
+      "test_rows": 482175,
+      "accuracy": 0.9848685643179343,
+      "macro_f1": 0.8556750974941131,
+      "weighted_f1": 0.9835222532973481,
+      "benign_recall": 0.607875040676863,
+      "attack_recall": 0.9972772648400848,
+      "fit_seconds": 13.8,
+      "top_features": [
+        [
+          "Header_Length",
+          0.1332
+        ],
+        [
+          "Rate",
+          0.1141
+        ],
+        [
+          "HTTPS",
+          0.1043
+        ],
+        [
+          "Time_To_Live",
+          0.099
+        ],
+        [
+          "Max",
+          0.0687
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "benign-loo",
+      "fold": 1,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1517825,
+      "test_rows": 482175,
+      "accuracy": 0.9850925493855965,
+      "macro_f1": 0.8602684823815003,
+      "weighted_f1": 0.9839191627829325,
+      "benign_recall": 0.6266840221282135,
+      "attack_recall": 0.9968895267882008,
+      "fit_seconds": 2.8,
+      "top_features": [
+        [
+          "Header_Length",
+          0.3362
+        ],
+        [
+          "syn_flag_number",
+          0.1815
+        ],
+        [
+          "HTTPS",
+          0.1437
+        ],
+        [
+          "fin_flag_number",
+          0.0589
+        ],
+        [
+          "ack_count",
+          0.0563
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "benign-loo",
+      "fold": 2,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1520487,
+      "test_rows": 479513,
+      "accuracy": 0.9933474170668991,
+      "macro_f1": 0.9354666724172035,
+      "weighted_f1": 0.9933451228672764,
+      "benign_recall": 0.8737306148153979,
+      "attack_recall": 0.9966024720978557,
+      "fit_seconds": 13.7,
+      "top_features": [
+        [
+          "Header_Length",
+          0.1331
+        ],
+        [
+          "Rate",
+          0.1207
+        ],
+        [
+          "HTTPS",
+          0.0949
+        ],
+        [
+          "Time_To_Live",
+          0.0836
+        ],
+        [
+          "Tot sum",
+          0.0718
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "benign-loo",
+      "fold": 2,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1520487,
+      "test_rows": 479513,
+      "accuracy": 0.9933786988048291,
+      "macro_f1": 0.9369413788367824,
+      "weighted_f1": 0.9934367982414419,
+      "benign_recall": 0.8934110052743447,
+      "attack_recall": 0.9960990552901609,
+      "fit_seconds": 2.9,
+      "top_features": [
+        [
+          "Header_Length",
+          0.3251
+        ],
+        [
+          "HTTPS",
+          0.2014
+        ],
+        [
+          "ack_count",
+          0.0932
+        ],
+        [
+          "ack_flag_number",
+          0.0648
+        ],
+        [
+          "fin_count",
+          0.0476
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "benign-loo",
+      "fold": 3,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1519871,
+      "test_rows": 480129,
+      "accuracy": 0.9933184623299155,
+      "macro_f1": 0.9382249156461868,
+      "weighted_f1": 0.9933269677768796,
+      "benign_recall": 0.8821983632404835,
+      "attack_recall": 0.9964889355412266,
+      "fit_seconds": 14.2,
+      "top_features": [
+        [
+          "Header_Length",
+          0.1386
+        ],
+        [
+          "Rate",
+          0.1205
+        ],
+        [
+          "Time_To_Live",
+          0.0903
+        ],
+        [
+          "HTTPS",
+          0.0899
+        ],
+        [
+          "Tot sum",
+          0.0763
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "benign-loo",
+      "fold": 3,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1519871,
+      "test_rows": 480129,
+      "accuracy": 0.9931934959146396,
+      "macro_f1": 0.9378869886793713,
+      "weighted_f1": 0.9932462316756014,
+      "benign_recall": 0.8935355507170208,
+      "attack_recall": 0.9960369315138922,
+      "fit_seconds": 2.6,
+      "top_features": [
+        [
+          "syn_count",
+          0.2855
+        ],
+        [
+          "Header_Length",
+          0.2744
+        ],
+        [
+          "HTTPS",
+          0.1064
+        ],
+        [
+          "ack_count",
+          0.0777
+        ],
+        [
+          "ack_flag_number",
+          0.0736
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "benign-loo",
+      "fold": 4,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1527620,
+      "test_rows": 472380,
+      "accuracy": 0.9951077522333714,
+      "macro_f1": 0.9057476814377017,
+      "weighted_f1": 0.9953570124268913,
+      "benign_recall": 0.9077199281867145,
+      "attack_recall": 0.9961504680705212,
+      "fit_seconds": 14.4,
+      "top_features": [
+        [
+          "Header_Length",
+          0.1429
+        ],
+        [
+          "Rate",
+          0.1147
+        ],
+        [
+          "HTTPS",
+          0.1044
+        ],
+        [
+          "Time_To_Live",
+          0.0867
+        ],
+        [
+          "Tot sum",
+          0.0679
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "benign-loo",
+      "fold": 4,
+      "dropped": [
+        "IAT",
+        "Number"
+      ],
+      "n_classes": 2,
+      "train_rows": 1527620,
+      "test_rows": 472380,
+      "accuracy": 0.9947584571743088,
+      "macro_f1": 0.9012067903316106,
+      "weighted_f1": 0.9950763486192078,
+      "benign_recall": 0.9179533213644524,
+      "attack_recall": 0.9956748998521883,
+      "fit_seconds": 2.9,
+      "top_features": [
+        [
+          "syn_count",
+          0.324
+        ],
+        [
+          "Header_Length",
+          0.267
+        ],
+        [
+          "HTTPS",
+          0.1278
+        ],
+        [
+          "ack_flag_number",
+          0.0636
+        ],
+        [
+          "ack_count",
+          0.0493
+        ]
+      ]
+    }
+  ]
+}

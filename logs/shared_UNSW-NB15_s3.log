@@ -1,0 +1,44 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 2,540,047 rows x 12 numeric + 1 categorical features in 1s
+data=~/datasets/shared/UNSW-NB15.parquet  meta=~/datasets/shared/UNSW-NB15.meta.json  split=file  dropped=none
+numeric: ['dur', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'tot_pkts', 'tot_bytes', 'src_mean_pkt_len', 'dst_mean_pkt_len', 'pkt_rate', 'byte_rate', 'dst_pkt_share']
+categorical: ['proto']
+File split (cap=None): 542,903 test rows (27.1%)
+  Analysis                   file holdout: 1/4 files in test (25% of rows)
+  Backdoor                   file holdout: 1/4 files in test (29% of rows)
+  DoS                        file holdout: 1/4 files in test (30% of rows)
+  Exploits                   file holdout: 1/4 files in test (25% of rows)
+  Fuzzers                    file holdout: 1/4 files in test (22% of rows)
+  Generic                    file holdout: 1/4 files in test (55% of rows)
+  Normal                     file holdout: 1/4 files in test (24% of rows)
+  Reconnaissance             file holdout: 1/4 files in test (40% of rows)
+  Shellcode                  file holdout: 1/4 files in test (25% of rows)
+  Worms                      file holdout: 1/4 files in test (27% of rows)
+[binary] categorical levels (train / kept / share coded 'other'): proto 4/4/0.00%
+
+=== task=binary: 2 classes, train 1,457,097, test 542,903
+  RandomForest acc=0.9886  macroF1=0.9831  weightedF1=0.9886  benignR=0.9895  attackR=0.9852  fit=17s  top=[('tot_bytes', 0.2315), ('src_bytes', 0.2072), ('src_mean_pkt_len', 0.093)]
+  XGBoost      acc=0.9885  macroF1=0.9830  weightedF1=0.9885  benignR=0.9885  attackR=0.9881  fit=1s  top=[('tot_bytes', 0.5926), ('dst_mean_pkt_len', 0.1001), ('byte_rate', 0.0802)]
+[category] categorical levels (train / kept / share coded 'other'): proto 4/4/0.00%
+
+=== task=category: 10 classes, train 1,457,097, test 542,903
+  RandomForest acc=0.9727  macroF1=0.5031  weightedF1=0.9732  benignR=0.9901  attackR=0.9838  fit=17s  top=[('tot_bytes', 0.2309), ('src_bytes', 0.2096), ('src_mean_pkt_len', 0.1172)]
+  XGBoost      acc=0.9734  macroF1=0.4881  weightedF1=0.9733  benignR=0.9915  attackR=0.9817  fit=13s  top=[('tot_bytes', 0.4514), ('proto', 0.1262), ('src_bytes', 0.114)]
+[label] categorical levels (train / kept / share coded 'other'): proto 4/4/0.00%
+
+=== task=label: 10 classes, train 1,457,097, test 542,903
+  RandomForest acc=0.9727  macroF1=0.5031  weightedF1=0.9732  benignR=0.9901  attackR=0.9838  fit=17s  top=[('tot_bytes', 0.2309), ('src_bytes', 0.2096), ('src_mean_pkt_len', 0.1172)]
+  XGBoost      acc=0.9734  macroF1=0.4881  weightedF1=0.9733  benignR=0.9915  attackR=0.9817  fit=14s  top=[('tot_bytes', 0.4514), ('proto', 0.1262), ('src_bytes', 0.114)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.9886   0.9831   0.9886   0.9895   0.9852     17
+binary    XGBoost          -       2    0.9885   0.9830   0.9885   0.9885   0.9881      1
+category  RandomForest     -      10    0.9727   0.5031   0.9732   0.9901   0.9838     17
+category  XGBoost          -      10    0.9734   0.4881   0.9733   0.9915   0.9817     13
+label     RandomForest     -      10    0.9727   0.5031   0.9732   0.9901   0.9838     17
+label     XGBoost          -      10    0.9734   0.4881   0.9733   0.9915   0.9817     14
+
+Per-class reports and baselines.json in ~/ciciot2023/results/shared_UNSW-NB15_s3

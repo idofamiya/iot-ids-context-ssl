@@ -1,0 +1,225 @@
+# Part A: leave-one-benign-capture-out, W = 100, seeds [1, 2, 3, 4, 42], folds ['BenignTraffic.pcap.csv', 'BenignTraffic1.pcap.csv', 'BenignTraffic2.pcap.csv', 'BenignTraffic3.pcap.csv']
+
+## fold mean (4 benign captures) and the hard capture; mean ± std over seeds
+| model | AUROC | benign R @ attack R 0.99 | benign R | attack R | BenignTraffic.pcap.csv benign R | BenignTraffic.pcap.csv benign R @ 0.99 | BenignTraffic.pcap.csv attack R |
+|---|---|---|---|---|---|---|---|
+| xgb[bal] | 0.998 ± 0.000 | 0.940 ± 0.002 | 0.843 ± 0.001 | 0.996 ± 0.000 | 0.384 ± 0.003 | 0.761 ± 0.006 | 0.999 ± 0.000 |
+| xgb[sqrt] | 0.998 ± 0.000 | 0.942 ± 0.001 | 0.837 ± 0.001 | 0.997 ± 0.000 | 0.361 ± 0.005 | 0.770 ± 0.004 | 0.999 ± 0.000 |
+| vote[bal] | 0.998 ± 0.000 | 0.955 ± 0.000 | 0.975 ± 0.001 | 0.972 ± 0.000 | 0.898 ± 0.004 | 0.840 ± 0.001 | 0.983 ± 0.000 |
+| vote[sqrt] | 0.998 ± 0.000 | 0.956 ± 0.001 | 0.956 ± 0.000 | 0.979 ± 0.000 | 0.827 ± 0.001 | 0.840 ± 0.001 | 0.993 ± 0.000 |
+| iforest | 0.994 ± 0.000 | 0.881 ± 0.002 | 0.967 ± 0.002 | 0.939 ± 0.002 | 0.917 ± 0.012 | 0.725 ± 0.002 | 0.946 ± 0.002 |
+| knn-agg | 0.994 ± 0.000 | 0.816 ± 0.003 | 0.995 ± 0.000 | 0.948 ± 0.001 | 0.984 ± 0.001 | 0.819 ± 0.002 | 0.945 ± 0.000 |
+| flow-knn | 0.992 ± 0.000 | 0.806 ± 0.006 | 0.960 ± 0.001 | 0.950 ± 0.000 | 0.843 ± 0.003 | 0.530 ± 0.003 | 0.967 ± 0.001 |
+| ssl-recon | 0.988 ± 0.000 | 0.638 ± 0.007 | 0.967 ± 0.002 | 0.938 ± 0.007 | 0.876 ± 0.006 | 0.457 ± 0.033 | 0.961 ± 0.001 |
+| ssl-knn | 0.980 ± 0.001 | 0.175 ± 0.015 | 0.973 ± 0.009 | 0.935 ± 0.010 | 0.900 ± 0.036 | 0.419 ± 0.022 | 0.940 ± 0.016 |
+| rank:vote[bal]+flow-knn | 0.997 ± 0.000 | 0.940 ± 0.001 | - | - | - | 0.799 ± 0.003 | - |
+| rank:vote[bal]+iforest | 0.997 ± 0.000 | 0.928 ± 0.002 | - | - | - | 0.830 ± 0.003 | - |
+| rank:vote[bal]+knn-agg | 0.997 ± 0.000 | 0.921 ± 0.001 | - | - | - | 0.844 ± 0.002 | - |
+| rank:vote[bal]+ssl-knn | 0.992 ± 0.000 | 0.706 ± 0.009 | - | - | - | 0.740 ± 0.006 | - |
+| rank:vote[bal]+ssl-recon | 0.996 ± 0.000 | 0.909 ± 0.003 | - | - | - | 0.779 ± 0.009 | - |
+| rank:vote[sqrt]+flow-knn | 0.997 ± 0.000 | 0.939 ± 0.001 | - | - | - | 0.794 ± 0.003 | - |
+| rank:vote[sqrt]+iforest | 0.997 ± 0.000 | 0.924 ± 0.002 | - | - | - | 0.816 ± 0.006 | - |
+| rank:vote[sqrt]+knn-agg | 0.997 ± 0.000 | 0.924 ± 0.001 | - | - | - | 0.845 ± 0.002 | - |
+| rank:vote[sqrt]+ssl-knn | 0.993 ± 0.000 | 0.723 ± 0.010 | - | - | - | 0.741 ± 0.005 | - |
+| rank:vote[sqrt]+ssl-recon | 0.996 ± 0.000 | 0.910 ± 0.003 | - | - | - | 0.779 ± 0.008 | - |
+| and:vote[bal]+flow-knn | - | - | 0.975 ± 0.001 | 0.946 ± 0.001 | 0.901 ± 0.004 | - | 0.960 ± 0.001 |
+| and:vote[bal]+iforest | - | - | 0.987 ± 0.002 | 0.937 ± 0.002 | 0.949 ± 0.010 | - | 0.942 ± 0.002 |
+| and:vote[bal]+knn-agg | - | - | 0.996 ± 0.000 | 0.946 ± 0.001 | 0.986 ± 0.001 | - | 0.944 ± 0.000 |
+| and:vote[bal]+ssl-knn | - | - | 0.989 ± 0.005 | 0.934 ± 0.010 | 0.957 ± 0.018 | - | 0.938 ± 0.016 |
+| and:vote[bal]+ssl-recon | - | - | 0.979 ± 0.001 | 0.935 ± 0.007 | 0.914 ± 0.005 | - | 0.955 ± 0.001 |
+| and:vote[sqrt]+flow-knn | - | - | 0.963 ± 0.000 | 0.949 ± 0.001 | 0.853 ± 0.002 | - | 0.966 ± 0.001 |
+| and:vote[sqrt]+iforest | - | - | 0.985 ± 0.003 | 0.938 ± 0.002 | 0.941 ± 0.012 | - | 0.945 ± 0.002 |
+| and:vote[sqrt]+knn-agg | - | - | 0.996 ± 0.000 | 0.947 ± 0.001 | 0.985 ± 0.001 | - | 0.944 ± 0.000 |
+| and:vote[sqrt]+ssl-knn | - | - | 0.984 ± 0.006 | 0.935 ± 0.010 | 0.937 ± 0.026 | - | 0.939 ± 0.016 |
+| and:vote[sqrt]+ssl-recon | - | - | 0.971 ± 0.001 | 0.937 ± 0.007 | 0.883 ± 0.005 | - | 0.959 ± 0.001 |
+| or:vote[bal]+flow-knn | - | - | 0.959 ± 0.001 | 0.975 ± 0.000 | 0.841 ± 0.003 | - | 0.990 ± 0.000 |
+| or:vote[bal]+iforest | - | - | 0.954 ± 0.001 | 0.973 ± 0.000 | 0.866 ± 0.001 | - | 0.986 ± 0.000 |
+| or:vote[bal]+knn-agg | - | - | 0.973 ± 0.001 | 0.973 ± 0.000 | 0.897 ± 0.004 | - | 0.984 ± 0.000 |
+| or:vote[bal]+ssl-knn | - | - | 0.958 ± 0.005 | 0.973 ± 0.000 | 0.841 ± 0.019 | - | 0.985 ± 0.001 |
+| or:vote[bal]+ssl-recon | - | - | 0.963 ± 0.001 | 0.975 ± 0.000 | 0.860 ± 0.003 | - | 0.989 ± 0.000 |
+| or:vote[sqrt]+flow-knn | - | - | 0.953 ± 0.001 | 0.980 ± 0.000 | 0.817 ± 0.001 | - | 0.994 ± 0.000 |
+| or:vote[sqrt]+iforest | - | - | 0.938 ± 0.001 | 0.980 ± 0.000 | 0.802 ± 0.004 | - | 0.994 ± 0.000 |
+| or:vote[sqrt]+knn-agg | - | - | 0.955 ± 0.000 | 0.980 ± 0.000 | 0.827 ± 0.001 | - | 0.993 ± 0.000 |
+| or:vote[sqrt]+ssl-knn | - | - | 0.945 ± 0.003 | 0.980 ± 0.000 | 0.790 ± 0.012 | - | 0.993 ± 0.000 |
+| or:vote[sqrt]+ssl-recon | - | - | 0.953 ± 0.000 | 0.980 ± 0.000 | 0.820 ± 0.001 | - | 0.994 ± 0.000 |
+
+## paired Δ on BenignTraffic.pcap.csv: benign R @ attack R 0.99 minus vote [seeds > 0]  (criterion: ≥ +0.03 on ≥ 4/5)
+| model | − vote[bal] | − vote[sqrt] | passes |
+|---|---|---|---|
+| iforest | -0.115 [0/5] | -0.115 [0/5] | no |
+| knn-agg | -0.021 [0/5] | -0.021 [0/5] | no |
+| flow-knn | -0.310 [0/5] | -0.310 [0/5] | no |
+| ssl-recon | -0.383 [0/5] | -0.382 [0/5] | no |
+| ssl-knn | -0.422 [0/5] | -0.421 [0/5] | no |
+| rank:vote[bal]+flow-knn | -0.042 [0/5] | -0.041 [0/5] | no |
+| rank:vote[bal]+iforest | -0.011 [0/5] | -0.010 [0/5] | no |
+| rank:vote[bal]+knn-agg | +0.004 [5/5] | +0.005 [5/5] | no |
+| rank:vote[bal]+ssl-knn | -0.100 [0/5] | -0.099 [0/5] | no |
+| rank:vote[bal]+ssl-recon | -0.062 [0/5] | -0.061 [0/5] | no |
+| rank:vote[sqrt]+flow-knn | -0.046 [0/5] | -0.045 [0/5] | no |
+| rank:vote[sqrt]+iforest | -0.025 [0/5] | -0.024 [0/5] | no |
+| rank:vote[sqrt]+knn-agg | +0.004 [5/5] | +0.005 [5/5] | no |
+| rank:vote[sqrt]+ssl-knn | -0.099 [0/5] | -0.099 [0/5] | no |
+| rank:vote[sqrt]+ssl-recon | -0.061 [0/5] | -0.061 [0/5] | no |
+
+Criterion A (vs every vote weighting): NOT met (15 candidates)
+
+## thresholded hybrids on BenignTraffic.pcap.csv: benign R / attack R, Δ benign R vs the vote they combine [seeds > 0]
+| model | benign R | attack R (fold mean) | Δ benign R vs vote | Δ attack R vs vote (fold mean) |
+|---|---|---|---|---|
+| and:vote[bal]+flow-knn | 0.901 ± 0.004 | 0.946 ± 0.001 | +0.002 [5/5] | -0.025 [0/5] |
+| and:vote[bal]+iforest | 0.949 ± 0.010 | 0.937 ± 0.002 | +0.051 [5/5] | -0.034 [0/5] |
+| and:vote[bal]+knn-agg | 0.986 ± 0.001 | 0.946 ± 0.001 | +0.087 [5/5] | -0.025 [0/5] |
+| and:vote[bal]+ssl-knn | 0.957 ± 0.018 | 0.934 ± 0.010 | +0.058 [5/5] | -0.038 [0/5] |
+| and:vote[bal]+ssl-recon | 0.914 ± 0.005 | 0.935 ± 0.007 | +0.016 [5/5] | -0.036 [0/5] |
+| and:vote[sqrt]+flow-knn | 0.853 ± 0.002 | 0.949 ± 0.001 | +0.026 [5/5] | -0.030 [0/5] |
+| and:vote[sqrt]+iforest | 0.941 ± 0.012 | 0.938 ± 0.002 | +0.114 [5/5] | -0.041 [0/5] |
+| and:vote[sqrt]+knn-agg | 0.985 ± 0.001 | 0.947 ± 0.001 | +0.158 [5/5] | -0.032 [0/5] |
+| and:vote[sqrt]+ssl-knn | 0.937 ± 0.026 | 0.935 ± 0.010 | +0.110 [5/5] | -0.044 [0/5] |
+| and:vote[sqrt]+ssl-recon | 0.883 ± 0.005 | 0.937 ± 0.007 | +0.056 [5/5] | -0.042 [0/5] |
+| or:vote[bal]+flow-knn | 0.841 ± 0.003 | 0.975 ± 0.000 | -0.058 [0/5] | +0.004 [5/5] |
+| or:vote[bal]+iforest | 0.866 ± 0.001 | 0.973 ± 0.000 | -0.033 [0/5] | +0.002 [5/5] |
+| or:vote[bal]+knn-agg | 0.897 ± 0.004 | 0.973 ± 0.000 | -0.001 [0/5] | +0.002 [5/5] |
+| or:vote[bal]+ssl-knn | 0.841 ± 0.019 | 0.973 ± 0.000 | -0.057 [0/5] | +0.001 [5/5] |
+| or:vote[bal]+ssl-recon | 0.860 ± 0.003 | 0.975 ± 0.000 | -0.038 [0/5] | +0.003 [5/5] |
+| or:vote[sqrt]+flow-knn | 0.817 ± 0.001 | 0.980 ± 0.000 | -0.010 [0/5] | +0.001 [5/5] |
+| or:vote[sqrt]+iforest | 0.802 ± 0.004 | 0.980 ± 0.000 | -0.025 [0/5] | +0.001 [5/5] |
+| or:vote[sqrt]+knn-agg | 0.827 ± 0.001 | 0.980 ± 0.000 | -0.000 [0/5] | +0.001 [5/5] |
+| or:vote[sqrt]+ssl-knn | 0.790 ± 0.012 | 0.980 ± 0.000 | -0.037 [0/5] | +0.001 [5/5] |
+| or:vote[sqrt]+ssl-recon | 0.820 ± 0.001 | 0.980 ± 0.000 | -0.007 [0/5] | +0.001 [5/5] |
+
+## attack recall per category at the model's threshold (fold mean, mean over seeds)
+| model | BruteForce | DDoS | DoS | Mirai | Recon | Spoofing | Web |
+|---|---|---|---|---|---|---|---|
+| xgb[bal] | 0.996 | 1.000 | 1.000 | 1.000 | 0.921 | 0.991 | 0.878 |
+| xgb[sqrt] | 1.000 | 1.000 | 1.000 | 1.000 | 0.941 | 0.993 | 0.887 |
+| vote[bal] | 0.184 | 1.000 | 1.000 | 1.000 | 0.367 | 0.934 | 0.192 |
+| vote[sqrt] | 0.560 | 1.000 | 1.000 | 1.000 | 0.524 | 0.964 | 0.378 |
+| iforest | 0.074 | 0.994 | 0.994 | 0.991 | 0.236 | 0.168 | 0.051 |
+| knn-agg | 0.360 | 1.000 | 1.000 | 1.000 | 0.255 | 0.256 | 0.006 |
+| flow-knn | 0.594 | 1.000 | 1.000 | 1.000 | 0.388 | 0.133 | 0.119 |
+| ssl-recon | 0.800 | 0.996 | 0.968 | 1.000 | 0.346 | 0.084 | 0.069 |
+| ssl-knn | 0.278 | 0.990 | 0.971 | 0.994 | 0.311 | 0.180 | 0.100 |
+
+# Part B: leave-one-attack-category-out, seeds [1, 2, 3, 4, 42]
+
+## held-out category recall at the model's threshold; mean over seeds
+| model | BruteForce | DDoS | DoS | Mirai | Recon | Spoofing | Web |
+|---|---|---|---|---|---|---|---|
+| xgb[sqrt] | 0.569 | 1.000 | 1.000 | 1.000 | 0.372 | 0.782 | 0.749 |
+| vote[sqrt] | 0.308 | 1.000 | 1.000 | 1.000 | 0.154 | 0.187 | 0.151 |
+| iforest | 0.080 | 0.993 | 0.993 | 0.986 | 0.171 | 0.132 | 0.006 |
+| knn-agg | 0.478 | 1.000 | 1.000 | 1.000 | 0.281 | 0.359 | 0.013 |
+| flow-knn | 0.565 | 1.000 | 1.000 | 1.000 | 0.311 | 0.094 | 0.076 |
+| ssl-recon | 0.685 | 0.990 | 0.907 | 1.000 | 0.284 | 0.058 | 0.046 |
+| ssl-knn | 0.380 | 0.994 | 0.939 | 0.994 | 0.287 | 0.180 | 0.100 |
+| and:vote[sqrt]+flow-knn | 0.291 | 1.000 | 1.000 | 1.000 | 0.153 | 0.064 | 0.056 |
+| and:vote[sqrt]+iforest | 0.068 | 0.993 | 0.993 | 0.986 | 0.135 | 0.066 | 0.002 |
+| and:vote[sqrt]+knn-agg | 0.192 | 1.000 | 1.000 | 1.000 | 0.153 | 0.157 | 0.002 |
+| and:vote[sqrt]+ssl-knn | 0.162 | 0.994 | 0.939 | 0.994 | 0.154 | 0.049 | 0.054 |
+| and:vote[sqrt]+ssl-recon | 0.283 | 0.990 | 0.907 | 1.000 | 0.153 | 0.029 | 0.015 |
+| or:vote[sqrt]+flow-knn | 0.582 | 1.000 | 1.000 | 1.000 | 0.312 | 0.217 | 0.172 |
+| or:vote[sqrt]+iforest | 0.320 | 1.000 | 1.000 | 1.000 | 0.190 | 0.253 | 0.155 |
+| or:vote[sqrt]+knn-agg | 0.594 | 1.000 | 1.000 | 1.000 | 0.282 | 0.389 | 0.162 |
+| or:vote[sqrt]+ssl-knn | 0.526 | 1.000 | 1.000 | 1.000 | 0.288 | 0.318 | 0.197 |
+| or:vote[sqrt]+ssl-recon | 0.709 | 1.000 | 1.000 | 1.000 | 0.285 | 0.216 | 0.181 |
+
+## held-out recall at the test-benign 99th percentile (ranking, oracle threshold); mean over seeds
+| model | BruteForce | DDoS | DoS | Mirai | Recon | Spoofing | Web |
+|---|---|---|---|---|---|---|---|
+| xgb[sqrt] | 0.832 | 1.000 | 1.000 | 1.000 | 0.691 | 0.958 | 0.959 |
+| vote[sqrt] | 0.620 | 1.000 | 1.000 | 1.000 | 0.444 | 0.545 | 0.869 |
+| iforest | 0.443 | 0.997 | 0.995 | 0.995 | 0.420 | 0.408 | 0.299 |
+| knn-agg | 0.906 | 1.000 | 1.000 | 1.000 | 0.452 | 0.922 | 0.446 |
+| flow-knn | 0.820 | 1.000 | 1.000 | 1.000 | 0.806 | 0.440 | 0.724 |
+| ssl-recon | 0.845 | 1.000 | 1.000 | 1.000 | 0.475 | 0.187 | 0.424 |
+| ssl-knn | 0.700 | 1.000 | 1.000 | 1.000 | 0.379 | 0.540 | 0.339 |
+| rank:vote[sqrt]+flow-knn | 0.806 | 1.000 | 1.000 | 1.000 | 0.678 | 0.488 | 0.820 |
+| rank:vote[sqrt]+iforest | 0.522 | 1.000 | 1.000 | 1.000 | 0.416 | 0.517 | 0.476 |
+| rank:vote[sqrt]+knn-agg | 0.917 | 1.000 | 1.000 | 1.000 | 0.486 | 0.817 | 0.772 |
+| rank:vote[sqrt]+ssl-knn | 0.849 | 1.000 | 1.000 | 1.000 | 0.483 | 0.716 | 0.622 |
+| rank:vote[sqrt]+ssl-recon | 0.845 | 1.000 | 1.000 | 1.000 | 0.472 | 0.354 | 0.706 |
+
+## AUROC held-out category vs benign; mean over seeds
+| model | BruteForce | DDoS | DoS | Mirai | Recon | Spoofing | Web |
+|---|---|---|---|---|---|---|---|
+| xgb[sqrt] | 0.990 | 1.000 | 1.000 | 1.000 | 0.964 | 0.996 | 0.998 |
+| vote[sqrt] | 0.985 | 1.000 | 1.000 | 1.000 | 0.958 | 0.979 | 0.996 |
+| iforest | 0.957 | 1.000 | 1.000 | 1.000 | 0.964 | 0.965 | 0.967 |
+| knn-agg | 0.989 | 1.000 | 1.000 | 1.000 | 0.888 | 0.993 | 0.951 |
+| flow-knn | 0.985 | 1.000 | 1.000 | 1.000 | 0.957 | 0.895 | 0.978 |
+| ssl-recon | 0.971 | 1.000 | 0.999 | 1.000 | 0.936 | 0.781 | 0.963 |
+| ssl-knn | 0.977 | 1.000 | 1.000 | 1.000 | 0.650 | 0.836 | 0.834 |
+| rank:vote[sqrt]+flow-knn | 0.989 | 1.000 | 1.000 | 1.000 | 0.970 | 0.961 | 0.993 |
+| rank:vote[sqrt]+iforest | 0.972 | 1.000 | 1.000 | 1.000 | 0.970 | 0.977 | 0.979 |
+| rank:vote[sqrt]+knn-agg | 0.992 | 1.000 | 1.000 | 1.000 | 0.948 | 0.992 | 0.990 |
+| rank:vote[sqrt]+ssl-knn | 0.992 | 1.000 | 1.000 | 1.000 | 0.848 | 0.974 | 0.966 |
+| rank:vote[sqrt]+ssl-recon | 0.981 | 1.000 | 1.000 | 1.000 | 0.960 | 0.915 | 0.985 |
+
+## benign recall at the model's threshold; mean over seeds
+| model | BruteForce | DDoS | DoS | Mirai | Recon | Spoofing | Web |
+|---|---|---|---|---|---|---|---|
+| xgb[sqrt] | 0.998 | 0.997 | 0.998 | 0.998 | 1.000 | 0.998 | 0.998 |
+| vote[sqrt] | 1.000 | 0.999 | 0.999 | 0.999 | 1.000 | 1.000 | 1.000 |
+| iforest | 0.990 | 0.990 | 0.990 | 0.990 | 0.990 | 0.990 | 0.990 |
+| knn-agg | 0.998 | 0.998 | 0.998 | 0.998 | 0.998 | 0.998 | 0.998 |
+| flow-knn | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| ssl-recon | 0.999 | 0.999 | 0.999 | 0.999 | 0.999 | 0.999 | 0.999 |
+| ssl-knn | 0.998 | 0.998 | 0.998 | 0.998 | 0.998 | 0.998 | 0.998 |
+| and:vote[sqrt]+flow-knn | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| and:vote[sqrt]+iforest | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| and:vote[sqrt]+knn-agg | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| and:vote[sqrt]+ssl-knn | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| and:vote[sqrt]+ssl-recon | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| or:vote[sqrt]+flow-knn | 0.999 | 0.999 | 0.999 | 0.999 | 1.000 | 1.000 | 0.999 |
+| or:vote[sqrt]+iforest | 0.989 | 0.989 | 0.989 | 0.989 | 0.990 | 0.990 | 0.989 |
+| or:vote[sqrt]+knn-agg | 0.997 | 0.997 | 0.997 | 0.997 | 0.998 | 0.998 | 0.997 |
+| or:vote[sqrt]+ssl-knn | 0.997 | 0.997 | 0.997 | 0.997 | 0.998 | 0.998 | 0.997 |
+| or:vote[sqrt]+ssl-recon | 0.998 | 0.998 | 0.998 | 0.998 | 0.999 | 0.999 | 0.998 |
+
+## recall of the other (seen) attack categories; mean over seeds
+| model | BruteForce | DDoS | DoS | Mirai | Recon | Spoofing | Web |
+|---|---|---|---|---|---|---|---|
+| xgb[sqrt] | 0.997 | 0.993 | 0.996 | 0.996 | 0.999 | 0.997 | 0.997 |
+| vote[sqrt] | 0.974 | 0.966 | 0.970 | 0.971 | 0.997 | 0.974 | 0.975 |
+| iforest | 0.935 | 0.862 | 0.918 | 0.924 | 0.966 | 0.957 | 0.935 |
+| knn-agg | 0.952 | 0.892 | 0.938 | 0.942 | 0.980 | 0.968 | 0.953 |
+| flow-knn | 0.945 | 0.877 | 0.930 | 0.934 | 0.972 | 0.969 | 0.946 |
+| ssl-recon | 0.916 | 0.828 | 0.919 | 0.900 | 0.943 | 0.941 | 0.917 |
+| ssl-knn | 0.934 | 0.859 | 0.928 | 0.922 | 0.960 | 0.955 | 0.935 |
+| and:vote[sqrt]+flow-knn | 0.944 | 0.876 | 0.928 | 0.933 | 0.972 | 0.967 | 0.945 |
+| and:vote[sqrt]+iforest | 0.934 | 0.861 | 0.917 | 0.923 | 0.966 | 0.956 | 0.935 |
+| and:vote[sqrt]+knn-agg | 0.950 | 0.889 | 0.936 | 0.940 | 0.979 | 0.967 | 0.951 |
+| and:vote[sqrt]+ssl-knn | 0.933 | 0.857 | 0.927 | 0.921 | 0.960 | 0.954 | 0.934 |
+| and:vote[sqrt]+ssl-recon | 0.915 | 0.826 | 0.917 | 0.898 | 0.943 | 0.939 | 0.916 |
+| or:vote[sqrt]+flow-knn | 0.976 | 0.968 | 0.971 | 0.973 | 0.997 | 0.976 | 0.976 |
+| or:vote[sqrt]+iforest | 0.975 | 0.967 | 0.970 | 0.972 | 0.997 | 0.975 | 0.975 |
+| or:vote[sqrt]+knn-agg | 0.976 | 0.969 | 0.972 | 0.973 | 0.997 | 0.976 | 0.976 |
+| or:vote[sqrt]+ssl-knn | 0.975 | 0.967 | 0.971 | 0.972 | 0.997 | 0.975 | 0.975 |
+| or:vote[sqrt]+ssl-recon | 0.975 | 0.968 | 0.971 | 0.972 | 0.998 | 0.976 | 0.976 |
+
+## criterion B: held-out recall ≥ xgb[sqrt] + 0.2 with benign recall ≥ 0.9 (scorers and `or` hybrids, means over seeds)
+| category | xgb held-out R | best candidate | its held-out R | Δ | benign R | paired [seeds > 0] | passes |
+|---|---|---|---|---|---|---|---|
+| BruteForce | 0.569 | or:vote[sqrt]+ssl-recon | 0.709 | +0.140 | 0.998 | +0.140 [5/5] | no |
+| DDoS | 1.000 | knn-agg | 1.000 | +0.000 | 0.998 | +0.000 [2/5] | no |
+| DoS | 1.000 | knn-agg | 1.000 | +0.000 | 0.998 | +0.000 [0/5] | no |
+| Mirai | 1.000 | knn-agg | 1.000 | +0.000 | 0.998 | +0.000 [0/5] | no |
+| Recon | 0.372 | or:vote[sqrt]+flow-knn | 0.312 | -0.060 | 1.000 | -0.060 [0/5] | no |
+| Spoofing | 0.782 | or:vote[sqrt]+knn-agg | 0.389 | -0.393 | 0.998 | -0.393 [0/5] | no |
+| Web | 0.749 | or:vote[sqrt]+ssl-knn | 0.197 | -0.552 | 0.997 | -0.552 [0/5] | no |
+
+Criterion B: 0 / 7 categories (NOT met; needs ≥ 3)
+
+## inner thresholds (99th percentile of the held-out training benign capture): spread across inner captures
+- iforest: relative std of the inner thresholds 0.07 (mean over folds and seeds)
+- knn-agg: relative std of the inner thresholds 0.48 (mean over folds and seeds)
+- flow-knn: relative std of the inner thresholds 0.37 (mean over folds and seeds)
+- ssl-recon: relative std of the inner thresholds 0.13 (mean over folds and seeds)
+- ssl-knn: relative std of the inner thresholds 0.25 (mean over folds and seeds)
+
+seed 1: 0.28 h
+seed 2: 0.29 h
+seed 3: 0.29 h
+seed 4: 0.29 h
+seed 42: 0.29 h

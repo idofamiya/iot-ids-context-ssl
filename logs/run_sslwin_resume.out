@@ -1,0 +1,3 @@
+start 15:50:29 mode main seeds 1 2 3 4 on cores 14-27 extra: 
+seed 1 ok 17:29:06
+seed 2 will finish on its own; chain stopped 18:42:09 before seed 3 (shutdown)

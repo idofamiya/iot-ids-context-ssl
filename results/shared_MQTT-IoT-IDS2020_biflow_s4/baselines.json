@@ -1,0 +1,300 @@
+{
+  "args": {
+    "data": "~/datasets/shared/MQTT-IoT-IDS2020_biflow.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "test_cap": null,
+    "loo_min_rows": 1000,
+    "drop": "",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 4,
+    "out": "results/shared_MQTT-IoT-IDS2020_biflow_s4"
+  },
+  "meta_file": "~/datasets/shared/MQTT-IoT-IDS2020_biflow.meta.json",
+  "numeric_features": [
+    "dur",
+    "src_pkts",
+    "dst_pkts",
+    "src_bytes",
+    "dst_bytes",
+    "tot_pkts",
+    "tot_bytes",
+    "src_mean_pkt_len",
+    "dst_mean_pkt_len",
+    "pkt_rate",
+    "byte_rate",
+    "dst_pkt_share"
+  ],
+  "categorical_features": [
+    "proto"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "proto": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "proto": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "proto": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "MQTT_BruteForce": "block split inside 1 file(s): last 20% of rows in test",
+    "Normal": "file holdout: 2/5 files in test (44% of rows)",
+    "Scan_A": "block split inside 1 file(s): last 20% of rows in test",
+    "Scan_sU": "block split inside 1 file(s): last 20% of rows in test",
+    "Sparta_SSH_BruteForce": "block split inside 1 file(s): last 20% of rows in test"
+  },
+  "loo_folds": {},
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 162193,
+      "test_rows": 97186,
+      "accuracy": 0.9952770975243348,
+      "macro_f1": 0.9904090277881137,
+      "weighted_f1": 0.9952455291407422,
+      "benign_recall": 0.9999397503253482,
+      "attack_recall": 0.9680236653049725,
+      "fit_seconds": 0.9,
+      "top_features": [
+        [
+          "pkt_rate",
+          0.1927
+        ],
+        [
+          "byte_rate",
+          0.1753
+        ],
+        [
+          "src_mean_pkt_len",
+          0.1336
+        ],
+        [
+          "dst_pkt_share",
+          0.1274
+        ],
+        [
+          "src_bytes",
+          0.0849
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 162193,
+      "test_rows": 97186,
+      "accuracy": 0.995205070689194,
+      "macro_f1": 0.9902607303438287,
+      "weighted_f1": 0.9951725111305553,
+      "benign_recall": 0.9999397503253482,
+      "attack_recall": 0.9675306381180449,
+      "fit_seconds": 0.2,
+      "top_features": [
+        [
+          "byte_rate",
+          0.876
+        ],
+        [
+          "src_pkts",
+          0.1115
+        ],
+        [
+          "dst_mean_pkt_len",
+          0.0092
+        ],
+        [
+          "src_bytes",
+          0.001
+        ],
+        [
+          "dst_bytes",
+          0.0009
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 3,
+      "train_rows": 162193,
+      "test_rows": 97186,
+      "accuracy": 0.9952359393328257,
+      "macro_f1": 0.9860764510992985,
+      "weighted_f1": 0.9951765906952595,
+      "benign_recall": 0.9999397503253482,
+      "attack_recall": 0.967741935483871,
+      "fit_seconds": 0.8,
+      "top_features": [
+        [
+          "pkt_rate",
+          0.1391
+        ],
+        [
+          "tot_bytes",
+          0.1326
+        ],
+        [
+          "src_bytes",
+          0.1296
+        ],
+        [
+          "byte_rate",
+          0.1267
+        ],
+        [
+          "dst_bytes",
+          0.1107
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 3,
+      "train_rows": 162193,
+      "test_rows": 97186,
+      "accuracy": 0.9946803037474533,
+      "macro_f1": 0.9829486184167603,
+      "weighted_f1": 0.9946023149150977,
+      "benign_recall": 0.9999397503253482,
+      "attack_recall": 0.9675306381180449,
+      "fit_seconds": 0.5,
+      "top_features": [
+        [
+          "byte_rate",
+          0.6318
+        ],
+        [
+          "src_bytes",
+          0.134
+        ],
+        [
+          "dst_bytes",
+          0.1279
+        ],
+        [
+          "src_pkts",
+          0.0837
+        ],
+        [
+          "dst_mean_pkt_len",
+          0.0204
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 162193,
+      "test_rows": 97186,
+      "accuracy": 0.9952976766200893,
+      "macro_f1": 0.983742361656234,
+      "weighted_f1": 0.9951737140396207,
+      "benign_recall": 0.9999759001301393,
+      "attack_recall": 0.9679532328496971,
+      "fit_seconds": 0.7,
+      "top_features": [
+        [
+          "src_mean_pkt_len",
+          0.1497
+        ],
+        [
+          "tot_bytes",
+          0.1215
+        ],
+        [
+          "src_bytes",
+          0.1127
+        ],
+        [
+          "pkt_rate",
+          0.1085
+        ],
+        [
+          "dst_bytes",
+          0.1045
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 162193,
+      "test_rows": 97186,
+      "accuracy": 0.9946803037474533,
+      "macro_f1": 0.9813708625145164,
+      "weighted_f1": 0.9945136417525049,
+      "benign_recall": 0.9999397503253482,
+      "attack_recall": 0.9639385828989998,
+      "fit_seconds": 0.7,
+      "top_features": [
+        [
+          "byte_rate",
+          0.3382
+        ],
+        [
+          "dst_pkts",
+          0.1651
+        ],
+        [
+          "src_pkts",
+          0.1219
+        ],
+        [
+          "proto",
+          0.1124
+        ],
+        [
+          "src_bytes",
+          0.094
+        ]
+      ]
+    }
+  ]
+}

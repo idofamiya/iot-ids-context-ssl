@@ -1,0 +1,2 @@
+BoT-IoT: 71,370,443 rows, 72 row groups, proto {np.str_('icmp'): 32289, np.str_('other'): 2867, np.str_('tcp'): 33659841, np.str_('udp'): 37675446}, 89s
+IoT-23: 325,309,946 rows, 391 row groups, proto {np.str_('icmp'): 54895, np.str_('tcp'): 324614645, np.str_('udp'): 640406}, 384s

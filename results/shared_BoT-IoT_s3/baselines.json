@@ -1,0 +1,306 @@
+{
+  "args": {
+    "data": "~/datasets/shared/BoT-IoT.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "test_cap": null,
+    "loo_min_rows": 1000,
+    "drop": "",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 3,
+    "out": "results/shared_BoT-IoT_s3"
+  },
+  "meta_file": "~/datasets/shared/BoT-IoT.meta.json",
+  "numeric_features": [
+    "dur",
+    "src_pkts",
+    "dst_pkts",
+    "src_bytes",
+    "dst_bytes",
+    "tot_pkts",
+    "tot_bytes",
+    "src_mean_pkt_len",
+    "dst_mean_pkt_len",
+    "pkt_rate",
+    "byte_rate",
+    "dst_pkt_share"
+  ],
+  "categorical_features": [
+    "proto"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "proto": {
+        "train_levels": 4,
+        "kept": 4,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "proto": {
+        "train_levels": 4,
+        "kept": 4,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "proto": {
+        "train_levels": 4,
+        "kept": 4,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "DDoS_HTTP": "block split inside 1 file(s): last 20% of rows in test",
+    "DDoS_TCP": "file holdout: 4/21 files in test (20% of rows)",
+    "DDoS_UDP": "file holdout: 5/20 files in test (23% of rows)",
+    "DoS_HTTP": "block split inside 1 file(s): last 20% of rows in test",
+    "DoS_TCP": "file holdout: 5/14 files in test (27% of rows)",
+    "DoS_UDP": "file holdout: 4/19 files in test (21% of rows)",
+    "Normal": "file holdout: 11/54 files in test (59% of rows)",
+    "Reconnaissance_OS_Fingerprint": "block split inside 1 file(s): last 20% of rows in test",
+    "Reconnaissance_Service_Scan": "block split inside 2 file(s): last 20% of rows in test",
+    "Theft_Data_Exfiltration": "block split inside 1 file(s): last 20% of rows in test",
+    "Theft_Keylogging": "block split inside 1 file(s): last 20% of rows in test"
+  },
+  "loo_folds": {},
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1555062,
+      "test_rows": 444938,
+      "accuracy": 0.9999348223797473,
+      "macro_f1": 0.9559107512401646,
+      "weighted_f1": 0.9999323469422764,
+      "benign_recall": 0.847457627118644,
+      "attack_recall": 0.9999955032028438,
+      "fit_seconds": 10.8,
+      "top_features": [
+        [
+          "src_bytes",
+          0.1696
+        ],
+        [
+          "tot_bytes",
+          0.1482
+        ],
+        [
+          "tot_pkts",
+          0.1302
+        ],
+        [
+          "src_mean_pkt_len",
+          0.1146
+        ],
+        [
+          "proto",
+          0.0922
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1555062,
+      "test_rows": 444938,
+      "accuracy": 0.9999572974212138,
+      "macro_f1": 0.9722925272359064,
+      "weighted_f1": 0.9999566129500163,
+      "benign_recall": 0.9152542372881356,
+      "attack_recall": 0.9999910064056875,
+      "fit_seconds": 0.9,
+      "top_features": [
+        [
+          "tot_pkts",
+          0.3212
+        ],
+        [
+          "tot_bytes",
+          0.1823
+        ],
+        [
+          "dst_pkt_share",
+          0.115
+        ],
+        [
+          "byte_rate",
+          0.1003
+        ],
+        [
+          "dst_mean_pkt_len",
+          0.0594
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 1555062,
+      "test_rows": 444938,
+      "accuracy": 0.8260499215621053,
+      "macro_f1": 0.7020093987559579,
+      "weighted_f1": 0.8248323305948502,
+      "benign_recall": 0.847457627118644,
+      "attack_recall": 0.9999910064056875,
+      "fit_seconds": 13.4,
+      "top_features": [
+        [
+          "byte_rate",
+          0.2615
+        ],
+        [
+          "dur",
+          0.2213
+        ],
+        [
+          "pkt_rate",
+          0.1638
+        ],
+        [
+          "src_bytes",
+          0.1063
+        ],
+        [
+          "tot_bytes",
+          0.0644
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 1555062,
+      "test_rows": 444938,
+      "accuracy": 0.8481159172738674,
+      "macro_f1": 0.7107634398821994,
+      "weighted_f1": 0.8476509739342085,
+      "benign_recall": 0.8305084745762712,
+      "attack_recall": 0.9999932548042657,
+      "fit_seconds": 5.1,
+      "top_features": [
+        [
+          "tot_pkts",
+          0.2523
+        ],
+        [
+          "tot_bytes",
+          0.1935
+        ],
+        [
+          "src_pkts",
+          0.1227
+        ],
+        [
+          "byte_rate",
+          0.1172
+        ],
+        [
+          "src_bytes",
+          0.0889
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 11,
+      "train_rows": 1555062,
+      "test_rows": 444938,
+      "accuracy": 0.8205997240064908,
+      "macro_f1": 0.5428091344309416,
+      "weighted_f1": 0.8200599177422276,
+      "benign_recall": 0.864406779661017,
+      "attack_recall": 0.9999887580071094,
+      "fit_seconds": 13.4,
+      "top_features": [
+        [
+          "src_mean_pkt_len",
+          0.1644
+        ],
+        [
+          "dur",
+          0.1613
+        ],
+        [
+          "byte_rate",
+          0.1479
+        ],
+        [
+          "pkt_rate",
+          0.1462
+        ],
+        [
+          "proto",
+          0.1228
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 11,
+      "train_rows": 1555062,
+      "test_rows": 444938,
+      "accuracy": 0.8527592608408362,
+      "macro_f1": 0.6066379449577928,
+      "weighted_f1": 0.8512951667439494,
+      "benign_recall": 0.8248587570621468,
+      "attack_recall": 0.9999887580071094,
+      "fit_seconds": 11.1,
+      "top_features": [
+        [
+          "src_mean_pkt_len",
+          0.4479
+        ],
+        [
+          "proto",
+          0.3187
+        ],
+        [
+          "src_pkts",
+          0.0431
+        ],
+        [
+          "tot_bytes",
+          0.0379
+        ],
+        [
+          "byte_rate",
+          0.0378
+        ]
+      ]
+    }
+  ]
+}

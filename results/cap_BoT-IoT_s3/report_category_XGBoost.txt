@@ -1,0 +1,11 @@
+                precision    recall  f1-score   support
+
+          DDoS     0.8388    0.9079    0.8719    234292
+           DoS     0.8752    0.7958    0.8336    200292
+        Normal     0.9000    0.7258    0.8036        62
+Reconnaissance     0.9959    0.8869    0.9383     10170
+         Theft     0.0000    0.0000    0.0000         7
+
+      accuracy                         0.8569    444823
+     macro avg     0.7220    0.6633    0.6895    444823
+  weighted avg     0.8588    0.8569    0.8562    444823

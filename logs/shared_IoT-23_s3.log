@@ -1,0 +1,45 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 12 numeric + 1 categorical features in 15s
+data=~/datasets/shared/IoT-23.parquet  meta=~/datasets/shared/IoT-23.meta.json  split=file  dropped=none
+numeric: ['dur', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'tot_pkts', 'tot_bytes', 'src_mean_pkt_len', 'dst_mean_pkt_len', 'pkt_rate', 'byte_rate', 'dst_pkt_share']
+categorical: ['proto']
+File split (cap=None): 526,075 test rows (26.3%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 6/23 files in test (27% of rows)
+  C&C                        file holdout: 2/5 files in test (44% of rows)
+  C&C-HeartBeat              file holdout: 2/4 files in test (37% of rows)
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  C&C-Torii                  block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 4/6 files in test (30% of rows)
+  Okiru                      file holdout: 1/5 files in test (22% of rows)
+  PartOfAHorizontalPortScan  file holdout: 2/11 files in test (27% of rows)
+  PartOfAHorizontalPortScan-Attack block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=binary: 2 classes, train 1,473,925, test 526,075
+  RandomForest acc=0.9042  macroF1=0.5099  weightedF1=0.8635  benignR=0.0370  attackR=0.9982  fit=5s  top=[('proto', 0.3009), ('byte_rate', 0.1815), ('pkt_rate', 0.1339)]
+  XGBoost      acc=0.9022  macroF1=0.4868  weightedF1=0.8582  benignR=0.0129  attackR=0.9986  fit=1s  top=[('src_pkts', 0.8671), ('proto', 0.0937), ('pkt_rate', 0.0204)]
+[category] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=category: 6 classes, train 1,473,925, test 526,075
+  RandomForest acc=0.7193  macroF1=0.4384  weightedF1=0.6338  benignR=0.0370  attackR=0.9967  fit=4s  top=[('byte_rate', 0.2203), ('pkt_rate', 0.168), ('src_bytes', 0.1039)]
+  XGBoost      acc=0.7168  macroF1=0.4307  weightedF1=0.6291  benignR=0.0129  attackR=0.9985  fit=6s  top=[('src_pkts', 0.2544), ('pkt_rate', 0.2535), ('byte_rate', 0.1571)]
+[label] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=label: 11 classes, train 1,473,925, test 526,075
+  RandomForest acc=0.7203  macroF1=0.2937  weightedF1=0.6347  benignR=0.0371  attackR=0.9967  fit=5s  top=[('byte_rate', 0.2205), ('pkt_rate', 0.1724), ('proto', 0.1)]
+  XGBoost      acc=0.7184  macroF1=0.2906  weightedF1=0.6318  benignR=0.0294  attackR=0.9985  fit=9s  top=[('src_pkts', 0.3305), ('pkt_rate', 0.2126), ('byte_rate', 0.1441)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.9042   0.5099   0.8635   0.0370   0.9982      5
+binary    XGBoost          -       2    0.9022   0.4868   0.8582   0.0129   0.9986      1
+category  RandomForest     -       6    0.7193   0.4384   0.6338   0.0370   0.9967      4
+category  XGBoost          -       6    0.7168   0.4307   0.6291   0.0129   0.9985      6
+label     RandomForest     -      11    0.7203   0.2937   0.6347   0.0371   0.9967      5
+label     XGBoost          -      11    0.7184   0.2906   0.6318   0.0294   0.9985      9
+
+Per-class reports and baselines.json in ~/ciciot2023/results/shared_IoT-23_s3

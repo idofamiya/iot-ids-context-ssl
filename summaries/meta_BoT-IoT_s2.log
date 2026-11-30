@@ -1,0 +1,45 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 71,370,443 rows x 15 numeric + 3 categorical features in 4s
+data=~/datasets/BoT-IoT.parquet  meta=~/datasets/BoT-IoT.meta.json  split=file  dropped=none
+numeric: ['pkts', 'bytes', 'dur', 'mean', 'stddev', 'sum', 'min', 'max', 'spkts', 'dpkts', 'sbytes', 'dbytes', 'rate', 'srate', 'drate']
+categorical: ['flgs', 'proto', 'state']
+File split: 431,111 test rows (21.6%)
+  DDoS_HTTP                  block split inside 1 file(s): last 20% of rows in test
+  DDoS_TCP                   file holdout: 4/21 files in test
+  DDoS_UDP                   file holdout: 4/20 files in test
+  DoS_HTTP                   block split inside 1 file(s): last 20% of rows in test
+  DoS_TCP                    file holdout: 3/14 files in test
+  DoS_UDP                    file holdout: 4/19 files in test
+  Normal                     file holdout: 23/42 files in test
+  Reconnaissance_OS_Fingerprint block split inside 1 file(s): last 20% of rows in test
+  Reconnaissance_Service_Scan block split inside 2 file(s): last 20% of rows in test
+  Theft_Data_Exfiltration    block split inside 1 file(s): last 20% of rows in test
+  Theft_Keylogging           block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): flgs 7/7/0.00%, proto 5/5/0.00%, state 11/11/0.00%
+
+=== task=binary: 2 classes, train 1,568,889, test 431,111
+  RandomForest acc=1.0000  macroF1=0.9743  weightedF1=1.0000  fit=11s  top=[('sbytes', 0.171), ('bytes', 0.1552), ('proto', 0.1236)]
+  XGBoost      acc=1.0000  macroF1=0.9743  weightedF1=1.0000  fit=1s  top=[('state', 0.3748), ('drate', 0.1521), ('pkts', 0.0813)]
+[category] categorical levels (train / kept / share coded 'other'): flgs 7/7/0.00%, proto 5/5/0.00%, state 11/11/0.00%
+
+=== task=category: 5 classes, train 1,568,889, test 431,111
+  RandomForest acc=0.8629  macroF1=0.8380  weightedF1=0.8622  fit=21s  top=[('dur', 0.2037), ('rate', 0.1275), ('srate', 0.1246)]
+  XGBoost      acc=0.8953  macroF1=0.6812  weightedF1=0.8948  fit=5s  top=[('sbytes', 0.2523), ('dur', 0.1122), ('rate', 0.1106)]
+[label] categorical levels (train / kept / share coded 'other'): flgs 7/7/0.00%, proto 5/5/0.00%, state 11/11/0.00%
+
+=== task=label: 11 classes, train 1,568,889, test 431,111
+  RandomForest acc=0.8568  macroF1=0.6467  weightedF1=0.8563  fit=19s  top=[('proto', 0.1416), ('dur', 0.1355), ('srate', 0.1055)]
+  XGBoost      acc=0.8964  macroF1=0.6031  weightedF1=0.8960  fit=11s  top=[('proto', 0.2936), ('state', 0.2591), ('flgs', 0.121)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    1.0000   0.9743   1.0000     11
+binary    XGBoost            2    1.0000   0.9743   1.0000      1
+category  RandomForest       5    0.8629   0.8380   0.8622     21
+category  XGBoost            5    0.8953   0.6812   0.8948      5
+label     RandomForest      11    0.8568   0.6467   0.8563     19
+label     XGBoost           11    0.8964   0.6031   0.8960     11
+
+Per-class reports and baselines.json in ~/ciciot2023/results/meta_BoT-IoT_file_s2

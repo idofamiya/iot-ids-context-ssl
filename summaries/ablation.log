@@ -1,0 +1,178 @@
+
+###### results/random_all
+Loaded 2,000,000 of 46,776,697 rows x 39 features in 6s
+split=random  dropped=none
+
+=== task=binary: 2 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.9925  macroF1=0.9195  weightedF1=0.9926  fit=11s  top=[('Header_Length', 0.1033), ('Number', 0.0963), ('IAT', 0.0871)]
+  XGBoost      acc=0.9926  macroF1=0.9208  weightedF1=0.9926  fit=3s  top=[('Number', 0.9127), ('Max', 0.0232), ('HTTPS', 0.0125)]
+
+=== task=category: 8 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.8453  macroF1=0.6661  weightedF1=0.8395  fit=21s  top=[('IAT', 0.1697), ('Rate', 0.1687), ('Tot size', 0.073)]
+  XGBoost      acc=0.8574  macroF1=0.6765  weightedF1=0.8358  fit=17s  top=[('Tot sum', 0.2089), ('Number', 0.1939), ('AVG', 0.087)]
+
+=== task=label: 34 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.7858  macroF1=0.6016  weightedF1=0.7829  fit=24s  top=[('Rate', 0.1011), ('IAT', 0.0994), ('Protocol Type', 0.0698)]
+  XGBoost      acc=0.7881  macroF1=0.6018  weightedF1=0.7740  fit=70s  top=[('syn_count', 0.251), ('Protocol Type', 0.2005), ('ICMP', 0.1175)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.9925   0.9195   0.9926     11
+binary    XGBoost            2    0.9926   0.9208   0.9926      3
+category  RandomForest       8    0.8453   0.6661   0.8395     21
+category  XGBoost            8    0.8574   0.6765   0.8358     17
+label     RandomForest      34    0.7858   0.6016   0.7829     24
+label     XGBoost           34    0.7881   0.6018   0.7740     70
+
+Per-class reports and baselines.json in ~/ciciot2023/results/random_all
+
+###### results/random_noIAT
+Loaded 2,000,000 of 46,776,697 rows x 38 features in 6s
+split=random  dropped=['IAT']
+
+=== task=binary: 2 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.9923  macroF1=0.9166  weightedF1=0.9923  fit=10s  top=[('Number', 0.1344), ('Rate', 0.1124), ('Time_To_Live', 0.0854)]
+  XGBoost      acc=0.9926  macroF1=0.9208  weightedF1=0.9927  fit=3s  top=[('Number', 0.918), ('Max', 0.0216), ('HTTPS', 0.0119)]
+
+=== task=category: 8 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.8397  macroF1=0.6587  weightedF1=0.8306  fit=21s  top=[('Rate', 0.2606), ('AVG', 0.0876), ('Tot size', 0.0864)]
+  XGBoost      acc=0.8571  macroF1=0.6729  weightedF1=0.8354  fit=18s  top=[('Tot sum', 0.2105), ('Number', 0.199), ('AVG', 0.0929)]
+
+=== task=label: 34 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.7678  macroF1=0.5959  weightedF1=0.7632  fit=23s  top=[('Rate', 0.1441), ('Protocol Type', 0.0772), ('ICMP', 0.0719)]
+  XGBoost      acc=0.7881  macroF1=0.6011  weightedF1=0.7747  fit=69s  top=[('syn_count', 0.2467), ('Protocol Type', 0.2015), ('ICMP', 0.1205)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.9923   0.9166   0.9923     10
+binary    XGBoost            2    0.9926   0.9208   0.9927      3
+category  RandomForest       8    0.8397   0.6587   0.8306     21
+category  XGBoost            8    0.8571   0.6729   0.8354     18
+label     RandomForest      34    0.7678   0.5959   0.7632     23
+label     XGBoost           34    0.7881   0.6011   0.7747     69
+
+Per-class reports and baselines.json in ~/ciciot2023/results/random_noIAT
+
+###### results/file_all
+Loaded 2,000,000 of 46,776,697 rows x 39 features in 6s
+split=file  dropped=none
+File split: 481,065 test rows (24.1%)
+  Backdoor_Malware           block split inside 1 file(s): last 20% of rows in test
+  Benign                     file holdout: 2/4 files in test
+  BrowserHijacking           block split inside 1 file(s): last 20% of rows in test
+  CommandInjection           block split inside 1 file(s): last 20% of rows in test
+  DDoS-ACK_Fragmentation     file holdout: 3/13 files in test
+  DDoS-HTTP_Flood            block split inside 1 file(s): last 20% of rows in test
+  DDoS-ICMP_Flood            file holdout: 6/27 files in test
+  DDoS-ICMP_Fragmentation    file holdout: 4/20 files in test
+  DDoS-PSHACK_FLOOD          file holdout: 4/16 files in test
+  DDoS-RSTFINFLOOD           file holdout: 4/16 files in test
+  DDoS-SYN_Flood             file holdout: 4/16 files in test
+  DDoS-SlowLoris             block split inside 1 file(s): last 20% of rows in test
+  DDoS-SynonymousIP_Flood    file holdout: 3/14 files in test
+  DDoS-TCP_Flood             file holdout: 4/18 files in test
+  DDoS-UDP_Flood             file holdout: 5/21 files in test
+  DDoS-UDP_Fragmentation     file holdout: 3/13 files in test
+  DNS_Spoofing               block split inside 1 file(s): last 20% of rows in test
+  DictionaryBruteForce       block split inside 1 file(s): last 20% of rows in test
+  DoS-HTTP_Flood             block split inside 2 file(s): last 20% of rows in test
+  DoS-SYN_Flood              file holdout: 2/8 files in test
+  DoS-TCP_Flood              file holdout: 3/11 files in test
+  DoS-UDP_Flood              file holdout: 3/17 files in test
+  MITM-ArpSpoofing           block split inside 2 file(s): last 20% of rows in test
+  Mirai-greeth_flood         file holdout: 6/29 files in test
+  Mirai-greip_flood          file holdout: 5/22 files in test
+  Mirai-udpplain             file holdout: 5/25 files in test
+  Recon-HostDiscovery        block split inside 1 file(s): last 20% of rows in test
+  Recon-OSScan               block split inside 1 file(s): last 20% of rows in test
+  Recon-PingSweep            block split inside 1 file(s): last 20% of rows in test
+  Recon-PortScan             block split inside 1 file(s): last 20% of rows in test
+  SqlInjection               block split inside 1 file(s): last 20% of rows in test
+  Uploading_Attack           block split inside 1 file(s): last 20% of rows in test
+  VulnerabilityScan          block split inside 1 file(s): last 20% of rows in test
+  XSS                        block split inside 1 file(s): last 20% of rows in test
+
+=== task=binary: 2 classes, train 1,518,935, test 481,065
+  RandomForest acc=0.9916  macroF1=0.9428  weightedF1=0.9914  fit=10s  top=[('Time_To_Live', 0.0919), ('Header_Length', 0.0843), ('Rate', 0.083)]
+  XGBoost      acc=0.9917  macroF1=0.9444  weightedF1=0.9917  fit=3s  top=[('Number', 0.8885), ('Max', 0.0292), ('Min', 0.0133)]
+
+=== task=category: 8 classes, train 1,518,935, test 481,065
+  RandomForest acc=0.8326  macroF1=0.6704  weightedF1=0.8293  fit=19s  top=[('Rate', 0.1683), ('IAT', 0.1678), ('Tot size', 0.0706)]
+  XGBoost      acc=0.8552  macroF1=0.6870  weightedF1=0.8344  fit=14s  top=[('Tot sum', 0.2128), ('Number', 0.1955), ('AVG', 0.0953)]
+
+=== task=label: 34 classes, train 1,518,935, test 481,065
+  RandomForest acc=0.7647  macroF1=0.5974  weightedF1=0.7630  fit=20s  top=[('Rate', 0.0992), ('IAT', 0.0981), ('Protocol Type', 0.0738)]
+  XGBoost      acc=0.7590  macroF1=0.5917  weightedF1=0.7424  fit=61s  top=[('syn_count', 0.2729), ('Protocol Type', 0.1978), ('ICMP', 0.1124)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.9916   0.9428   0.9914     10
+binary    XGBoost            2    0.9917   0.9444   0.9917      3
+category  RandomForest       8    0.8326   0.6704   0.8293     20
+category  XGBoost            8    0.8552   0.6870   0.8344     14
+label     RandomForest      34    0.7647   0.5974   0.7630     20
+label     XGBoost           34    0.7590   0.5917   0.7424     61
+
+Per-class reports and baselines.json in ~/ciciot2023/results/file_all
+
+###### results/file_noIAT
+Loaded 2,000,000 of 46,776,697 rows x 38 features in 6s
+split=file  dropped=['IAT']
+File split: 481,065 test rows (24.1%)
+  Backdoor_Malware           block split inside 1 file(s): last 20% of rows in test
+  Benign                     file holdout: 2/4 files in test
+  BrowserHijacking           block split inside 1 file(s): last 20% of rows in test
+  CommandInjection           block split inside 1 file(s): last 20% of rows in test
+  DDoS-ACK_Fragmentation     file holdout: 3/13 files in test
+  DDoS-HTTP_Flood            block split inside 1 file(s): last 20% of rows in test
+  DDoS-ICMP_Flood            file holdout: 6/27 files in test
+  DDoS-ICMP_Fragmentation    file holdout: 4/20 files in test
+  DDoS-PSHACK_FLOOD          file holdout: 4/16 files in test
+  DDoS-RSTFINFLOOD           file holdout: 4/16 files in test
+  DDoS-SYN_Flood             file holdout: 4/16 files in test
+  DDoS-SlowLoris             block split inside 1 file(s): last 20% of rows in test
+  DDoS-SynonymousIP_Flood    file holdout: 3/14 files in test
+  DDoS-TCP_Flood             file holdout: 4/18 files in test
+  DDoS-UDP_Flood             file holdout: 5/21 files in test
+  DDoS-UDP_Fragmentation     file holdout: 3/13 files in test
+  DNS_Spoofing               block split inside 1 file(s): last 20% of rows in test
+  DictionaryBruteForce       block split inside 1 file(s): last 20% of rows in test
+  DoS-HTTP_Flood             block split inside 2 file(s): last 20% of rows in test
+  DoS-SYN_Flood              file holdout: 2/8 files in test
+  DoS-TCP_Flood              file holdout: 3/11 files in test
+  DoS-UDP_Flood              file holdout: 3/17 files in test
+  MITM-ArpSpoofing           block split inside 2 file(s): last 20% of rows in test
+  Mirai-greeth_flood         file holdout: 6/29 files in test
+  Mirai-greip_flood          file holdout: 5/22 files in test
+  Mirai-udpplain             file holdout: 5/25 files in test
+  Recon-HostDiscovery        block split inside 1 file(s): last 20% of rows in test
+  Recon-OSScan               block split inside 1 file(s): last 20% of rows in test
+  Recon-PingSweep            block split inside 1 file(s): last 20% of rows in test
+  Recon-PortScan             block split inside 1 file(s): last 20% of rows in test
+  SqlInjection               block split inside 1 file(s): last 20% of rows in test
+  Uploading_Attack           block split inside 1 file(s): last 20% of rows in test
+  VulnerabilityScan          block split inside 1 file(s): last 20% of rows in test
+  XSS                        block split inside 1 file(s): last 20% of rows in test
+
+=== task=binary: 2 classes, train 1,518,935, test 481,065
+  RandomForest acc=0.9910  macroF1=0.9387  weightedF1=0.9909  fit=10s  top=[('Number', 0.1239), ('Rate', 0.104), ('Time_To_Live', 0.0999)]
+  XGBoost      acc=0.9916  macroF1=0.9436  weightedF1=0.9915  fit=3s  top=[('Number', 0.8972), ('Max', 0.028), ('HTTPS', 0.0129)]
+
+=== task=category: 8 classes, train 1,518,935, test 481,065
+  RandomForest acc=0.8284  macroF1=0.6652  weightedF1=0.8217  fit=19s  top=[('Rate', 0.2607), ('AVG', 0.0868), ('Tot size', 0.0783)]
+  XGBoost      acc=0.8551  macroF1=0.6860  weightedF1=0.8341  fit=15s  top=[('Tot sum', 0.2243), ('Number', 0.1936), ('AVG', 0.0946)]
+
+=== task=label: 34 classes, train 1,518,935, test 481,065
+  RandomForest acc=0.7483  macroF1=0.5895  weightedF1=0.7446  fit=20s  top=[('Rate', 0.1403), ('Protocol Type', 0.0815), ('ICMP', 0.0713)]
+  XGBoost      acc=0.7597  macroF1=0.5927  weightedF1=0.7425  fit=62s  top=[('syn_count', 0.268), ('Protocol Type', 0.1957), ('ICMP', 0.1166)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.9910   0.9387   0.9909     10
+binary    XGBoost            2    0.9916   0.9436   0.9915      2
+category  RandomForest       8    0.8284   0.6652   0.8217     19
+category  XGBoost            8    0.8551   0.6860   0.8341     15
+label     RandomForest      34    0.7483   0.5895   0.7446     20
+label     XGBoost           34    0.7597   0.5927   0.7425     62
+
+Per-class reports and baselines.json in ~/ciciot2023/results/file_noIAT

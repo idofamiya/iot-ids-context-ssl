@@ -1,0 +1,14 @@
+mode=main seed=42 device=cuda (Quadro GP100) ssl=both methods=xgb,linear,ft,scratch weights=sqrt fractions=0.01,1.0
+
+W=100: 159,903 windows (38,292 test); read+preprocess 31s
+  pretraining on 121,611 training windows (labels unused)
+    pretrain[both] epoch 1/1 loss 3.3424 (mask 0.7816, contrast 2.5608) 17s
+  W=100 category (8 classes) labels=1%: 1,233 training windows, 38,292 test
+    xgb     [sqrt] F1=0.8020 benR=0.9827 attR=0.9945 DoS->DDoS=0.0749 DDoS->DoS=0.0885 1s
+    linear  [sqrt] F1=0.7047 benR=0.9485 attR=0.9929 DoS->DDoS=0.0735 DDoS->DoS=0.1080 6s
+    ft      [sqrt] F1=0.7468 benR=0.8925 attR=0.9955 DoS->DDoS=0.0581 DDoS->DoS=0.0561 42s
+    scratch [sqrt] F1=0.7573 benR=0.9175 attR=0.9948 DoS->DDoS=0.1260 DDoS->DoS=0.0920 43s
+  W=100 category (8 classes) labels=100%: 121,611 training windows, 38,292 test
+    xgb     [sqrt] F1=0.9430 benR=0.9967 attR=0.9976 DoS->DDoS=0.0247 DDoS->DoS=0.0543 11s
+    linear  [sqrt] F1=0.8064 benR=0.9570 attR=0.9947 DoS->DDoS=0.0528 DDoS->DoS=0.1069 3s
+    ft      [sqrt] F1=0.9323 benR=0.9940 attR=0.9959 DoS->DDoS=0.0129 DDoS->DoS=0.0446 43s

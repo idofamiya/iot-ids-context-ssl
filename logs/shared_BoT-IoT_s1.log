@@ -1,0 +1,45 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 71,370,443 rows x 12 numeric + 1 categorical features in 4s
+data=~/datasets/shared/BoT-IoT.parquet  meta=~/datasets/shared/BoT-IoT.meta.json  split=file  dropped=none
+numeric: ['dur', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'tot_pkts', 'tot_bytes', 'src_mean_pkt_len', 'dst_mean_pkt_len', 'pkt_rate', 'byte_rate', 'dst_pkt_share']
+categorical: ['proto']
+File split (cap=None): 437,153 test rows (21.9%)
+  DDoS_HTTP                  block split inside 1 file(s): last 20% of rows in test
+  DDoS_TCP                   file holdout: 5/21 files in test (23% of rows)
+  DDoS_UDP                   file holdout: 5/20 files in test (21% of rows)
+  DoS_HTTP                   block split inside 1 file(s): last 20% of rows in test
+  DoS_TCP                    file holdout: 3/14 files in test (24% of rows)
+  DoS_UDP                    file holdout: 4/19 files in test (20% of rows)
+  Normal                     file holdout: 29/46 files in test (20% of rows)
+  Reconnaissance_OS_Fingerprint block split inside 1 file(s): last 20% of rows in test
+  Reconnaissance_Service_Scan block split inside 2 file(s): last 20% of rows in test
+  Theft_Data_Exfiltration    block split inside 1 file(s): last 20% of rows in test
+  Theft_Keylogging           block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 4/4/0.00%
+
+=== task=binary: 2 classes, train 1,562,847, test 437,153
+  RandomForest acc=1.0000  macroF1=0.9286  weightedF1=1.0000  benignR=0.7759  attackR=1.0000  fit=11s  top=[('src_bytes', 0.1907), ('tot_bytes', 0.1458), ('proto', 0.1091)]
+  XGBoost      acc=1.0000  macroF1=0.9504  weightedF1=1.0000  benignR=0.8621  attackR=1.0000  fit=1s  top=[('tot_bytes', 0.2116), ('dst_mean_pkt_len', 0.1671), ('dst_pkt_share', 0.1258)]
+[category] categorical levels (train / kept / share coded 'other'): proto 4/4/0.00%
+
+=== task=category: 5 classes, train 1,562,847, test 437,153
+  RandomForest acc=0.8515  macroF1=0.7574  weightedF1=0.8520  benignR=0.8448  attackR=1.0000  fit=14s  top=[('byte_rate', 0.2425), ('dur', 0.2333), ('pkt_rate', 0.1679)]
+  XGBoost      acc=0.8671  macroF1=0.7239  weightedF1=0.8679  benignR=0.8966  attackR=1.0000  fit=5s  top=[('tot_pkts', 0.2089), ('src_pkts', 0.1871), ('byte_rate', 0.1442)]
+[label] categorical levels (train / kept / share coded 'other'): proto 4/4/0.00%
+
+=== task=label: 11 classes, train 1,562,847, test 437,153
+  RandomForest acc=0.8453  macroF1=0.6347  weightedF1=0.8455  benignR=0.8448  attackR=1.0000  fit=13s  top=[('dur', 0.1792), ('byte_rate', 0.1529), ('proto', 0.1465)]
+  XGBoost      acc=0.8704  macroF1=0.6601  weightedF1=0.8682  benignR=0.9483  attackR=1.0000  fit=11s  top=[('proto', 0.3861), ('src_mean_pkt_len', 0.3355), ('tot_bytes', 0.0563)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    1.0000   0.9286   1.0000   0.7759   1.0000     11
+binary    XGBoost          -       2    1.0000   0.9504   1.0000   0.8621   1.0000      1
+category  RandomForest     -       5    0.8515   0.7574   0.8520   0.8448   1.0000     14
+category  XGBoost          -       5    0.8671   0.7239   0.8679   0.8966   1.0000      5
+label     RandomForest     -      11    0.8453   0.6347   0.8455   0.8448   1.0000     13
+label     XGBoost          -      11    0.8704   0.6601   0.8682   0.9483   1.0000     11
+
+Per-class reports and baselines.json in ~/ciciot2023/results/shared_BoT-IoT_s1

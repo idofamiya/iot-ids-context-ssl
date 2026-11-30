@@ -1,0 +1,16 @@
+                               precision    recall  f1-score   support
+
+                    DDoS_HTTP     0.4286    0.3611    0.3920       108
+                     DDoS_TCP     0.8836    0.9920    0.9347    115905
+                     DDoS_UDP     0.8289    0.7032    0.7609    112436
+                     DoS_HTTP     0.5265    0.7457    0.6172       173
+                      DoS_TCP     0.9863    0.8291    0.9009     88534
+                      DoS_UDP     0.7414    0.8544    0.7939    112106
+                       Normal     0.9744    0.8736    0.9212        87
+Reconnaissance_OS_Fingerprint     0.7222    0.1043    0.1823      1994
+  Reconnaissance_Service_Scan     0.8140    0.9662    0.8836      8145
+             Theft_Keylogging     1.0000    0.1111    0.2000         9
+
+                     accuracy                         0.8454    439497
+                    macro avg     0.7906    0.6541    0.6587    439497
+                 weighted avg     0.8518    0.8454    0.8429    439497

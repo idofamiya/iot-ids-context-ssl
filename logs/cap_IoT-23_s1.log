@@ -1,0 +1,43 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 8 numeric + 7 categorical features in 15s
+data=~/datasets/IoT-23.parquet  meta=~/datasets/IoT-23.meta.json  split=file  dropped=none
+numeric: ['duration', 'orig_bytes', 'resp_bytes', 'missed_bytes', 'orig_pkts', 'orig_ip_bytes', 'resp_pkts', 'resp_ip_bytes']
+categorical: ['proto', 'service', 'conn_state', 'history', 'local_orig', 'local_resp', 'tunnel_parents']
+File split (cap=0.3): 564,297 test rows (28.2%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 17/22 files in test (29% of rows)
+  C&C                        file holdout: 3/6 files in test (22% of rows)
+  C&C-HeartBeat              file holdout: 1/4 files in test (17% of rows)
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 3/6 files in test (30% of rows)
+  Okiru                      file holdout: 1/5 files in test (22% of rows)
+  PartOfAHorizontalPortScan  file holdout: 4/10 files in test (30% of rows)
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 4/4/0.00%, conn_state 11/11/0.00%, history 27/27/0.67%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 0/0/0.02%
+
+=== task=binary: 2 classes, train 1,435,703, test 564,297
+  RandomForest acc=0.8885  macroF1=0.5174  weightedF1=0.8592  benignR=0.0603  attackR=0.9766  fit=4s  top=[('orig_pkts', 0.2336), ('orig_bytes', 0.219), ('orig_ip_bytes', 0.1997)]
+  XGBoost      acc=0.8892  macroF1=0.5176  weightedF1=0.8596  benignR=0.0600  attackR=0.9775  fit=1s  top=[('orig_bytes', 0.9188), ('orig_pkts', 0.0559), ('conn_state', 0.0132)]
+[category] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 4/4/0.00%, conn_state 11/11/0.00%, history 27/27/0.67%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 0/0/0.02%
+
+=== task=category: 6 classes, train 1,435,703, test 564,297
+  RandomForest acc=0.7367  macroF1=0.3464  weightedF1=0.6634  benignR=0.0604  attackR=0.9732  fit=5s  top=[('duration', 0.3043), ('orig_ip_bytes', 0.2541), ('orig_pkts', 0.1932)]
+  XGBoost      acc=0.7247  macroF1=0.3475  weightedF1=0.6582  benignR=0.0604  attackR=0.9774  fit=6s  top=[('orig_bytes', 0.5794), ('duration', 0.1557), ('orig_ip_bytes', 0.1177)]
+[label] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 4/4/0.00%, conn_state 11/11/0.00%, history 27/27/0.67%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 0/0/0.02%
+
+=== task=label: 9 classes, train 1,435,703, test 564,297
+  RandomForest acc=0.7367  macroF1=0.2339  weightedF1=0.6634  benignR=0.0603  attackR=0.9732  fit=5s  top=[('duration', 0.3041), ('orig_ip_bytes', 0.2548), ('orig_pkts', 0.1932)]
+  XGBoost      acc=0.7247  macroF1=0.2691  weightedF1=0.6582  benignR=0.0602  attackR=0.9774  fit=9s  top=[('orig_bytes', 0.6609), ('duration', 0.1107), ('orig_pkts', 0.1073)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.8885   0.5174   0.8592   0.0603   0.9766      4
+binary    XGBoost          -       2    0.8892   0.5176   0.8596   0.0600   0.9775      1
+category  RandomForest     -       6    0.7367   0.3464   0.6634   0.0604   0.9732      5
+category  XGBoost          -       6    0.7247   0.3475   0.6582   0.0604   0.9774      6
+label     RandomForest     -       9    0.7367   0.2339   0.6634   0.0603   0.9732      5
+label     XGBoost          -       9    0.7247   0.2691   0.6582   0.0602   0.9774      9
+
+Per-class reports and baselines.json in ~/ciciot2023/results/cap_IoT-23_s1

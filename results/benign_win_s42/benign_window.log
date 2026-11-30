@@ -1,0 +1,164 @@
+
+W=1: 297,091 windows (10,000 benign in 4 captures, 62,611 attack test), 297,091 rows; read 14s
+  fold BenignTraffic.pcap.csv: train 231,277 windows (6,797 benign), test 65,814 (3,203 benign)
+    W=1    window[none] F1=0.6745 benR=0.2510 attR=0.9947 AUC=0.9465 benR@.99=0.3512 benR@.999=0.0724 2s
+    W=1    row   [none] F1=0.6745 benR=0.2510 attR=0.9947 AUC=0.9465 benR@.99=0.3512 benR@.999=0.0724 1s
+    W=1    window[sqrt] F1=0.7490 benR=0.5442 attR=0.9726 AUC=0.9473 benR@.99=0.3444 benR@.999=0.0765 2s
+    W=1    row   [sqrt] F1=0.7490 benR=0.5442 attR=0.9726 AUC=0.9473 benR@.99=0.3444 benR@.999=0.0765 1s
+    W=1    window[bal ] F1=0.7139 benR=0.7140 attR=0.9323 AUC=0.9468 benR@.99=0.3456 benR@.999=0.0656 2s
+    W=1    row   [bal ] F1=0.7139 benR=0.7140 attR=0.9323 AUC=0.9468 benR@.99=0.3456 benR@.999=0.0656 1s
+  fold BenignTraffic1.pcap.csv: train 231,782 windows (7,302 benign), test 65,309 (2,698 benign)
+    W=1    window[none] F1=0.7282 benR=0.3458 attR=0.9950 AUC=0.9765 benR@.99=0.4918 benR@.999=0.1286 2s
+    W=1    row   [none] F1=0.7282 benR=0.3458 attR=0.9950 AUC=0.9765 benR@.99=0.4918 benR@.999=0.1286 1s
+    W=1    window[sqrt] F1=0.8008 benR=0.7654 attR=0.9700 AUC=0.9762 benR@.99=0.5070 benR@.999=0.1060 2s
+    W=1    row   [sqrt] F1=0.8008 benR=0.7654 attR=0.9700 AUC=0.9762 benR@.99=0.5070 benR@.999=0.1060 1s
+    W=1    window[bal ] F1=0.6987 benR=0.9451 attR=0.9027 AUC=0.9758 benR@.99=0.5104 benR@.999=0.0834 2s
+    W=1    row   [bal ] F1=0.6987 benR=0.9451 attR=0.9027 AUC=0.9758 benR@.99=0.5104 benR@.999=0.0834 1s
+  fold BenignTraffic2.pcap.csv: train 231,620 windows (7,140 benign), test 65,471 (2,860 benign)
+    W=1    window[none] F1=0.7275 benR=0.3451 attR=0.9947 AUC=0.9767 benR@.99=0.5031 benR@.999=0.1112 2s
+    W=1    row   [none] F1=0.7275 benR=0.3451 attR=0.9947 AUC=0.9767 benR@.99=0.5031 benR@.999=0.1112 1s
+    W=1    window[sqrt] F1=0.8038 benR=0.7689 attR=0.9691 AUC=0.9765 benR@.99=0.5031 benR@.999=0.1287 2s
+    W=1    row   [sqrt] F1=0.8038 benR=0.7689 attR=0.9691 AUC=0.9765 benR@.99=0.5031 benR@.999=0.1287 1s
+    W=1    window[bal ] F1=0.7065 benR=0.9493 attR=0.9027 AUC=0.9753 benR@.99=0.4846 benR@.999=0.0997 2s
+    W=1    row   [bal ] F1=0.7065 benR=0.9493 attR=0.9027 AUC=0.9753 benR@.99=0.4846 benR@.999=0.0997 1s
+  fold BenignTraffic3.pcap.csv: train 233,241 windows (8,761 benign), test 63,850 (1,239 benign)
+    W=1    window[none] F1=0.7454 benR=0.4568 attR=0.9927 AUC=0.9771 benR@.99=0.5375 benR@.999=0.1186 2s
+    W=1    row   [none] F1=0.7454 benR=0.4568 attR=0.9927 AUC=0.9771 benR@.99=0.5375 benR@.999=0.1186 1s
+    W=1    window[sqrt] F1=0.7209 benR=0.8144 attR=0.9660 AUC=0.9774 benR@.99=0.5383 benR@.999=0.1404 2s
+    W=1    row   [sqrt] F1=0.7209 benR=0.8144 attR=0.9660 AUC=0.9774 benR@.99=0.5383 benR@.999=0.1404 1s
+    W=1    window[bal ] F1=0.6129 benR=0.9435 attR=0.9036 AUC=0.9767 benR@.99=0.5214 benR@.999=0.1388 2s
+    W=1    row   [bal ] F1=0.6129 benR=0.9435 attR=0.9036 AUC=0.9767 benR@.99=0.5214 benR@.999=0.1388 1s
+
+W=10: 244,470 windows (10,000 benign in 4 captures, 51,789 attack test), 2,444,700 rows; read 15s
+  fold BenignTraffic.pcap.csv: train 189,426 windows (6,745 benign), test 55,044 (3,255 benign)
+    W=10   window[none] F1=0.7400 benR=0.3594 attR=0.9954 AUC=0.9704 benR@.99=0.4636 benR@.999=0.2304 2s
+    W=10   vote  [none] F1=0.6895 benR=0.2648 attR=0.9969 AUC=0.9725 benR@.99=0.4879 benR@.999=0.1690 5s
+    W=10   row   [none] F1=0.7269 benR=0.3601 attR=0.9908 AUC=0.9607 benR@.99=0.3803 benR@.999=0.0811 5s
+    W=10   ctx   [none] F1=0.7362 benR=0.3521 attR=0.9955 AUC=0.9715 benR@.99=0.4541 benR@.999=0.2221 15s
+    W=10   ens   [none] F1=0.7309 benR=0.3367 attR=0.9966 AUC=0.9729 benR@.99=0.4796 benR@.999=0.2203 7s
+    W=10   window[sqrt] F1=0.7728 benR=0.4544 attR=0.9907 AUC=0.9709 benR@.99=0.4642 benR@.999=0.2381 2s
+    W=10   vote  [sqrt] F1=0.8167 benR=0.6200 attR=0.9827 AUC=0.9735 benR@.99=0.4642 benR@.999=0.1450 5s
+    W=10   row   [sqrt] F1=0.7712 benR=0.6077 attR=0.9673 AUC=0.9614 benR@.99=0.3733 benR@.999=0.0897 5s
+    W=10   ctx   [sqrt] F1=0.7735 benR=0.4553 attR=0.9908 AUC=0.9710 benR@.99=0.4685 benR@.999=0.2246 15s
+    W=10   ens   [sqrt] F1=0.7784 benR=0.4740 attR=0.9896 AUC=0.9737 benR@.99=0.4713 benR@.999=0.1948 7s
+    W=10   window[bal ] F1=0.7805 benR=0.5011 attR=0.9864 AUC=0.9687 benR@.99=0.4535 benR@.999=0.2181 2s
+    W=10   vote  [bal ] F1=0.8017 benR=0.8178 attR=0.9520 AUC=0.9739 benR@.99=0.4507 benR@.999=0.1339 5s
+    W=10   row   [bal ] F1=0.7571 benR=0.7767 attR=0.9356 AUC=0.9620 benR@.99=0.3739 benR@.999=0.0707 5s
+    W=10   ctx   [bal ] F1=0.7816 benR=0.5017 attR=0.9867 AUC=0.9714 benR@.99=0.4571 benR@.999=0.2154 15s
+    W=10   ens   [bal ] F1=0.7899 benR=0.5475 attR=0.9830 AUC=0.9739 benR@.99=0.4639 benR@.999=0.1813 7s
+  fold BenignTraffic1.pcap.csv: train 189,927 windows (7,246 benign), test 54,543 (2,754 benign)
+    W=10   window[none] F1=0.9263 benR=0.8275 attR=0.9948 AUC=0.9962 benR@.99=0.8922 benR@.999=0.6187 2s
+    W=10   vote  [none] F1=0.8274 benR=0.5283 attR=0.9972 AUC=0.9925 benR@.99=0.7651 benR@.999=0.3798 5s
+    W=10   row   [none] F1=0.8073 benR=0.5316 attR=0.9919 AUC=0.9839 benR@.99=0.5719 benR@.999=0.1260 5s
+    W=10   ctx   [none] F1=0.9239 benR=0.8297 attR=0.9941 AUC=0.9960 benR@.99=0.8903 benR@.999=0.6173 15s
+    W=10   ens   [none] F1=0.9190 benR=0.7829 attR=0.9963 AUC=0.9960 benR@.99=0.8874 benR@.999=0.5777 7s
+    W=10   window[sqrt] F1=0.9100 benR=0.9390 attR=0.9828 AUC=0.9959 benR@.99=0.8831 benR@.999=0.6184 2s
+    W=10   vote  [sqrt] F1=0.8891 benR=0.9488 attR=0.9762 AUC=0.9926 benR@.99=0.7709 benR@.999=0.2970 5s
+    W=10   row   [sqrt] F1=0.8271 benR=0.8903 attR=0.9607 AUC=0.9838 benR@.99=0.5614 benR@.999=0.1253 5s
+    W=10   ctx   [sqrt] F1=0.9111 benR=0.9361 attR=0.9833 AUC=0.9958 benR@.99=0.8882 benR@.999=0.6046 15s
+    W=10   ens   [sqrt] F1=0.9088 benR=0.9532 attR=0.9815 AUC=0.9956 benR@.99=0.8882 benR@.999=0.5236 7s
+    W=10   window[bal ] F1=0.8686 benR=0.9684 attR=0.9681 AUC=0.9955 benR@.99=0.8853 benR@.999=0.5737 2s
+    W=10   vote  [bal ] F1=0.7418 benR=0.9960 attR=0.9071 AUC=0.9924 benR@.99=0.7778 benR@.999=0.2603 5s
+    W=10   row   [bal ] F1=0.7345 benR=0.9789 attR=0.9048 AUC=0.9836 benR@.99=0.5556 benR@.999=0.1180 5s
+    W=10   ctx   [bal ] F1=0.8704 benR=0.9655 attR=0.9690 AUC=0.9951 benR@.99=0.8664 benR@.999=0.5650 15s
+    W=10   ens   [bal ] F1=0.8395 benR=0.9826 attR=0.9565 AUC=0.9951 benR@.99=0.8903 benR@.999=0.4303 7s
+  fold BenignTraffic2.pcap.csv: train 189,852 windows (7,171 benign), test 54,618 (2,829 benign)
+    W=10   window[none] F1=0.9298 benR=0.8459 attR=0.9942 AUC=0.9963 benR@.99=0.9017 benR@.999=0.5914 2s
+    W=10   vote  [none] F1=0.8273 benR=0.5270 attR=0.9973 AUC=0.9924 benR@.99=0.7554 benR@.999=0.3888 5s
+    W=10   row   [none] F1=0.8057 benR=0.5380 attR=0.9905 AUC=0.9833 benR@.99=0.5536 benR@.999=0.1326 5s
+    W=10   ctx   [none] F1=0.9272 benR=0.8455 attR=0.9936 AUC=0.9960 benR@.99=0.9003 benR@.999=0.6048 15s
+    W=10   ens   [none] F1=0.9197 benR=0.7904 attR=0.9959 AUC=0.9962 benR@.99=0.8982 benR@.999=0.5726 7s
+    W=10   window[sqrt] F1=0.9105 benR=0.9420 attR=0.9823 AUC=0.9959 benR@.99=0.8986 benR@.999=0.6154 2s
+    W=10   vote  [sqrt] F1=0.8909 benR=0.9463 attR=0.9763 AUC=0.9922 benR@.99=0.7466 benR@.999=0.3142 5s
+    W=10   row   [sqrt] F1=0.8265 benR=0.8788 attR=0.9607 AUC=0.9836 benR@.99=0.5490 benR@.999=0.1294 5s
+    W=10   ctx   [sqrt] F1=0.9110 benR=0.9399 attR=0.9826 AUC=0.9957 benR@.99=0.8908 benR@.999=0.5815 15s
+    W=10   ens   [sqrt] F1=0.9083 benR=0.9498 attR=0.9811 AUC=0.9955 benR@.99=0.8879 benR@.999=0.4913 7s
+    W=10   window[bal ] F1=0.8742 benR=0.9731 attR=0.9688 AUC=0.9957 benR@.99=0.8855 benR@.999=0.5702 2s
+    W=10   vote  [bal ] F1=0.7444 benR=0.9972 attR=0.9066 AUC=0.9920 benR@.99=0.7444 benR@.999=0.2637 5s
+    W=10   row   [bal ] F1=0.7381 benR=0.9830 attR=0.9045 AUC=0.9832 benR@.99=0.5387 benR@.999=0.1117 5s
+    W=10   ctx   [bal ] F1=0.8751 benR=0.9668 attR=0.9696 AUC=0.9953 benR@.99=0.8844 benR@.999=0.5465 15s
+    W=10   ens   [bal ] F1=0.8444 benR=0.9834 attR=0.9573 AUC=0.9950 benR@.99=0.8763 benR@.999=0.4199 7s
+  fold BenignTraffic3.pcap.csv: train 191,519 windows (8,838 benign), test 52,951 (1,162 benign)
+    W=10   window[none] F1=0.9034 benR=0.8855 attR=0.9933 AUC=0.9969 benR@.99=0.9096 benR@.999=0.6239 2s
+    W=10   vote  [none] F1=0.8481 benR=0.6687 attR=0.9947 AUC=0.9931 benR@.99=0.7762 benR@.999=0.3993 5s
+    W=10   row   [none] F1=0.7827 benR=0.6256 attR=0.9877 AUC=0.9857 benR@.99=0.5912 benR@.999=0.1463 5s
+    W=10   ctx   [none] F1=0.8994 benR=0.8752 attR=0.9932 AUC=0.9968 benR@.99=0.9182 benR@.999=0.6325 15s
+    W=10   ens   [none] F1=0.9080 benR=0.8520 attR=0.9949 AUC=0.9967 benR@.99=0.9174 benR@.999=0.5680 7s
+    W=10   window[sqrt] F1=0.8392 benR=0.9604 attR=0.9814 AUC=0.9967 benR@.99=0.9191 benR@.999=0.6093 2s
+    W=10   vote  [sqrt] F1=0.8053 benR=0.9621 attR=0.9748 AUC=0.9931 benR@.99=0.7771 benR@.999=0.3072 5s
+    W=10   row   [sqrt] F1=0.7361 benR=0.9200 attR=0.9595 AUC=0.9859 benR@.99=0.5929 benR@.999=0.1497 5s
+    W=10   ctx   [sqrt] F1=0.8457 benR=0.9587 attR=0.9825 AUC=0.9967 benR@.99=0.9096 benR@.999=0.5955 15s
+    W=10   ens   [sqrt] F1=0.8325 benR=0.9613 attR=0.9802 AUC=0.9963 benR@.99=0.9088 benR@.999=0.4974 7s
+    W=10   window[bal ] F1=0.7809 benR=0.9802 attR=0.9684 AUC=0.9965 benR@.99=0.8993 benR@.999=0.6050 3s
+    W=10   vote  [bal ] F1=0.6415 benR=0.9974 attR=0.9094 AUC=0.9929 benR@.99=0.7719 benR@.999=0.2694 5s
+    W=10   row   [bal ] F1=0.6365 benR=0.9880 attR=0.9069 AUC=0.9856 benR@.99=0.5964 benR@.999=0.1343 5s
+    W=10   ctx   [bal ] F1=0.7831 benR=0.9776 attR=0.9690 AUC=0.9961 benR@.99=0.8924 benR@.999=0.5671 15s
+    W=10   ens   [bal ] F1=0.7472 benR=0.9880 attR=0.9586 AUC=0.9959 benR@.99=0.8959 benR@.999=0.4587 8s
+
+W=100: 159,903 windows (10,000 benign in 4 captures, 34,293 attack test), 15,990,300 rows; read 18s
+  fold BenignTraffic.pcap.csv: train 122,302 windows (6,692 benign), test 37,601 (3,308 benign)
+    W=100  window[none] F1=0.7367 benR=0.3392 attR=0.9995 AUC=0.9904 benR@.99=0.7633 benR@.999=0.3730 1s
+    W=100  vote  [none] F1=0.8966 benR=0.6986 attR=0.9972 AUC=0.9946 benR@.99=0.8398 benR@.999=0.5441 4s
+    W=100  row   [none] F1=0.8484 benR=0.6085 attR=0.9920 AUC=0.9893 benR@.99=0.6490 benR@.999=0.2316 4s
+    W=100  ctx   [none] F1=0.7412 benR=0.3473 attR=0.9994 AUC=0.9907 benR@.99=0.7352 benR@.999=0.3782 10s
+    W=100  ens   [none] F1=0.7456 benR=0.3546 attR=0.9995 AUC=0.9946 benR@.99=0.8452 benR@.999=0.4184 6s
+    W=100  window[sqrt] F1=0.7460 benR=0.3570 attR=0.9991 AUC=0.9911 benR@.99=0.7636 benR@.999=0.3634 1s
+    W=100  vote  [sqrt] F1=0.9281 benR=0.8244 attR=0.9928 AUC=0.9950 benR@.99=0.8386 benR@.999=0.4577 4s
+    W=100  row   [sqrt] F1=0.8821 benR=0.7551 attR=0.9835 AUC=0.9894 benR@.99=0.6527 benR@.999=0.2279 4s
+    W=100  ctx   [sqrt] F1=0.7450 benR=0.3546 attR=0.9993 AUC=0.9903 benR@.99=0.7183 benR@.999=0.3727 10s
+    W=100  ens   [sqrt] F1=0.7636 benR=0.3915 attR=0.9985 AUC=0.9949 benR@.99=0.8443 benR@.999=0.3715 6s
+    W=100  window[bal ] F1=0.7611 benR=0.3857 attR=0.9988 AUC=0.9911 benR@.99=0.7724 benR@.999=0.3797 1s
+    W=100  vote  [bal ] F1=0.9258 benR=0.9008 attR=0.9825 AUC=0.9951 benR@.99=0.8395 benR@.999=0.2866 4s
+    W=100  row   [bal ] F1=0.8927 benR=0.8443 attR=0.9756 AUC=0.9894 benR@.99=0.6508 benR@.999=0.2243 4s
+    W=100  ctx   [bal ] F1=0.7539 benR=0.3718 attR=0.9989 AUC=0.9903 benR@.99=0.7376 benR@.999=0.3673 11s
+    W=100  ens   [bal ] F1=0.7901 benR=0.4456 attR=0.9979 AUC=0.9951 benR@.99=0.8428 benR@.999=0.3767 6s
+  fold BenignTraffic1.pcap.csv: train 122,917 windows (7,307 benign), test 36,986 (2,693 benign)
+    W=100  window[none] F1=0.9886 benR=0.9837 attR=0.9980 AUC=0.9999 benR@.99=1.0000 benR@.999=0.9707 2s
+    W=100  vote  [none] F1=0.9755 benR=0.9536 attR=0.9965 AUC=0.9993 benR@.99=0.9911 benR@.999=0.8206 4s
+    W=100  row   [none] F1=0.9395 benR=0.9001 attR=0.9900 AUC=0.9962 benR@.99=0.9005 benR@.999=0.4003 4s
+    W=100  ctx   [none] F1=0.9889 benR=0.9844 attR=0.9980 AUC=0.9999 benR@.99=0.9996 benR@.999=0.9703 11s
+    W=100  ens   [none] F1=0.9891 benR=0.9848 attR=0.9980 AUC=0.9998 benR@.99=0.9996 benR@.999=0.9699 6s
+    W=100  window[sqrt] F1=0.9864 benR=0.9892 attR=0.9968 AUC=0.9999 benR@.99=0.9996 benR@.999=0.9673 1s
+    W=100  vote  [sqrt] F1=0.9225 benR=0.9978 attR=0.9743 AUC=0.9994 benR@.99=0.9892 benR@.999=0.8370 4s
+    W=100  row   [sqrt] F1=0.9209 benR=0.9818 attR=0.9753 AUC=0.9961 benR@.99=0.8938 benR@.999=0.3587 4s
+    W=100  ctx   [sqrt] F1=0.9868 benR=0.9889 attR=0.9970 AUC=0.9999 benR@.99=1.0000 benR@.999=0.9673 11s
+    W=100  ens   [sqrt] F1=0.9831 benR=0.9933 attR=0.9955 AUC=0.9998 benR@.99=0.9996 benR@.999=0.9651 6s
+    W=100  window[bal ] F1=0.9839 benR=0.9937 attR=0.9957 AUC=0.9999 benR@.99=0.9996 benR@.999=0.9640 2s
+    W=100  vote  [bal ] F1=0.9057 benR=1.0000 attR=0.9674 AUC=0.9993 benR@.99=0.9866 benR@.999=0.8422 4s
+    W=100  row   [bal ] F1=0.8963 benR=0.9963 attR=0.9638 AUC=0.9960 benR@.99=0.9001 benR@.999=0.3710 4s
+    W=100  ctx   [bal ] F1=0.9832 benR=0.9892 attR=0.9959 AUC=0.9998 benR@.99=0.9993 benR@.999=0.9662 11s
+    W=100  ens   [bal ] F1=0.9773 benR=0.9978 attR=0.9933 AUC=0.9998 benR@.99=0.9989 benR@.999=0.9592 6s
+  fold BenignTraffic2.pcap.csv: train 122,799 windows (7,189 benign), test 37,104 (2,811 benign)
+    W=100  window[none] F1=0.9910 benR=0.9947 attR=0.9977 AUC=0.9999 benR@.99=0.9993 benR@.999=0.9897 2s
+    W=100  vote  [none] F1=0.9784 benR=0.9769 attR=0.9952 AUC=0.9994 benR@.99=0.9932 benR@.999=0.8691 4s
+    W=100  row   [none] F1=0.9414 benR=0.9029 attR=0.9900 AUC=0.9963 benR@.99=0.9029 benR@.999=0.4127 4s
+    W=100  ctx   [none] F1=0.9912 benR=0.9947 attR=0.9978 AUC=0.9999 benR@.99=0.9993 benR@.999=0.9911 11s
+    W=100  ens   [none] F1=0.9903 benR=0.9943 attR=0.9975 AUC=0.9999 benR@.99=0.9989 benR@.999=0.9811 6s
+    W=100  window[sqrt] F1=0.9884 benR=0.9961 attR=0.9967 AUC=0.9999 benR@.99=0.9996 benR@.999=0.9893 1s
+    W=100  vote  [sqrt] F1=0.9261 benR=1.0000 attR=0.9745 AUC=0.9994 benR@.99=0.9936 benR@.999=0.8342 4s
+    W=100  row   [sqrt] F1=0.9212 benR=0.9794 attR=0.9747 AUC=0.9961 benR@.99=0.8943 benR@.999=0.4088 4s
+    W=100  ctx   [sqrt] F1=0.9875 benR=0.9961 attR=0.9965 AUC=0.9999 benR@.99=0.9993 benR@.999=0.9840 11s
+    W=100  ens   [sqrt] F1=0.9837 benR=0.9979 attR=0.9951 AUC=0.9999 benR@.99=0.9996 benR@.999=0.9705 6s
+    W=100  window[bal ] F1=0.9846 benR=0.9961 attR=0.9955 AUC=0.9999 benR@.99=0.9989 benR@.999=0.9865 2s
+    W=100  vote  [bal ] F1=0.9082 benR=1.0000 attR=0.9671 AUC=0.9993 benR@.99=0.9925 benR@.999=0.7926 4s
+    W=100  row   [bal ] F1=0.8992 benR=0.9964 attR=0.9637 AUC=0.9960 benR@.99=0.8869 benR@.999=0.4066 4s
+    W=100  ctx   [bal ] F1=0.9856 benR=0.9961 attR=0.9959 AUC=0.9999 benR@.99=0.9986 benR@.999=0.9854 11s
+    W=100  ens   [bal ] F1=0.9772 benR=0.9982 attR=0.9930 AUC=0.9999 benR@.99=0.9996 benR@.999=0.9630 6s
+  fold BenignTraffic3.pcap.csv: train 124,422 windows (8,812 benign), test 35,481 (1,188 benign)
+    W=100  window[none] F1=0.9831 benR=0.9992 attR=0.9977 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9958 1s
+    W=100  vote  [none] F1=0.9593 benR=0.9874 attR=0.9946 AUC=0.9996 benR@.99=0.9966 benR@.999=0.8906 4s
+    W=100  row   [none] F1=0.9041 benR=0.9167 attR=0.9885 AUC=0.9963 benR@.99=0.8956 benR@.999=0.4327 4s
+    W=100  ctx   [none] F1=0.9821 benR=0.9975 attR=0.9976 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9941 11s
+    W=100  ens   [none] F1=0.9819 benR=0.9992 attR=0.9975 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9916 6s
+    W=100  window[sqrt] F1=0.9749 benR=0.9992 attR=0.9965 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9933 2s
+    W=100  vote  [sqrt] F1=0.8560 benR=1.0000 attR=0.9738 AUC=0.9996 benR@.99=0.9975 benR@.999=0.8880 4s
+    W=100  row   [sqrt] F1=0.8551 benR=0.9790 attR=0.9748 AUC=0.9962 benR@.99=0.8931 benR@.999=0.4167 4s
+    W=100  ctx   [sqrt] F1=0.9754 benR=0.9983 attR=0.9966 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9924 11s
+    W=100  ens   [sqrt] F1=0.9652 benR=0.9992 attR=0.9950 AUC=0.9999 benR@.99=1.0000 benR@.999=0.9798 6s
+    W=100  window[bal ] F1=0.9680 benR=0.9992 attR=0.9955 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9924 2s
+    W=100  vote  [bal ] F1=0.8300 benR=1.0000 attR=0.9669 AUC=0.9995 benR@.99=0.9966 benR@.999=0.8636 4s
+    W=100  row   [bal ] F1=0.8184 benR=0.9949 attR=0.9639 AUC=0.9961 benR@.99=0.8914 benR@.999=0.3948 4s
+    W=100  ctx   [bal ] F1=0.9696 benR=0.9983 attR=0.9957 AUC=1.0000 benR@.99=1.0000 benR@.999=0.9907 11s
+    W=100  ens   [bal ] F1=0.9507 benR=0.9992 attR=0.9928 AUC=0.9999 benR@.99=0.9992 benR@.999=0.9756 6s
+
+benign_window.json in ~/ciciot2023/results/benign_win_s42

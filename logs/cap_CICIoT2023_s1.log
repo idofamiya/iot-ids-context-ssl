@@ -1,0 +1,65 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 46,776,697 rows x 37 numeric + 0 categorical features in 5s
+data=~/datasets/CICIoT2023.parquet  meta=none  split=file  dropped=['IAT', 'Number']
+numeric: ['Header_Length', 'Protocol Type', 'Time_To_Live', 'Rate', 'fin_flag_number', 'syn_flag_number', 'rst_flag_number', 'psh_flag_number', 'ack_flag_number', 'ece_flag_number', 'cwr_flag_number', 'ack_count', 'syn_count', 'fin_count', 'rst_count', 'HTTP', 'HTTPS', 'DNS', 'Telnet', 'SMTP', 'SSH', 'IRC', 'TCP', 'UDP', 'DHCP', 'ARP', 'ICMP', 'IGMP', 'IPv', 'LLC', 'Tot sum', 'Min', 'Max', 'AVG', 'Std', 'Tot size', 'Variance']
+categorical: none
+File split (cap=0.3): 479,513 test rows (24.0%)
+  Backdoor_Malware           block split inside 1 file(s): last 20% of rows in test
+  Benign                     file holdout: 1/4 files in test (27% of rows)
+  BrowserHijacking           block split inside 1 file(s): last 20% of rows in test
+  CommandInjection           block split inside 1 file(s): last 20% of rows in test
+  DDoS-ACK_Fragmentation     file holdout: 3/13 files in test (25% of rows)
+  DDoS-HTTP_Flood            block split inside 1 file(s): last 20% of rows in test
+  DDoS-ICMP_Flood            file holdout: 6/27 files in test (22% of rows)
+  DDoS-ICMP_Fragmentation    file holdout: 5/20 files in test (24% of rows)
+  DDoS-PSHACK_FLOOD          file holdout: 4/16 files in test (26% of rows)
+  DDoS-RSTFINFLOOD           file holdout: 4/16 files in test (26% of rows)
+  DDoS-SYN_Flood             file holdout: 4/16 files in test (23% of rows)
+  DDoS-SlowLoris             block split inside 1 file(s): last 20% of rows in test
+  DDoS-SynonymousIP_Flood    file holdout: 3/14 files in test (22% of rows)
+  DDoS-TCP_Flood             file holdout: 4/18 files in test (24% of rows)
+  DDoS-UDP_Flood             file holdout: 5/21 files in test (25% of rows)
+  DDoS-UDP_Fragmentation     file holdout: 3/13 files in test (21% of rows)
+  DNS_Spoofing               block split inside 1 file(s): last 20% of rows in test
+  DictionaryBruteForce       block split inside 1 file(s): last 20% of rows in test
+  DoS-HTTP_Flood             block split inside 2 file(s): last 20% of rows in test
+  DoS-SYN_Flood              file holdout: 2/8 files in test (26% of rows)
+  DoS-TCP_Flood              file holdout: 3/11 files in test (28% of rows)
+  DoS-UDP_Flood              file holdout: 4/17 files in test (23% of rows)
+  MITM-ArpSpoofing           block split inside 2 file(s): last 20% of rows in test
+  Mirai-greeth_flood         file holdout: 6/29 files in test (21% of rows)
+  Mirai-greip_flood          file holdout: 5/22 files in test (23% of rows)
+  Mirai-udpplain             file holdout: 6/25 files in test (22% of rows)
+  Recon-HostDiscovery        block split inside 1 file(s): last 20% of rows in test
+  Recon-OSScan               block split inside 1 file(s): last 20% of rows in test
+  Recon-PingSweep            block split inside 1 file(s): last 20% of rows in test
+  Recon-PortScan             block split inside 1 file(s): last 20% of rows in test
+  SqlInjection               block split inside 1 file(s): last 20% of rows in test
+  Uploading_Attack           block split inside 1 file(s): last 20% of rows in test
+  VulnerabilityScan          block split inside 1 file(s): last 20% of rows in test
+  XSS                        block split inside 1 file(s): last 20% of rows in test
+
+=== task=binary: 2 classes, train 1,520,487, test 479,513
+  RandomForest acc=0.9933  macroF1=0.9355  weightedF1=0.9933  benignR=0.8737  attackR=0.9966  fit=14s  top=[('Header_Length', 0.1331), ('Rate', 0.1207), ('HTTPS', 0.0949)]
+  XGBoost      acc=0.9934  macroF1=0.9369  weightedF1=0.9934  benignR=0.8934  attackR=0.9961  fit=3s  top=[('Header_Length', 0.3251), ('HTTPS', 0.2014), ('ack_count', 0.0932)]
+
+=== task=category: 8 classes, train 1,520,487, test 479,513
+  RandomForest acc=0.8235  macroF1=0.6697  weightedF1=0.8139  benignR=0.9029  attackR=0.9958  fit=20s  top=[('Rate', 0.2585), ('Tot size', 0.0836), ('AVG', 0.0775)]
+  XGBoost      acc=0.8445  macroF1=0.6928  weightedF1=0.8216  benignR=0.9299  attackR=0.9955  fit=15s  top=[('Tot sum', 0.195), ('AVG', 0.1089), ('fin_count', 0.0934)]
+
+=== task=label: 34 classes, train 1,520,487, test 479,513
+  RandomForest acc=0.7553  macroF1=0.5887  weightedF1=0.7495  benignR=0.9258  attackR=0.9946  fit=20s  top=[('Rate', 0.1453), ('Protocol Type', 0.0812), ('Header_Length', 0.0669)]
+  XGBoost      acc=0.7698  macroF1=0.5947  weightedF1=0.7517  benignR=0.9475  attackR=0.9943  fit=70s  top=[('Protocol Type', 0.3103), ('syn_count', 0.1781), ('ICMP', 0.123)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.9933   0.9355   0.9933   0.8737   0.9966     14
+binary    XGBoost          -       2    0.9934   0.9369   0.9934   0.8934   0.9961      3
+category  RandomForest     -       8    0.8235   0.6697   0.8139   0.9029   0.9958     20
+category  XGBoost          -       8    0.8445   0.6928   0.8216   0.9299   0.9955     15
+label     RandomForest     -      34    0.7553   0.5887   0.7495   0.9258   0.9946     20
+label     XGBoost          -      34    0.7698   0.5947   0.7517   0.9475   0.9943     70
+
+Per-class reports and baselines.json in ~/ciciot2023/results/cap_CICIoT2023_s1

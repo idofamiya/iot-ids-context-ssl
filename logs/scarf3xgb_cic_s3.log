@@ -1,0 +1,94 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 46,776,697 rows x 37 numeric + 0 categorical features in 7s
+data=~/datasets/CICIoT2023.parquet meta=None dropped=['IAT', 'Number'] seed=3
+rows 2,000,000: fit 1,236,189, validation 279,193, test 484,618
+preprocessed input dim 37
+SCARF encoder loaded from results/scarf_cic_s3/scarf_encoder.pt
+
+=== task=binary (2 classes)  labels=1%: fit 12,362, val 2,792, test 484,618
+  xgb[none]           val=0.9073  test macroF1=0.9208  benignR=0.8006  attackR=0.9964  0s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.9679  test macroF1=0.9336  benignR=0.9106  attackR=0.9929  0s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.9073  test macroF1=0.9051  benignR=0.7500  attackR=0.9965  2s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.9392  test macroF1=0.9278  benignR=0.8661  attackR=0.9942  2s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.8716  test macroF1=0.8672  benignR=0.6536  attackR=0.9958  2s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.9315  test macroF1=0.9040  benignR=0.8080  attackR=0.9930  2s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=binary (2 classes)  labels=10%: fit 123,619, val 27,919, test 484,618
+  xgb[none]           val=0.9058  test macroF1=0.9318  benignR=0.8302  attackR=0.9967  1s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.9780  test macroF1=0.9440  benignR=0.9614  attackR=0.9923  1s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.9033  test macroF1=0.9212  benignR=0.7905  attackR=0.9971  14s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.9666  test macroF1=0.9434  benignR=0.9462  attackR=0.9929  13s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.8595  test macroF1=0.8927  benignR=0.7130  attackR=0.9966  13s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.9590  test macroF1=0.9262  benignR=0.9144  attackR=0.9914  12s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=binary (2 classes)  labels=100%: fit 1,236,189, val 279,193, test 484,618
+  xgb[none]           val=0.9228  test macroF1=0.9408  benignR=0.8523  attackR=0.9971  7s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.9930  test macroF1=0.9428  benignR=0.9863  attackR=0.9908  7s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.9174  test macroF1=0.9382  benignR=0.8480  attackR=0.9969  114s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.9914  test macroF1=0.9419  benignR=0.9822  attackR=0.9909  111s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.8885  test macroF1=0.9109  benignR=0.7621  attackR=0.9969  106s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.9901  test macroF1=0.9275  benignR=0.9764  attackR=0.9884  107s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=category (8 classes)  labels=1%: fit 12,369, val 2,791, test 484,618
+  xgb[none]           val=0.5266  test macroF1=0.5731  benignR=0.8188  attackR=0.9960  3s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.5421  test macroF1=0.6048  benignR=0.8130  attackR=0.9961  2s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.5241  test macroF1=0.5721  benignR=0.7912  attackR=0.9956  18s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.5408  test macroF1=0.5890  benignR=0.7871  attackR=0.9957  13s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.5199  test macroF1=0.5323  benignR=0.7500  attackR=0.9942  17s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.5299  test macroF1=0.5418  benignR=0.7371  attackR=0.9943  13s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=category (8 classes)  labels=10%: fit 123,618, val 27,919, test 484,618
+  xgb[none]           val=0.4386  test macroF1=0.6268  benignR=0.8695  attackR=0.9965  7s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.4636  test macroF1=0.6565  benignR=0.8675  attackR=0.9966  7s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.5090  test macroF1=0.6152  benignR=0.8515  attackR=0.9965  78s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.5381  test macroF1=0.6510  benignR=0.8520  attackR=0.9966  71s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.5053  test macroF1=0.5583  benignR=0.7977  attackR=0.9955  82s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.4563  test macroF1=0.5907  benignR=0.7995  attackR=0.9957  72s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=category (8 classes)  labels=100%: fit 1,236,189, val 279,193, test 484,618
+  xgb[none]           val=0.4419  test macroF1=0.6838  benignR=0.8950  attackR=0.9964  52s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.4084  test macroF1=0.7192  benignR=0.8963  attackR=0.9966  57s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.4433  test macroF1=0.6778  benignR=0.8913  attackR=0.9964  625s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.4087  test macroF1=0.7144  benignR=0.8920  attackR=0.9966  697s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.4353  test macroF1=0.6070  benignR=0.8367  attackR=0.9958  623s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.4037  test macroF1=0.6433  benignR=0.8314  attackR=0.9961  687s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=label (34 classes)  labels=1%: fit 12,430, val 2,792, test 484,618
+  xgb[none]           val=0.6186  test macroF1=0.5306  benignR=0.8802  attackR=0.9945  6s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.6563  test macroF1=0.5309  benignR=0.8418  attackR=0.9953  6s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.6586  test macroF1=0.5303  benignR=0.8788  attackR=0.9936  47s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.5978  test macroF1=0.5230  benignR=0.8366  attackR=0.9944  37s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.5573  test macroF1=0.4936  benignR=0.8071  attackR=0.9925  46s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.4980  test macroF1=0.4918  benignR=0.7599  attackR=0.9935  36s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=label (34 classes)  labels=10%: fit 123,627, val 27,918, test 484,618
+  xgb[none]           val=0.5719  test macroF1=0.5736  benignR=0.9323  attackR=0.9951  24s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.4966  test macroF1=0.5792  benignR=0.8927  attackR=0.9961  24s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.5082  test macroF1=0.5663  benignR=0.9206  attackR=0.9948  290s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.5369  test macroF1=0.5764  benignR=0.8891  attackR=0.9958  255s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.5683  test macroF1=0.5422  benignR=0.8759  attackR=0.9935  292s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.5312  test macroF1=0.5464  benignR=0.8370  attackR=0.9947  251s  {'best_iteration': 100, 'n_features': 256}
+
+=== task=label (34 classes)  labels=100%: fit 1,236,189, val 279,193, test 484,618
+  xgb[none]           val=0.4712  test macroF1=0.5940  benignR=0.9388  attackR=0.9951  200s  {'best_iteration': 100, 'n_features': 37}
+  xgb[sqrt]           val=0.3934  test macroF1=0.5993  benignR=0.9081  attackR=0.9964  219s  {'best_iteration': 100, 'n_features': 37}
+  xgb_scarf[none]     val=0.5082  test macroF1=0.5934  benignR=0.9359  attackR=0.9952  2597s  {'best_iteration': 100, 'n_features': 293}
+  xgb_scarf[sqrt]     val=0.4322  test macroF1=0.5988  benignR=0.9063  attackR=0.9964  2854s  {'best_iteration': 100, 'n_features': 293}
+  xgb_emb[none]       val=0.5051  test macroF1=0.5639  benignR=0.8994  attackR=0.9942  2518s  {'best_iteration': 100, 'n_features': 256}
+  xgb_emb[sqrt]       val=0.4287  test macroF1=0.5726  benignR=0.8379  attackR=0.9957  2779s  {'best_iteration': 100, 'n_features': 256}
+
+Summary (test macro-F1 of the validation-selected variant)
+task      labels           xgb     xgb_scarf       xgb_emb
+binary        1%    0.9336(s)    0.9278(s)    0.9040(s)
+binary       10%    0.9440(s)    0.9434(s)    0.9262(s)
+binary      100%    0.9428(s)    0.9419(s)    0.9275(s)
+category      1%    0.6048(s)    0.5890(s)    0.5418(s)
+category     10%    0.6565(s)    0.6510(s)    0.5583(n)
+category    100%    0.6838(n)    0.6778(n)    0.6070(n)
+label         1%    0.5309(s)    0.5303(n)    0.4936(n)
+label        10%    0.5736(n)    0.5764(s)    0.5422(n)
+label       100%    0.5940(n)    0.5934(n)    0.5639(n)
+
+scarf.json in ~/ciciot2023/results/scarf3xgb_cic_s3

@@ -1,0 +1,211 @@
+mode=main seed=42 device=cuda (Quadro GP100) ssl=both methods=xgb,linear,ft,scratch weights=none,sqrt fractions=0.01,0.1,1.0
+
+W=10: 244,470 windows (55,780 test); read+preprocess 19s
+  pretraining on 188,690 training windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.8907 (mask 0.9241, contrast 2.9666) 20s
+    pretrain[both] epoch 2/20 loss 3.4447 (mask 0.7508, contrast 2.6939) 41s
+    pretrain[both] epoch 3/20 loss 3.3609 (mask 0.7299, contrast 2.6310) 61s
+    pretrain[both] epoch 4/20 loss 3.3068 (mask 0.7164, contrast 2.5904) 81s
+    pretrain[both] epoch 5/20 loss 3.2655 (mask 0.7079, contrast 2.5576) 101s
+    pretrain[both] epoch 6/20 loss 3.2323 (mask 0.6994, contrast 2.5328) 121s
+    pretrain[both] epoch 7/20 loss 3.2024 (mask 0.6916, contrast 2.5109) 141s
+    pretrain[both] epoch 8/20 loss 3.1753 (mask 0.6848, contrast 2.4905) 164s
+    pretrain[both] epoch 9/20 loss 3.1495 (mask 0.6781, contrast 2.4714) 188s
+    pretrain[both] epoch 10/20 loss 3.1279 (mask 0.6731, contrast 2.4547) 211s
+    pretrain[both] epoch 11/20 loss 3.1104 (mask 0.6673, contrast 2.4431) 234s
+    pretrain[both] epoch 12/20 loss 3.0905 (mask 0.6619, contrast 2.4286) 257s
+    pretrain[both] epoch 13/20 loss 3.0767 (mask 0.6579, contrast 2.4188) 280s
+    pretrain[both] epoch 14/20 loss 3.0653 (mask 0.6538, contrast 2.4115) 304s
+    pretrain[both] epoch 15/20 loss 3.0521 (mask 0.6513, contrast 2.4007) 327s
+    pretrain[both] epoch 16/20 loss 3.0453 (mask 0.6492, contrast 2.3962) 350s
+    pretrain[both] epoch 17/20 loss 3.0347 (mask 0.6470, contrast 2.3876) 373s
+    pretrain[both] epoch 18/20 loss 3.0345 (mask 0.6462, contrast 2.3884) 396s
+    pretrain[both] epoch 19/20 loss 3.0322 (mask 0.6461, contrast 2.3861) 420s
+    pretrain[both] epoch 20/20 loss 3.0302 (mask 0.6456, contrast 2.3846) 443s
+  W=10 binary (2 classes) labels=1%: 1,887 training windows, 55,780 test
+    xgb     [none] F1=0.8765 benR=0.6803 attR=0.9931 0s
+    xgb     [sqrt] F1=0.8941 benR=0.7642 attR=0.9892 0s
+    linear  [none] F1=0.8763 benR=0.6966 attR=0.9911 3s
+    linear  [sqrt] F1=0.8766 benR=0.7740 attR=0.9820 2s
+    ft      [none] F1=0.8714 benR=0.6873 attR=0.9906 20s
+    ft      [sqrt] F1=0.8701 benR=0.6725 attR=0.9919 20s
+    scratch [none] F1=0.8598 benR=0.6690 attR=0.9889 20s
+    scratch [sqrt] F1=0.8461 benR=0.6803 attR=0.9825 20s
+  W=10 binary (2 classes) labels=10%: 18,869 training windows, 55,780 test
+    xgb     [none] F1=0.9002 benR=0.7387 attR=0.9940 1s
+    xgb     [sqrt] F1=0.9231 benR=0.8637 attR=0.9884 1s
+    linear  [none] F1=0.8913 benR=0.7071 attR=0.9947 2s
+    linear  [sqrt] F1=0.9020 benR=0.9276 attR=0.9742 2s
+    ft      [none] F1=0.8990 benR=0.7570 attR=0.9916 20s
+    ft      [sqrt] F1=0.9084 benR=0.8291 attR=0.9870 21s
+    scratch [none] F1=0.8866 benR=0.7462 attR=0.9887 22s
+    scratch [sqrt] F1=0.8954 benR=0.8354 attR=0.9818 22s
+  W=10 binary (2 classes) labels=100%: 188,690 training windows, 55,780 test
+    xgb     [none] F1=0.9176 benR=0.7883 attR=0.9942 3s
+    xgb     [sqrt] F1=0.9263 benR=0.9356 attR=0.9823 4s
+    linear  [none] F1=0.8906 benR=0.7011 attR=0.9952 3s
+    linear  [sqrt] F1=0.9029 benR=0.9341 attR=0.9738 3s
+    ft      [none] F1=0.9250 benR=0.8304 attR=0.9923 82s
+    ft      [sqrt] F1=0.9238 benR=0.9339 attR=0.9816 87s
+    scratch [none] F1=0.9179 benR=0.8133 attR=0.9918 87s
+    scratch [sqrt] F1=0.9107 benR=0.9464 attR=0.9755 84s
+  W=10 category (8 classes) labels=1%: 1,886 training windows, 55,780 test
+    xgb     [none] F1=0.7694 benR=0.7735 attR=0.9899 DoS->DDoS=0.1954 DDoS->DoS=0.0784 2s
+    xgb     [sqrt] F1=0.7802 benR=0.7978 attR=0.9884 DoS->DDoS=0.1716 DDoS->DoS=0.0879 2s
+    linear  [none] F1=0.7848 benR=0.7324 attR=0.9889 DoS->DDoS=0.1870 DDoS->DoS=0.0854 2s
+    linear  [sqrt] F1=0.7833 benR=0.7472 attR=0.9868 DoS->DDoS=0.1222 DDoS->DoS=0.1098 2s
+    ft      [none] F1=0.7859 benR=0.7925 attR=0.9870 DoS->DDoS=0.2166 DDoS->DoS=0.0813 20s
+    ft      [sqrt] F1=0.7846 benR=0.8043 attR=0.9857 DoS->DDoS=0.2048 DDoS->DoS=0.0899 21s
+    scratch [none] F1=0.7350 benR=0.7372 attR=0.9860 DoS->DDoS=0.1764 DDoS->DoS=0.1095 23s
+    scratch [sqrt] F1=0.7346 benR=0.7254 attR=0.9868 DoS->DDoS=0.1625 DDoS->DoS=0.1047 23s
+  W=10 category (8 classes) labels=10%: 18,870 training windows, 55,780 test
+    xgb     [none] F1=0.8534 benR=0.8148 attR=0.9931 DoS->DDoS=0.1317 DDoS->DoS=0.0781 4s
+    xgb     [sqrt] F1=0.8529 benR=0.8617 attR=0.9895 DoS->DDoS=0.0935 DDoS->DoS=0.0986 4s
+    linear  [none] F1=0.8226 benR=0.7843 attR=0.9909 DoS->DDoS=0.1761 DDoS->DoS=0.0820 3s
+    linear  [sqrt] F1=0.8065 benR=0.8567 attR=0.9844 DoS->DDoS=0.1134 DDoS->DoS=0.1150 2s
+    ft      [none] F1=0.8385 benR=0.8123 attR=0.9887 DoS->DDoS=0.1562 DDoS->DoS=0.0632 22s
+    ft      [sqrt] F1=0.8354 benR=0.8354 attR=0.9859 DoS->DDoS=0.1097 DDoS->DoS=0.0837 22s
+    scratch [none] F1=0.8072 benR=0.8041 attR=0.9859 DoS->DDoS=0.1329 DDoS->DoS=0.0908 22s
+    scratch [sqrt] F1=0.7927 benR=0.8381 attR=0.9834 DoS->DDoS=0.1259 DDoS->DoS=0.1328 22s
+  W=10 category (8 classes) labels=100%: 188,690 training windows, 55,780 test
+    xgb     [none] F1=0.8834 benR=0.8582 attR=0.9939 DoS->DDoS=0.1192 DDoS->DoS=0.0754 17s
+    xgb     [sqrt] F1=0.8705 benR=0.9168 attR=0.9873 DoS->DDoS=0.0801 DDoS->DoS=0.0964 17s
+    linear  [none] F1=0.8384 benR=0.8073 attR=0.9917 DoS->DDoS=0.1751 DDoS->DoS=0.0831 3s
+    linear  [sqrt] F1=0.8190 benR=0.8750 attR=0.9851 DoS->DDoS=0.1128 DDoS->DoS=0.1163 3s
+    ft      [none] F1=0.8855 benR=0.8780 attR=0.9908 DoS->DDoS=0.1411 DDoS->DoS=0.0606 86s
+    ft      [sqrt] F1=0.8703 benR=0.9143 attR=0.9861 DoS->DDoS=0.1044 DDoS->DoS=0.0766 86s
+    scratch [none] F1=0.8734 benR=0.8995 attR=0.9883 DoS->DDoS=0.1313 DDoS->DoS=0.0687 86s
+    scratch [sqrt] F1=0.8563 benR=0.9153 attR=0.9835 DoS->DDoS=0.0870 DDoS->DoS=0.0946 86s
+  W=10 label (34 classes) labels=1%: 1,935 training windows, 55,780 test
+    xgb     [none] F1=0.6375 benR=0.7637 attR=0.9846 4s
+    xgb     [sqrt] F1=0.6373 benR=0.7690 attR=0.9854 4s
+    linear  [none] F1=0.6399 benR=0.7006 attR=0.9850 2s
+    linear  [sqrt] F1=0.6395 benR=0.6978 attR=0.9843 2s
+    ft      [none] F1=0.6368 benR=0.7452 attR=0.9855 20s
+    ft      [sqrt] F1=0.6424 benR=0.7369 attR=0.9833 20s
+    scratch [none] F1=0.5906 benR=0.6472 attR=0.9859 20s
+    scratch [sqrt] F1=0.5922 benR=0.6926 attR=0.9856 20s
+  W=10 label (34 classes) labels=10%: 18,869 training windows, 55,780 test
+    xgb     [none] F1=0.7065 benR=0.8780 attR=0.9878 12s
+    xgb     [sqrt] F1=0.7075 benR=0.8785 attR=0.9873 12s
+    linear  [none] F1=0.6806 benR=0.8484 attR=0.9880 2s
+    linear  [sqrt] F1=0.6738 benR=0.8331 attR=0.9864 2s
+    ft      [none] F1=0.7105 benR=0.8549 attR=0.9863 20s
+    ft      [sqrt] F1=0.7120 benR=0.8647 attR=0.9856 20s
+    scratch [none] F1=0.6721 benR=0.8251 attR=0.9855 20s
+    scratch [sqrt] F1=0.6630 benR=0.8296 attR=0.9844 22s
+  W=10 label (34 classes) labels=100%: 188,690 training windows, 55,780 test
+    xgb     [none] F1=0.7437 benR=0.9136 attR=0.9909 62s
+    xgb     [sqrt] F1=0.7507 benR=0.9173 attR=0.9898 85s
+    linear  [none] F1=0.6928 benR=0.8712 attR=0.9880 3s
+    linear  [sqrt] F1=0.7000 benR=0.8494 attR=0.9872 3s
+    ft      [none] F1=0.7564 benR=0.9008 attR=0.9899 91s
+    ft      [sqrt] F1=0.7660 benR=0.8887 attR=0.9889 91s
+    scratch [none] F1=0.7385 benR=0.9008 attR=0.9887 91s
+    scratch [sqrt] F1=0.7494 benR=0.8943 attR=0.9877 91s
+
+W=100: 159,903 windows (38,292 test); read+preprocess 30s
+  pretraining on 121,611 training windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.6161 (mask 0.8958, contrast 2.7203) 16s
+    pretrain[both] epoch 2/20 loss 3.1117 (mask 0.7208, contrast 2.3909) 32s
+    pretrain[both] epoch 3/20 loss 3.0012 (mask 0.7056, contrast 2.2955) 49s
+    pretrain[both] epoch 4/20 loss 2.9270 (mask 0.6970, contrast 2.2301) 65s
+    pretrain[both] epoch 5/20 loss 2.8754 (mask 0.6908, contrast 2.1847) 81s
+    pretrain[both] epoch 6/20 loss 2.8466 (mask 0.6857, contrast 2.1609) 97s
+    pretrain[both] epoch 7/20 loss 2.8208 (mask 0.6819, contrast 2.1389) 114s
+    pretrain[both] epoch 8/20 loss 2.7979 (mask 0.6782, contrast 2.1197) 130s
+    pretrain[both] epoch 9/20 loss 2.7792 (mask 0.6754, contrast 2.1039) 146s
+    pretrain[both] epoch 10/20 loss 2.7648 (mask 0.6729, contrast 2.0919) 162s
+    pretrain[both] epoch 11/20 loss 2.7524 (mask 0.6708, contrast 2.0816) 178s
+    pretrain[both] epoch 12/20 loss 2.7369 (mask 0.6687, contrast 2.0682) 195s
+    pretrain[both] epoch 13/20 loss 2.7282 (mask 0.6669, contrast 2.0613) 211s
+    pretrain[both] epoch 14/20 loss 2.7164 (mask 0.6654, contrast 2.0510) 227s
+    pretrain[both] epoch 15/20 loss 2.7096 (mask 0.6638, contrast 2.0458) 243s
+    pretrain[both] epoch 16/20 loss 2.7001 (mask 0.6629, contrast 2.0371) 259s
+    pretrain[both] epoch 17/20 loss 2.6928 (mask 0.6620, contrast 2.0308) 276s
+    pretrain[both] epoch 18/20 loss 2.6861 (mask 0.6614, contrast 2.0247) 292s
+    pretrain[both] epoch 19/20 loss 2.6868 (mask 0.6613, contrast 2.0255) 308s
+    pretrain[both] epoch 20/20 loss 2.6847 (mask 0.6612, contrast 2.0236) 324s
+  W=100 binary (2 classes) labels=1%: 1,216 training windows, 38,292 test
+    xgb     [none] F1=0.9767 benR=0.9742 attR=0.9931 0s
+    xgb     [sqrt] F1=0.9741 benR=0.9822 attR=0.9910 0s
+    linear  [none] F1=0.9721 benR=0.9742 attR=0.9911 7s
+    linear  [sqrt] F1=0.9658 benR=0.9767 attR=0.9879 3s
+    ft      [none] F1=0.9732 benR=0.9665 attR=0.9926 43s
+    ft      [sqrt] F1=0.9722 benR=0.9592 attR=0.9931 44s
+    scratch [none] F1=0.9731 benR=0.9642 attR=0.9928 44s
+    scratch [sqrt] F1=0.9731 benR=0.9690 attR=0.9922 44s
+  W=100 binary (2 classes) labels=10%: 12,161 training windows, 38,292 test
+    xgb     [none] F1=0.9884 benR=0.9872 attR=0.9966 0s
+    xgb     [sqrt] F1=0.9865 benR=0.9912 attR=0.9953 0s
+    linear  [none] F1=0.9826 benR=0.9735 attR=0.9958 3s
+    linear  [sqrt] F1=0.9766 benR=0.9845 attR=0.9918 3s
+    ft      [none] F1=0.9897 benR=0.9912 attR=0.9967 43s
+    ft      [sqrt] F1=0.9898 benR=0.9945 attR=0.9963 44s
+    scratch [none] F1=0.9893 benR=0.9930 attR=0.9963 44s
+    scratch [sqrt] F1=0.9878 benR=0.9897 attR=0.9960 44s
+  W=100 binary (2 classes) labels=100%: 121,611 training windows, 38,292 test
+    xgb     [none] F1=0.9928 benR=0.9947 attR=0.9976 3s
+    xgb     [sqrt] F1=0.9901 benR=0.9960 attR=0.9963 2s
+    linear  [none] F1=0.9820 benR=0.9752 attR=0.9953 3s
+    linear  [sqrt] F1=0.9744 benR=0.9885 attR=0.9903 3s
+    ft      [none] F1=0.9915 benR=0.9932 attR=0.9972 172s
+    ft      [sqrt] F1=0.9910 benR=0.9957 attR=0.9967 172s
+    scratch [none] F1=0.9868 benR=0.9755 attR=0.9973 172s
+    scratch [sqrt] F1=0.9872 benR=0.9897 attR=0.9958 172s
+  W=100 category (8 classes) labels=1%: 1,233 training windows, 38,292 test
+    xgb     [none] F1=0.8022 benR=0.9812 attR=0.9938 DoS->DDoS=0.0771 DDoS->DoS=0.0844 1s
+    xgb     [sqrt] F1=0.8020 benR=0.9827 attR=0.9945 DoS->DDoS=0.0749 DDoS->DoS=0.0885 1s
+    linear  [none] F1=0.7724 benR=0.9685 attR=0.9932 DoS->DDoS=0.0373 DDoS->DoS=0.0426 3s
+    linear  [sqrt] F1=0.7596 benR=0.9682 attR=0.9932 DoS->DDoS=0.0316 DDoS->DoS=0.0460 3s
+    ft      [none] F1=0.8015 benR=0.9770 attR=0.9946 DoS->DDoS=0.0324 DDoS->DoS=0.0404 43s
+    ft      [sqrt] F1=0.8153 benR=0.9795 attR=0.9944 DoS->DDoS=0.0282 DDoS->DoS=0.0351 44s
+    scratch [none] F1=0.7593 benR=0.8997 attR=0.9921 DoS->DDoS=0.2013 DDoS->DoS=0.0785 44s
+    scratch [sqrt] F1=0.7573 benR=0.9175 attR=0.9948 DoS->DDoS=0.1260 DDoS->DoS=0.0920 44s
+  W=100 category (8 classes) labels=10%: 12,161 training windows, 38,292 test
+    xgb     [none] F1=0.9269 benR=0.9965 attR=0.9969 DoS->DDoS=0.0351 DDoS->DoS=0.0556 3s
+    xgb     [sqrt] F1=0.9257 benR=0.9955 attR=0.9969 DoS->DDoS=0.0295 DDoS->DoS=0.0601 3s
+    linear  [none] F1=0.8970 benR=0.9830 attR=0.9960 DoS->DDoS=0.0534 DDoS->DoS=0.0301 3s
+    linear  [sqrt] F1=0.8860 benR=0.9812 attR=0.9961 DoS->DDoS=0.0375 DDoS->DoS=0.0355 3s
+    ft      [none] F1=0.9362 benR=0.9947 attR=0.9962 DoS->DDoS=0.0488 DDoS->DoS=0.0187 43s
+    ft      [sqrt] F1=0.9287 benR=0.9920 attR=0.9964 DoS->DDoS=0.0353 DDoS->DoS=0.0188 44s
+    scratch [none] F1=0.9182 benR=0.9945 attR=0.9959 DoS->DDoS=0.0273 DDoS->DoS=0.0284 44s
+    scratch [sqrt] F1=0.9167 benR=0.9937 attR=0.9964 DoS->DDoS=0.0208 DDoS->DoS=0.0349 44s
+  W=100 category (8 classes) labels=100%: 121,611 training windows, 38,292 test
+    xgb     [none] F1=0.9438 benR=0.9970 attR=0.9979 DoS->DDoS=0.0306 DDoS->DoS=0.0457 10s
+    xgb     [sqrt] F1=0.9430 benR=0.9967 attR=0.9976 DoS->DDoS=0.0247 DDoS->DoS=0.0543 11s
+    linear  [none] F1=0.8894 benR=0.9847 attR=0.9955 DoS->DDoS=0.0366 DDoS->DoS=0.0364 3s
+    linear  [sqrt] F1=0.8555 benR=0.9792 attR=0.9957 DoS->DDoS=0.0229 DDoS->DoS=0.0422 3s
+    ft      [none] F1=0.9485 benR=0.9955 attR=0.9976 DoS->DDoS=0.0286 DDoS->DoS=0.0199 171s
+    ft      [sqrt] F1=0.9584 benR=0.9972 attR=0.9975 DoS->DDoS=0.0226 DDoS->DoS=0.0240 172s
+    scratch [none] F1=0.9409 benR=0.9942 attR=0.9971 DoS->DDoS=0.0299 DDoS->DoS=0.0241 172s
+    scratch [sqrt] F1=0.9259 benR=0.9910 attR=0.9969 DoS->DDoS=0.0155 DDoS->DoS=0.0291 172s
+  W=100 label (34 classes) labels=1%: 1,320 training windows, 38,292 test
+    xgb     [none] F1=0.6706 benR=0.9645 attR=0.9903 3s
+    xgb     [sqrt] F1=0.6812 benR=0.9652 attR=0.9896 3s
+    linear  [none] F1=0.6691 benR=0.9445 attR=0.9930 3s
+    linear  [sqrt] F1=0.6620 benR=0.9392 attR=0.9932 3s
+    ft      [none] F1=0.6549 benR=0.9517 attR=0.9932 43s
+    ft      [sqrt] F1=0.6518 benR=0.9470 attR=0.9929 44s
+    scratch [none] F1=0.6137 benR=0.9687 attR=0.9924 44s
+    scratch [sqrt] F1=0.6170 benR=0.9605 attR=0.9927 44s
+  W=100 label (34 classes) labels=10%: 12,209 training windows, 38,292 test
+    xgb     [none] F1=0.7508 benR=0.9962 attR=0.9953 8s
+    xgb     [sqrt] F1=0.7624 benR=0.9952 attR=0.9960 7s
+    linear  [none] F1=0.7549 benR=0.9877 attR=0.9959 3s
+    linear  [sqrt] F1=0.7425 benR=0.9795 attR=0.9970 3s
+    ft      [none] F1=0.7831 benR=0.9867 attR=0.9956 43s
+    ft      [sqrt] F1=0.7822 benR=0.9857 attR=0.9965 44s
+    scratch [none] F1=0.7779 benR=0.9840 attR=0.9961 44s
+    scratch [sqrt] F1=0.7842 benR=0.9865 attR=0.9963 44s
+  W=100 label (34 classes) labels=100%: 121,611 training windows, 38,292 test
+    xgb     [none] F1=0.7919 benR=0.9980 attR=0.9969 35s
+    xgb     [sqrt] F1=0.7994 benR=0.9960 attR=0.9976 35s
+    linear  [none] F1=0.8084 benR=0.9887 attR=0.9954 3s
+    linear  [sqrt] F1=0.7758 benR=0.9770 attR=0.9968 3s
+    ft      [none] F1=0.8483 benR=0.9955 attR=0.9976 170s
+    ft      [sqrt] F1=0.8500 benR=0.9950 attR=0.9978 172s
+    scratch [none] F1=0.8676 benR=0.9950 attR=0.9972 172s
+    scratch [sqrt] F1=0.8501 benR=0.9930 attR=0.9976 172s
+
+ssl_window.json in ~/ciciot2023/results/sslwin_main_s42

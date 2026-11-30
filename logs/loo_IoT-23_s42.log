@@ -1,0 +1,60 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 8 numeric + 7 categorical features in 15s
+data=~/datasets/IoT-23.parquet  meta=~/datasets/IoT-23.meta.json  split=benign-loo  dropped=none
+numeric: ['duration', 'orig_bytes', 'resp_bytes', 'missed_bytes', 'orig_pkts', 'orig_ip_bytes', 'resp_pkts', 'resp_ip_bytes']
+categorical: ['proto', 'service', 'conn_state', 'history', 'local_orig', 'local_resp', 'tunnel_parents']
+File split (cap=0.3): 457,653 test rows (22.9%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 6/23 files in test (28% of rows)
+  C&C                        file holdout: 3/5 files in test (29% of rows)
+  C&C-HeartBeat              file holdout: 1/4 files in test (15% of rows)
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  C&C-Torii                  block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 4/6 files in test (19% of rows)
+  Okiru                      file holdout: 1/5 files in test (22% of rows)
+  PartOfAHorizontalPortScan  file holdout: 3/10 files in test (23% of rows)
+benign-loo: 4 folds; 19 smaller benign capture(s) always in train
+  fold 10: CTU-IoT-Malware-Capture-1-1  (2,846 benign rows, 1.5% of benign)
+  fold 15: CTU-IoT-Malware-Capture-35-1  (51,080 benign rows, 26.8% of benign)
+  fold 19: CTU-IoT-Malware-Capture-33-1  (8,453 benign rows, 4.4% of benign)
+  fold 21: CTU-IoT-Malware-Capture-43-1  (126,986 benign rows, 66.7% of benign)
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 6/6/0.00%, conn_state 12/12/0.00%, history 45/45/1.10%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=binary fold=10: 2 classes, train 1,593,976, test 406,024
+  RandomForest acc=0.9438  macroF1=0.5829  weightedF1=0.9654  benignR=0.9708  attackR=0.9436  fit=5s  top=[('orig_ip_bytes', 0.5831), ('duration', 0.1835), ('orig_pkts', 0.1223)]
+  XGBoost      acc=0.9438  macroF1=0.5829  weightedF1=0.9654  benignR=0.9708  attackR=0.9436  fit=1s  top=[('orig_ip_bytes', 0.5545), ('orig_bytes', 0.3093), ('duration', 0.0528)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 6/6/0.00%, conn_state 12/12/0.00%, history 45/45/1.10%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=binary fold=15: 2 classes, train 1,545,742, test 454,258
+  RandomForest acc=0.8394  macroF1=0.4676  weightedF1=0.8125  benignR=0.0166  attackR=0.9437  fit=5s  top=[('proto', 0.1981), ('orig_bytes', 0.1663), ('history', 0.1567)]
+  XGBoost      acc=0.8376  macroF1=0.4562  weightedF1=0.8092  benignR=0.0005  attackR=0.9436  fit=1s  top=[('orig_bytes', 0.8233), ('proto', 0.1539), ('duration', 0.0109)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 6/6/0.00%, conn_state 12/12/0.00%, history 45/45/1.10%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=binary fold=19: 2 classes, train 1,588,369, test 411,631
+  RandomForest acc=0.9244  macroF1=0.4829  weightedF1=0.9411  benignR=0.0096  attackR=0.9436  fit=5s  top=[('orig_ip_bytes', 0.5658), ('duration', 0.1695), ('orig_pkts', 0.1186)]
+  XGBoost      acc=0.9243  macroF1=0.4825  weightedF1=0.9410  benignR=0.0079  attackR=0.9436  fit=1s  top=[('orig_ip_bytes', 0.5371), ('orig_bytes', 0.2869), ('duration', 0.0489)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 6/6/0.00%, conn_state 12/12/0.00%, history 45/45/1.10%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=binary fold=21: 2 classes, train 1,469,836, test 530,164
+  RandomForest acc=0.7176  macroF1=0.4178  weightedF1=0.6355  benignR=0.0001  attackR=0.9436  fit=5s  top=[('orig_ip_bytes', 0.5166), ('duration', 0.1866), ('orig_pkts', 0.1595)]
+  XGBoost      acc=0.7176  macroF1=0.4178  weightedF1=0.6355  benignR=0.0001  attackR=0.9436  fit=1s  top=[('orig_ip_bytes', 0.4682), ('orig_bytes', 0.38), ('history', 0.0512)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest    10       2    0.9438   0.5829   0.9654   0.9708   0.9436      5
+binary    XGBoost         10       2    0.9438   0.5829   0.9654   0.9708   0.9436      1
+binary    RandomForest    15       2    0.8394   0.4676   0.8125   0.0166   0.9437      5
+binary    XGBoost         15       2    0.8376   0.4562   0.8092   0.0005   0.9436      1
+binary    RandomForest    19       2    0.9244   0.4829   0.9411   0.0096   0.9436      5
+binary    XGBoost         19       2    0.9243   0.4825   0.9410   0.0079   0.9436      1
+binary    RandomForest    21       2    0.7176   0.4178   0.6355   0.0001   0.9436      5
+binary    XGBoost         21       2    0.7176   0.4178   0.6355   0.0001   0.9436      1
+
+benign-loo over folds (mean / min):
+  binary    RandomForest macroF1 0.4878 / 0.4178   benign recall 0.2493 / 0.0001 (worst: CTU-IoT-Malware-Capture-43-1)
+  binary    XGBoost      macroF1 0.4848 / 0.4178   benign recall 0.2448 / 0.0001 (worst: CTU-IoT-Malware-Capture-43-1)
+
+Per-class reports and baselines.json in ~/ciciot2023/results/loo_IoT-23_s42

@@ -1,0 +1,15 @@
+                               precision    recall  f1-score   support
+
+                       Attack     0.6000    0.9000    0.7200        10
+                       Benign     0.4211    0.2931    0.3456     12367
+                          C&C     0.0000    0.0000    0.0000        22
+                C&C-HeartBeat     0.0000    0.0000    0.0000        40
+         C&C-HeartBeat-Attack     1.0000    1.0000    1.0000         1
+C&C-PartOfAHorizontalPortScan     0.0000    0.0000    0.0000         1
+                         DDoS     0.9981    0.6790    0.8082     35684
+                        Okiru     0.0013    0.0000    0.0001     84014
+    PartOfAHorizontalPortScan     0.7847    0.9987    0.8789    355649
+
+                     accuracy                         0.7853    487788
+                    macro avg     0.4228    0.4301    0.4170    487788
+                 weighted avg     0.6561    0.7853    0.7087    487788

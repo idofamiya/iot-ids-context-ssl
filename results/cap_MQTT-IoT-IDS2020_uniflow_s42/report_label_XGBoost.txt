@@ -1,0 +1,11 @@
+                       precision    recall  f1-score   support
+
+      MQTT_BruteForce     1.0000    0.8911    0.9424      5774
+               Normal     0.9844    1.0000    0.9921     45970
+               Scan_A     1.0000    0.9915    0.9957      7959
+              Scan_sU     1.0000    0.9926    0.9963      4487
+Sparta_SSH_BruteForce     1.0000    1.0000    1.0000      5646
+
+             accuracy                         0.9895     69836
+            macro avg     0.9969    0.9750    0.9853     69836
+         weighted avg     0.9897    0.9895    0.9893     69836

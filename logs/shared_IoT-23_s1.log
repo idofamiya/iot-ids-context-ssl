@@ -1,0 +1,43 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 12 numeric + 1 categorical features in 15s
+data=~/datasets/shared/IoT-23.parquet  meta=~/datasets/shared/IoT-23.meta.json  split=file  dropped=none
+numeric: ['dur', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'tot_pkts', 'tot_bytes', 'src_mean_pkt_len', 'dst_mean_pkt_len', 'pkt_rate', 'byte_rate', 'dst_pkt_share']
+categorical: ['proto']
+File split (cap=None): 636,973 test rows (31.8%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 3/22 files in test (67% of rows)
+  C&C                        file holdout: 2/6 files in test (32% of rows)
+  C&C-HeartBeat              file holdout: 2/4 files in test (31% of rows)
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 3/6 files in test (30% of rows)
+  Okiru                      file holdout: 1/5 files in test (22% of rows)
+  PartOfAHorizontalPortScan  file holdout: 4/10 files in test (30% of rows)
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=binary: 2 classes, train 1,363,027, test 636,973
+  RandomForest acc=0.7953  macroF1=0.4432  weightedF1=0.7096  benignR=0.0002  attackR=0.9930  fit=4s  top=[('src_mean_pkt_len', 0.2795), ('tot_bytes', 0.1649), ('src_pkts', 0.1228)]
+  XGBoost      acc=0.7954  macroF1=0.4433  weightedF1=0.7096  benignR=0.0002  attackR=0.9932  fit=1s  top=[('src_mean_pkt_len', 0.8323), ('proto', 0.0754), ('byte_rate', 0.0713)]
+[category] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=category: 6 classes, train 1,363,027, test 636,973
+  RandomForest acc=0.6346  macroF1=0.3423  weightedF1=0.5168  benignR=0.0002  attackR=0.9885  fit=4s  top=[('src_mean_pkt_len', 0.1863), ('tot_bytes', 0.172), ('pkt_rate', 0.1642)]
+  XGBoost      acc=0.6436  macroF1=0.3381  weightedF1=0.5211  benignR=0.0002  attackR=0.9932  fit=5s  top=[('src_mean_pkt_len', 0.4079), ('tot_bytes', 0.2814), ('pkt_rate', 0.1328)]
+[label] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=label: 9 classes, train 1,363,027, test 636,973
+  RandomForest acc=0.6323  macroF1=0.2327  weightedF1=0.5159  benignR=0.0002  attackR=0.9872  fit=4s  top=[('src_mean_pkt_len', 0.1897), ('tot_bytes', 0.1677), ('pkt_rate', 0.1638)]
+  XGBoost      acc=0.6435  macroF1=0.2526  weightedF1=0.5211  benignR=0.0002  attackR=0.9932  fit=7s  top=[('src_mean_pkt_len', 0.4207), ('tot_bytes', 0.2804), ('pkt_rate', 0.1326)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.7953   0.4432   0.7096   0.0002   0.9930      4
+binary    XGBoost          -       2    0.7954   0.4433   0.7096   0.0002   0.9932      1
+category  RandomForest     -       6    0.6346   0.3423   0.5168   0.0002   0.9885      4
+category  XGBoost          -       6    0.6436   0.3381   0.5211   0.0002   0.9932      5
+label     RandomForest     -       9    0.6323   0.2327   0.5159   0.0002   0.9872      4
+label     XGBoost          -       9    0.6435   0.2526   0.5211   0.0002   0.9932      7
+
+Per-class reports and baselines.json in ~/ciciot2023/results/shared_IoT-23_s1

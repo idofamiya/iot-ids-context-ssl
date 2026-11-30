@@ -1,0 +1,305 @@
+##### loo CICIoT2023
+5 runs, seeds [1, 2, 3, 4, 42]
+
+macro_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@BenignTraffic.pcap.csv  0.8542  0.0019  0.8519  0.8563   0.8519 0.8557 0.8563 0.8541 0.8528
+binary    XGBoost@BenignTraffic.pcap.csv  0.8609  0.0016  0.8592  0.8627   0.8592 0.8603 0.8627 0.8624 0.8599
+binary    RandomForest@BenignTraffic1.pcap.csv  0.9334  0.0015  0.9319  0.9355   0.9322 0.9355 0.9319 0.9336 0.9340
+binary    XGBoost@BenignTraffic1.pcap.csv  0.9376  0.0009  0.9364  0.9388   0.9364 0.9369 0.9379 0.9388 0.9378
+binary    RandomForest@BenignTraffic2.pcap.csv  0.9381  0.0009  0.9368  0.9394   0.9379 0.9382 0.9381 0.9394 0.9368
+binary    XGBoost@BenignTraffic2.pcap.csv  0.9396  0.0012  0.9379  0.9412   0.9398 0.9379 0.9396 0.9412 0.9395
+binary    RandomForest@BenignTraffic3.pcap.csv  0.9057  0.0003  0.9052  0.9060   0.9052 0.9057 0.9060 0.9058 0.9058
+binary    XGBoost@BenignTraffic3.pcap.csv  0.9047  0.0026  0.9012  0.9080   0.9049 0.9012 0.9080 0.9061 0.9035
+
+accuracy
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@BenignTraffic.pcap.csv  0.9846  0.0002  0.9843  0.9849   0.9843 0.9849 0.9846 0.9847 0.9844
+binary    XGBoost@BenignTraffic.pcap.csv  0.9849  0.0002  0.9847  0.9852   0.9847 0.9851 0.9849 0.9852 0.9849
+binary    RandomForest@BenignTraffic1.pcap.csv  0.9931  0.0002  0.9928  0.9933   0.9931 0.9933 0.9928 0.9933 0.9932
+binary    XGBoost@BenignTraffic1.pcap.csv  0.9934  0.0001  0.9933  0.9936   0.9934 0.9934 0.9933 0.9936 0.9935
+binary    RandomForest@BenignTraffic2.pcap.csv  0.9933  0.0001  0.9932  0.9935   0.9932 0.9933 0.9932 0.9935 0.9932
+binary    XGBoost@BenignTraffic2.pcap.csv  0.9934  0.0002  0.9932  0.9936   0.9933 0.9932 0.9933 0.9936 0.9934
+binary    RandomForest@BenignTraffic3.pcap.csv  0.9951  0.0001  0.9949  0.9952   0.9950 0.9951 0.9949 0.9952 0.9951
+binary    XGBoost@BenignTraffic3.pcap.csv  0.9949  0.0001  0.9948  0.9951   0.9948 0.9948 0.9950 0.9951 0.9949
+
+weighted_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@BenignTraffic.pcap.csv  0.9831  0.0003  0.9828  0.9835   0.9828 0.9835 0.9832 0.9832 0.9830
+binary    XGBoost@BenignTraffic.pcap.csv  0.9838  0.0002  0.9834  0.9840   0.9834 0.9839 0.9838 0.9840 0.9837
+binary    RandomForest@BenignTraffic1.pcap.csv  0.9931  0.0002  0.9928  0.9933   0.9931 0.9933 0.9928 0.9933 0.9932
+binary    XGBoost@BenignTraffic1.pcap.csv  0.9935  0.0001  0.9934  0.9937   0.9934 0.9934 0.9934 0.9937 0.9935
+binary    RandomForest@BenignTraffic2.pcap.csv  0.9933  0.0001  0.9932  0.9935   0.9932 0.9933 0.9932 0.9935 0.9932
+binary    XGBoost@BenignTraffic2.pcap.csv  0.9934  0.0002  0.9932  0.9937   0.9934 0.9932 0.9933 0.9937 0.9935
+binary    RandomForest@BenignTraffic3.pcap.csv  0.9953  0.0001  0.9952  0.9954   0.9952 0.9954 0.9952 0.9954 0.9954
+binary    XGBoost@BenignTraffic3.pcap.csv  0.9952  0.0001  0.9951  0.9954   0.9952 0.9951 0.9952 0.9954 0.9952
+
+benign_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@BenignTraffic.pcap.csv  0.6019  0.0056  0.5961  0.6080   0.5961 0.6079 0.6080 0.5991 0.5985
+binary    XGBoost@BenignTraffic.pcap.csv  0.6271  0.0048  0.6216  0.6336   0.6237 0.6267 0.6336 0.6298 0.6216
+binary    RandomForest@BenignTraffic1.pcap.csv  0.8684  0.0041  0.8633  0.8737   0.8662 0.8737 0.8633 0.8676 0.8711
+binary    XGBoost@BenignTraffic1.pcap.csv  0.8949  0.0032  0.8931  0.9006   0.8931 0.8934 0.8934 0.9006 0.8938
+binary    RandomForest@BenignTraffic2.pcap.csv  0.8818  0.0029  0.8769  0.8843   0.8826 0.8822 0.8831 0.8843 0.8769
+binary    XGBoost@BenignTraffic2.pcap.csv  0.8963  0.0029  0.8935  0.8999   0.8984 0.8935 0.8936 0.8999 0.8960
+binary    RandomForest@BenignTraffic3.pcap.csv  0.9079  0.0016  0.9059  0.9104   0.9104 0.9077 0.9072 0.9082 0.9059
+binary    XGBoost@BenignTraffic3.pcap.csv  0.9262  0.0055  0.9180  0.9324   0.9324 0.9180 0.9249 0.9300 0.9257
+
+attack_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@BenignTraffic.pcap.csv  0.9974  0.0001  0.9973  0.9975   0.9973 0.9973 0.9973 0.9975 0.9974
+binary    XGBoost@BenignTraffic.pcap.csv  0.9969  0.0001  0.9968  0.9971   0.9968 0.9969 0.9968 0.9970 0.9971
+binary    RandomForest@BenignTraffic1.pcap.csv  0.9965  0.0001  0.9965  0.9966   0.9965 0.9966 0.9965 0.9966 0.9965
+binary    XGBoost@BenignTraffic1.pcap.csv  0.9961  0.0000  0.9961  0.9962   0.9961 0.9961 0.9961 0.9961 0.9962
+binary    RandomForest@BenignTraffic2.pcap.csv  0.9965  0.0001  0.9964  0.9966   0.9964 0.9965 0.9964 0.9966 0.9965
+binary    XGBoost@BenignTraffic2.pcap.csv  0.9961  0.0001  0.9960  0.9963   0.9961 0.9960 0.9962 0.9963 0.9962
+binary    RandomForest@BenignTraffic3.pcap.csv  0.9961  0.0001  0.9960  0.9962   0.9960 0.9962 0.9960 0.9962 0.9962
+binary    XGBoost@BenignTraffic3.pcap.csv  0.9957  0.0001  0.9956  0.9958   0.9956 0.9957 0.9958 0.9958 0.9957
+##### loo UNSW-NB15
+5 runs, seeds [1, 2, 3, 4, 42]
+
+macro_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@UNSW-NB15_1.csv  0.9745  0.0042  0.9685  0.9786   0.9685 0.9720 0.9771 0.9786 0.9765
+binary    XGBoost@UNSW-NB15_1.csv  0.9681  0.0053  0.9603  0.9728   0.9603 0.9649 0.9710 0.9728 0.9713
+binary    RandomForest@UNSW-NB15_2.csv  0.9824  0.0027  0.9781  0.9849   0.9781 0.9820 0.9829 0.9849 0.9842
+binary    XGBoost@UNSW-NB15_2.csv  0.9833  0.0026  0.9795  0.9861   0.9795 0.9820 0.9841 0.9861 0.9850
+binary    RandomForest@UNSW-NB15_3.csv  0.9698  0.0049  0.9635  0.9748   0.9635 0.9659 0.9714 0.9748 0.9733
+binary    XGBoost@UNSW-NB15_3.csv  0.9702  0.0047  0.9644  0.9750   0.9644 0.9661 0.9716 0.9750 0.9738
+binary    RandomForest@UNSW-NB15_4.csv  0.9810  0.0036  0.9762  0.9847   0.9783 0.9762 0.9825 0.9847 0.9835
+binary    XGBoost@UNSW-NB15_4.csv  0.9808  0.0036  0.9760  0.9844   0.9783 0.9760 0.9822 0.9844 0.9834
+
+accuracy
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@UNSW-NB15_1.csv  0.9912  0.0004  0.9908  0.9916   0.9908 0.9914 0.9916 0.9913 0.9908
+binary    XGBoost@UNSW-NB15_1.csv  0.9889  0.0004  0.9883  0.9892   0.9883 0.9892 0.9892 0.9888 0.9887
+binary    RandomForest@UNSW-NB15_2.csv  0.9937  0.0004  0.9934  0.9943   0.9934 0.9943 0.9935 0.9936 0.9937
+binary    XGBoost@UNSW-NB15_2.csv  0.9941  0.0002  0.9939  0.9943   0.9939 0.9943 0.9940 0.9942 0.9940
+binary    RandomForest@UNSW-NB15_3.csv  0.9873  0.0003  0.9869  0.9877   0.9869 0.9872 0.9873 0.9877 0.9875
+binary    XGBoost@UNSW-NB15_3.csv  0.9875  0.0003  0.9872  0.9878   0.9872 0.9873 0.9874 0.9878 0.9877
+binary    RandomForest@UNSW-NB15_4.csv  0.9894  0.0009  0.9879  0.9902   0.9895 0.9879 0.9897 0.9902 0.9898
+binary    XGBoost@UNSW-NB15_4.csv  0.9893  0.0008  0.9879  0.9900   0.9894 0.9879 0.9895 0.9900 0.9898
+
+weighted_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@UNSW-NB15_1.csv  0.9912  0.0004  0.9908  0.9916   0.9908 0.9915 0.9916 0.9913 0.9908
+binary    XGBoost@UNSW-NB15_1.csv  0.9889  0.0004  0.9884  0.9893   0.9884 0.9893 0.9893 0.9889 0.9888
+binary    RandomForest@UNSW-NB15_2.csv  0.9937  0.0004  0.9934  0.9943   0.9934 0.9943 0.9935 0.9936 0.9937
+binary    XGBoost@UNSW-NB15_2.csv  0.9940  0.0002  0.9938  0.9943   0.9938 0.9943 0.9940 0.9941 0.9940
+binary    RandomForest@UNSW-NB15_3.csv  0.9875  0.0003  0.9871  0.9878   0.9871 0.9874 0.9874 0.9878 0.9876
+binary    XGBoost@UNSW-NB15_3.csv  0.9876  0.0002  0.9874  0.9879   0.9874 0.9875 0.9875 0.9879 0.9878
+binary    RandomForest@UNSW-NB15_4.csv  0.9894  0.0009  0.9879  0.9902   0.9894 0.9879 0.9897 0.9902 0.9898
+binary    XGBoost@UNSW-NB15_4.csv  0.9893  0.0008  0.9879  0.9900   0.9894 0.9879 0.9895 0.9900 0.9897
+
+benign_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@UNSW-NB15_1.csv  0.9944  0.0003  0.9940  0.9946   0.9942 0.9946 0.9946 0.9945 0.9940
+binary    XGBoost@UNSW-NB15_1.csv  0.9924  0.0002  0.9922  0.9925   0.9922 0.9925 0.9925 0.9923 0.9922
+binary    RandomForest@UNSW-NB15_2.csv  0.9967  0.0002  0.9964  0.9971   0.9966 0.9971 0.9964 0.9965 0.9967
+binary    XGBoost@UNSW-NB15_2.csv  0.9974  0.0002  0.9972  0.9975   0.9975 0.9975 0.9972 0.9974 0.9972
+binary    RandomForest@UNSW-NB15_3.csv  0.9892  0.0001  0.9891  0.9893   0.9892 0.9892 0.9891 0.9893 0.9893
+binary    XGBoost@UNSW-NB15_3.csv  0.9893  0.0002  0.9890  0.9894   0.9894 0.9891 0.9890 0.9894 0.9894
+binary    RandomForest@UNSW-NB15_4.csv  0.9936  0.0008  0.9922  0.9942   0.9942 0.9922 0.9938 0.9941 0.9939
+binary    XGBoost@UNSW-NB15_4.csv  0.9940  0.0007  0.9928  0.9945   0.9944 0.9928 0.9940 0.9945 0.9945
+
+attack_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@UNSW-NB15_1.csv  0.9605  0.0069  0.9503  0.9665   0.9503 0.9566 0.9644 0.9665 0.9645
+binary    XGBoost@UNSW-NB15_1.csv  0.9555  0.0081  0.9428  0.9620   0.9428 0.9519 0.9607 0.9620 0.9601
+binary    RandomForest@UNSW-NB15_2.csv  0.9669  0.0057  0.9577  0.9723   0.9577 0.9654 0.9688 0.9723 0.9703
+binary    XGBoost@UNSW-NB15_2.csv  0.9640  0.0071  0.9529  0.9701   0.9529 0.9609 0.9671 0.9701 0.9690
+binary    RandomForest@UNSW-NB15_3.csv  0.9727  0.0050  0.9654  0.9777   0.9654 0.9700 0.9746 0.9777 0.9758
+binary    XGBoost@UNSW-NB15_3.csv  0.9737  0.0043  0.9672  0.9776   0.9672 0.9713 0.9758 0.9776 0.9765
+binary    RandomForest@UNSW-NB15_4.csv  0.9685  0.0061  0.9607  0.9745   0.9607 0.9633 0.9712 0.9745 0.9727
+binary    XGBoost@UNSW-NB15_4.csv  0.9660  0.0059  0.9595  0.9719   0.9596 0.9595 0.9692 0.9719 0.9697
+##### loo IoT-23
+5 runs, seeds [1, 2, 3, 4, 42]
+
+macro_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@CTU-IoT-Malware-Capture-1-1  0.6285  0.0285  0.5829  0.6548   0.5829 0.6226 0.6490 0.6334 0.6548
+binary    XGBoost@CTU-IoT-Malware-Capture-1-1  0.6172  0.0728  0.5098  0.6918   0.5829 0.5098 0.6689 0.6325 0.6918
+binary    RandomForest@CTU-IoT-Malware-Capture-35-1  0.4794  0.0083  0.4676  0.4889   0.4676 0.4754 0.4848 0.4889 0.4804
+binary    XGBoost@CTU-IoT-Malware-Capture-35-1  0.4656  0.0056  0.4562  0.4702   0.4562 0.4702 0.4697 0.4661 0.4660
+binary    RandomForest@CTU-IoT-Malware-Capture-33-1  0.4910  0.0046  0.4829  0.4946   0.4829 0.4919 0.4928 0.4946 0.4926
+binary    XGBoost@CTU-IoT-Malware-Capture-33-1  0.4927  0.0062  0.4825  0.4986   0.4825 0.4928 0.4964 0.4933 0.4986
+binary    RandomForest@CTU-IoT-Malware-Capture-43-1  0.4298  0.0073  0.4178  0.4367   0.4178 0.4367 0.4343 0.4309 0.4291
+binary    XGBoost@CTU-IoT-Malware-Capture-43-1  0.4304  0.0074  0.4178  0.4366   0.4178 0.4366 0.4346 0.4313 0.4318
+
+accuracy
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@CTU-IoT-Malware-Capture-1-1  0.9659  0.0126  0.9438  0.9745   0.9438 0.9695 0.9745 0.9690 0.9727
+binary    XGBoost@CTU-IoT-Malware-Capture-1-1  0.9672  0.0145  0.9438  0.9798   0.9438 0.9650 0.9785 0.9688 0.9798
+binary    RandomForest@CTU-IoT-Malware-Capture-35-1  0.8701  0.0183  0.8394  0.8848   0.8394 0.8848 0.8835 0.8732 0.8698
+binary    XGBoost@CTU-IoT-Malware-Capture-35-1  0.8695  0.0191  0.8376  0.8852   0.8376 0.8852 0.8836 0.8707 0.8706
+binary    RandomForest@CTU-IoT-Malware-Capture-33-1  0.9479  0.0132  0.9244  0.9555   0.9244 0.9525 0.9555 0.9549 0.9520
+binary    XGBoost@CTU-IoT-Malware-Capture-33-1  0.9518  0.0164  0.9243  0.9655   0.9243 0.9537 0.9655 0.9522 0.9631
+binary    RandomForest@CTU-IoT-Malware-Capture-43-1  0.7538  0.0222  0.7176  0.7750   0.7176 0.7750 0.7677 0.7570 0.7516
+binary    XGBoost@CTU-IoT-Malware-Capture-43-1  0.7558  0.0224  0.7176  0.7748   0.7176 0.7748 0.7685 0.7583 0.7599
+
+weighted_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@CTU-IoT-Malware-Capture-1-1  0.9780  0.0072  0.9654  0.9830   0.9654 0.9804 0.9830 0.9798 0.9816
+binary    XGBoost@CTU-IoT-Malware-Capture-1-1  0.9786  0.0083  0.9654  0.9857   0.9654 0.9769 0.9853 0.9796 0.9857
+binary    RandomForest@CTU-IoT-Malware-Capture-35-1  0.8392  0.0167  0.8125  0.8550   0.8125 0.8550 0.8509 0.8418 0.8359
+binary    XGBoost@CTU-IoT-Malware-Capture-35-1  0.8362  0.0174  0.8092  0.8543   0.8092 0.8543 0.8481 0.8362 0.8334
+binary    RandomForest@CTU-IoT-Malware-Capture-33-1  0.9556  0.0082  0.9411  0.9603   0.9411 0.9601 0.9603 0.9594 0.9570
+binary    XGBoost@CTU-IoT-Malware-Capture-33-1  0.9576  0.0096  0.9410  0.9654   0.9410 0.9607 0.9654 0.9579 0.9628
+binary    RandomForest@CTU-IoT-Malware-Capture-43-1  0.6718  0.0242  0.6355  0.6993   0.6355 0.6993 0.6862 0.6733 0.6645
+binary    XGBoost@CTU-IoT-Malware-Capture-43-1  0.6728  0.0240  0.6355  0.6992   0.6355 0.6992 0.6866 0.6739 0.6686
+
+benign_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@CTU-IoT-Malware-Capture-1-1  0.9704  0.0015  0.9687  0.9727   0.9708 0.9705 0.9687 0.9727 0.9694
+binary    XGBoost@CTU-IoT-Malware-Capture-1-1  0.8016  0.3795  0.1228  0.9731   0.9708 0.1228 0.9684 0.9730 0.9731
+binary    RandomForest@CTU-IoT-Malware-Capture-35-1  0.0187  0.0079  0.0078  0.0298   0.0166 0.0078 0.0198 0.0298 0.0196
+binary    XGBoost@CTU-IoT-Malware-Capture-35-1  0.0007  0.0001  0.0005  0.0009   0.0005 0.0008 0.0008 0.0009 0.0007
+binary    RandomForest@CTU-IoT-Malware-Capture-33-1  0.0120  0.0022  0.0096  0.0154   0.0096 0.0120 0.0109 0.0154 0.0125
+binary    XGBoost@CTU-IoT-Malware-Capture-33-1  0.0124  0.0032  0.0079  0.0157   0.0079 0.0134 0.0104 0.0147 0.0157
+binary    RandomForest@CTU-IoT-Malware-Capture-43-1  0.0001  0.0000  0.0000  0.0001   0.0001 0.0001 0.0000 0.0000 0.0000
+binary    XGBoost@CTU-IoT-Malware-Capture-43-1  0.0001  0.0000  0.0000  0.0001   0.0001 0.0001 0.0000 0.0000 0.0001
+
+attack_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@CTU-IoT-Malware-Capture-1-1  0.9659  0.0127  0.9436  0.9745   0.9436 0.9695 0.9745 0.9690 0.9727
+binary    XGBoost@CTU-IoT-Malware-Capture-1-1  0.9681  0.0146  0.9436  0.9799   0.9436 0.9697 0.9786 0.9688 0.9799
+binary    RandomForest@CTU-IoT-Malware-Capture-35-1  0.9658  0.0126  0.9437  0.9753   0.9437 0.9720 0.9753 0.9689 0.9693
+binary    XGBoost@CTU-IoT-Malware-Capture-35-1  0.9672  0.0135  0.9436  0.9774   0.9436 0.9732 0.9774 0.9693 0.9724
+binary    RandomForest@CTU-IoT-Malware-Capture-33-1  0.9653  0.0123  0.9436  0.9723   0.9436 0.9680 0.9723 0.9723 0.9703
+binary    XGBoost@CTU-IoT-Malware-Capture-33-1  0.9692  0.0157  0.9436  0.9826   0.9436 0.9691 0.9826 0.9696 0.9815
+binary    RandomForest@CTU-IoT-Malware-Capture-43-1  0.9645  0.0118  0.9436  0.9717   0.9436 0.9678 0.9717 0.9688 0.9708
+binary    XGBoost@CTU-IoT-Malware-Capture-43-1  0.9671  0.0142  0.9436  0.9814   0.9436 0.9675 0.9728 0.9705 0.9814
+##### loo MQTT-IoT-IDS2020_biflow
+5 runs, seeds [1, 2, 3, 4, 42]
+
+macro_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@biflow_mqtt_bruteforce.csv  0.9320  0.0001  0.9319  0.9321   0.9320 0.9320 0.9319 0.9321 0.9320
+binary    XGBoost@biflow_mqtt_bruteforce.csv  0.9410  0.0000  0.9410  0.9410   0.9410 0.9410 0.9410 0.9410 0.9410
+binary    RandomForest@biflow_normal.csv  0.9897  0.0002  0.9896  0.9900   0.9896 0.9897 0.9899 0.9896 0.9900
+binary    XGBoost@biflow_normal.csv  0.9893  0.0000  0.9893  0.9893   0.9893 0.9893 0.9893 0.9893 0.9893
+binary    RandomForest@biflow_scan_A.csv  0.9708  0.0004  0.9703  0.9714   0.9707 0.9703 0.9710 0.9707 0.9714
+binary    XGBoost@biflow_scan_A.csv  0.9700  0.0000  0.9700  0.9700   0.9700 0.9700 0.9700 0.9700 0.9700
+binary    RandomForest@biflow_scan_sU.csv  0.9842  0.0003  0.9838  0.9844   0.9843 0.9838 0.9844 0.9839 0.9844
+binary    XGBoost@biflow_scan_sU.csv  0.9835  0.0000  0.9835  0.9835   0.9835 0.9835 0.9835 0.9835 0.9835
+binary    RandomForest@biflow_sparta.csv  0.9897  0.0002  0.9894  0.9898   0.9898 0.9895 0.9898 0.9894 0.9898
+binary    XGBoost@biflow_sparta.csv  0.9892  0.0000  0.9892  0.9892   0.9892 0.9892 0.9892 0.9892 0.9892
+
+accuracy
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@biflow_mqtt_bruteforce.csv  0.9684  0.0000  0.9683  0.9684   0.9684 0.9684 0.9683 0.9684 0.9684
+binary    XGBoost@biflow_mqtt_bruteforce.csv  0.9720  0.0000  0.9720  0.9720   0.9720 0.9720 0.9720 0.9720 0.9720
+binary    RandomForest@biflow_normal.csv  0.9951  0.0001  0.9950  0.9952   0.9950 0.9950 0.9952 0.9950 0.9952
+binary    XGBoost@biflow_normal.csv  0.9949  0.0000  0.9949  0.9949   0.9949 0.9949 0.9949 0.9949 0.9949
+binary    RandomForest@biflow_scan_A.csv  0.9754  0.0003  0.9750  0.9759   0.9753 0.9750 0.9756 0.9753 0.9759
+binary    XGBoost@biflow_scan_A.csv  0.9747  0.0000  0.9747  0.9747   0.9747 0.9747 0.9747 0.9747 0.9747
+binary    RandomForest@biflow_scan_sU.csv  0.9844  0.0003  0.9840  0.9846   0.9845 0.9840 0.9846 0.9841 0.9846
+binary    XGBoost@biflow_scan_sU.csv  0.9837  0.0000  0.9837  0.9837   0.9837 0.9837 0.9837 0.9837 0.9837
+binary    RandomForest@biflow_sparta.csv  0.9947  0.0001  0.9945  0.9947   0.9947 0.9946 0.9947 0.9945 0.9947
+binary    XGBoost@biflow_sparta.csv  0.9944  0.0000  0.9944  0.9944   0.9944 0.9944 0.9944 0.9944 0.9944
+
+weighted_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@biflow_mqtt_bruteforce.csv  0.9686  0.0000  0.9686  0.9687   0.9686 0.9686 0.9686 0.9687 0.9686
+binary    XGBoost@biflow_mqtt_bruteforce.csv  0.9725  0.0000  0.9725  0.9725   0.9725 0.9725 0.9725 0.9725 0.9725
+binary    RandomForest@biflow_normal.csv  0.9950  0.0001  0.9950  0.9952   0.9950 0.9950 0.9951 0.9950 0.9952
+binary    XGBoost@biflow_normal.csv  0.9949  0.0000  0.9949  0.9949   0.9949 0.9949 0.9949 0.9949 0.9949
+binary    RandomForest@biflow_scan_A.csv  0.9757  0.0003  0.9753  0.9762   0.9756 0.9753 0.9759 0.9756 0.9762
+binary    XGBoost@biflow_scan_A.csv  0.9750  0.0000  0.9750  0.9750   0.9750 0.9750 0.9750 0.9750 0.9750
+binary    RandomForest@biflow_scan_sU.csv  0.9843  0.0003  0.9840  0.9846   0.9845 0.9840 0.9845 0.9840 0.9846
+binary    XGBoost@biflow_scan_sU.csv  0.9837  0.0000  0.9837  0.9837   0.9837 0.9837 0.9837 0.9837 0.9837
+binary    RandomForest@biflow_sparta.csv  0.9946  0.0001  0.9945  0.9947   0.9947 0.9945 0.9947 0.9945 0.9947
+binary    XGBoost@biflow_sparta.csv  0.9944  0.0000  0.9944  0.9944   0.9944 0.9944 0.9944 0.9944 0.9944
+
+benign_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@biflow_mqtt_bruteforce.csv  0.9001  0.0000  0.9001  0.9001   0.9001 0.9001 0.9001 0.9001 0.9001
+binary    XGBoost@biflow_mqtt_bruteforce.csv  0.9363  0.0000  0.9363  0.9363   0.9363 0.9363 0.9363 0.9363 0.9363
+binary    RandomForest@biflow_normal.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@biflow_normal.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    RandomForest@biflow_scan_A.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@biflow_scan_A.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    RandomForest@biflow_scan_sU.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@biflow_scan_sU.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    RandomForest@biflow_sparta.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@biflow_sparta.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+
+attack_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@biflow_mqtt_bruteforce.csv  0.9787  0.0000  0.9787  0.9788   0.9787 0.9787 0.9787 0.9788 0.9787
+binary    XGBoost@biflow_mqtt_bruteforce.csv  0.9775  0.0000  0.9775  0.9775   0.9775 0.9775 0.9775 0.9775 0.9775
+binary    RandomForest@biflow_normal.csv  0.9653  0.0006  0.9647  0.9661   0.9647 0.9650 0.9659 0.9649 0.9661
+binary    XGBoost@biflow_normal.csv  0.9639  0.0000  0.9639  0.9639   0.9639 0.9639 0.9639 0.9639 0.9639
+binary    RandomForest@biflow_scan_A.csv  0.9654  0.0005  0.9648  0.9661   0.9653 0.9648 0.9656 0.9653 0.9661
+binary    XGBoost@biflow_scan_A.csv  0.9644  0.0000  0.9644  0.9644   0.9644 0.9644 0.9644 0.9644 0.9644
+binary    RandomForest@biflow_scan_sU.csv  0.9654  0.0007  0.9646  0.9660   0.9657 0.9646 0.9658 0.9647 0.9660
+binary    XGBoost@biflow_scan_sU.csv  0.9639  0.0000  0.9639  0.9639   0.9639 0.9639 0.9639 0.9639 0.9639
+binary    RandomForest@biflow_sparta.csv  0.9656  0.0007  0.9646  0.9661   0.9661 0.9650 0.9661 0.9646 0.9661
+binary    XGBoost@biflow_sparta.csv  0.9639  0.0000  0.9639  0.9639   0.9639 0.9639 0.9639 0.9639 0.9639
+##### loo MQTT-IoT-IDS2020_uniflow
+5 runs, seeds [1, 2, 3, 4, 42]
+
+macro_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@uniflow_mqtt_bruteforce.csv  0.9490  0.0000  0.9490  0.9491   0.9490 0.9491 0.9490 0.9491 0.9490
+binary    XGBoost@uniflow_mqtt_bruteforce.csv  0.9645  0.0000  0.9645  0.9645   0.9645 0.9645 0.9645 0.9645 0.9645
+binary    RandomForest@uniflow_normal.csv  0.9922  0.0000  0.9921  0.9922   0.9921 0.9922 0.9922 0.9922 0.9922
+binary    XGBoost@uniflow_normal.csv  0.9912  0.0000  0.9912  0.9912   0.9912 0.9912 0.9912 0.9912 0.9912
+binary    RandomForest@uniflow_scan_A.csv  0.9792  0.0001  0.9791  0.9793   0.9793 0.9792 0.9791 0.9792 0.9793
+binary    XGBoost@uniflow_scan_A.csv  0.9769  0.0000  0.9769  0.9769   0.9769 0.9769 0.9769 0.9769 0.9769
+binary    RandomForest@uniflow_scan_sU.csv  0.9883  0.0000  0.9883  0.9883   0.9883 0.9883 0.9883 0.9883 0.9883
+binary    XGBoost@uniflow_scan_sU.csv  0.9870  0.0000  0.9870  0.9870   0.9870 0.9870 0.9870 0.9870 0.9870
+binary    RandomForest@uniflow_sparta.csv  0.9921  0.0000  0.9921  0.9922   0.9921 0.9921 0.9921 0.9921 0.9922
+binary    XGBoost@uniflow_sparta.csv  0.9909  0.0000  0.9909  0.9909   0.9909 0.9909 0.9909 0.9909 0.9909
+
+accuracy
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@uniflow_mqtt_bruteforce.csv  0.9738  0.0000  0.9738  0.9738   0.9738 0.9738 0.9738 0.9738 0.9738
+binary    XGBoost@uniflow_mqtt_bruteforce.csv  0.9810  0.0000  0.9810  0.9810   0.9810 0.9810 0.9810 0.9810 0.9810
+binary    RandomForest@uniflow_normal.csv  0.9967  0.0000  0.9967  0.9967   0.9967 0.9967 0.9967 0.9967 0.9967
+binary    XGBoost@uniflow_normal.csv  0.9963  0.0000  0.9963  0.9963   0.9963 0.9963 0.9963 0.9963 0.9963
+binary    RandomForest@uniflow_scan_A.csv  0.9815  0.0001  0.9814  0.9816   0.9816 0.9815 0.9814 0.9814 0.9816
+binary    XGBoost@uniflow_scan_A.csv  0.9794  0.0000  0.9794  0.9794   0.9794 0.9794 0.9794 0.9794 0.9794
+binary    RandomForest@uniflow_scan_sU.csv  0.9887  0.0000  0.9887  0.9888   0.9887 0.9887 0.9887 0.9887 0.9888
+binary    XGBoost@uniflow_scan_sU.csv  0.9875  0.0000  0.9875  0.9875   0.9875 0.9875 0.9875 0.9875 0.9875
+binary    RandomForest@uniflow_sparta.csv  0.9964  0.0000  0.9964  0.9964   0.9964 0.9964 0.9964 0.9964 0.9964
+binary    XGBoost@uniflow_sparta.csv  0.9958  0.0000  0.9958  0.9958   0.9958 0.9958 0.9958 0.9958 0.9958
+
+weighted_f1
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@uniflow_mqtt_bruteforce.csv  0.9739  0.0000  0.9739  0.9739   0.9739 0.9739 0.9739 0.9739 0.9739
+binary    XGBoost@uniflow_mqtt_bruteforce.csv  0.9815  0.0000  0.9815  0.9815   0.9815 0.9815 0.9815 0.9815 0.9815
+binary    RandomForest@uniflow_normal.csv  0.9967  0.0000  0.9966  0.9967   0.9966 0.9967 0.9967 0.9967 0.9967
+binary    XGBoost@uniflow_normal.csv  0.9962  0.0000  0.9962  0.9962   0.9962 0.9962 0.9962 0.9962 0.9962
+binary    RandomForest@uniflow_scan_A.csv  0.9816  0.0001  0.9815  0.9817   0.9817 0.9816 0.9815 0.9816 0.9817
+binary    XGBoost@uniflow_scan_A.csv  0.9795  0.0000  0.9795  0.9795   0.9795 0.9795 0.9795 0.9795 0.9795
+binary    RandomForest@uniflow_scan_sU.csv  0.9887  0.0000  0.9887  0.9887   0.9887 0.9887 0.9887 0.9887 0.9887
+binary    XGBoost@uniflow_scan_sU.csv  0.9874  0.0000  0.9874  0.9874   0.9874 0.9874 0.9874 0.9874 0.9874
+binary    RandomForest@uniflow_sparta.csv  0.9964  0.0000  0.9964  0.9964   0.9964 0.9964 0.9964 0.9964 0.9964
+binary    XGBoost@uniflow_sparta.csv  0.9958  0.0000  0.9958  0.9958   0.9958 0.9958 0.9958 0.9958 0.9958
+
+benign_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@uniflow_mqtt_bruteforce.csv  0.9234  0.0000  0.9234  0.9234   0.9234 0.9234 0.9234 0.9234 0.9234
+binary    XGBoost@uniflow_mqtt_bruteforce.csv  0.9957  0.0000  0.9957  0.9957   0.9957 0.9957 0.9957 0.9957 0.9957
+binary    RandomForest@uniflow_normal.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@uniflow_normal.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    RandomForest@uniflow_scan_A.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@uniflow_scan_A.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    RandomForest@uniflow_scan_sU.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    XGBoost@uniflow_scan_sU.csv  1.0000  0.0000  1.0000  1.0000   1.0000 1.0000 1.0000 1.0000 1.0000
+binary    RandomForest@uniflow_sparta.csv  0.9999  0.0000  0.9999  0.9999   0.9999 0.9999 0.9999 0.9999 0.9999
+binary    XGBoost@uniflow_sparta.csv  0.9998  0.0000  0.9998  0.9998   0.9998 0.9998 0.9998 0.9998 0.9998
+
+attack_recall
+task      model           mean   ± std     min     max   per-seed
+binary    RandomForest@uniflow_mqtt_bruteforce.csv  0.9827  0.0000  0.9827  0.9827   0.9827 0.9827 0.9827 0.9827 0.9827
+binary    XGBoost@uniflow_mqtt_bruteforce.csv  0.9785  0.0000  0.9785  0.9785   0.9785 0.9785 0.9785 0.9785 0.9785
+binary    RandomForest@uniflow_normal.csv  0.9729  0.0002  0.9727  0.9731   0.9727 0.9728 0.9729 0.9731 0.9730
+binary    XGBoost@uniflow_normal.csv  0.9694  0.0000  0.9694  0.9694   0.9694 0.9694 0.9694 0.9694 0.9694
+binary    RandomForest@uniflow_scan_A.csv  0.9725  0.0001  0.9724  0.9726   0.9726 0.9725 0.9724 0.9724 0.9726
+binary    XGBoost@uniflow_scan_A.csv  0.9694  0.0000  0.9694  0.9694   0.9694 0.9694 0.9694 0.9694 0.9694
+binary    RandomForest@uniflow_scan_sU.csv  0.9725  0.0001  0.9724  0.9726   0.9724 0.9725 0.9725 0.9724 0.9726
+binary    XGBoost@uniflow_scan_sU.csv  0.9694  0.0000  0.9694  0.9694   0.9694 0.9694 0.9694 0.9694 0.9694
+binary    RandomForest@uniflow_sparta.csv  0.9737  0.0001  0.9736  0.9739   0.9737 0.9736 0.9736 0.9737 0.9739
+binary    XGBoost@uniflow_sparta.csv  0.9700  0.0000  0.9700  0.9700   0.9700 0.9700 0.9700 0.9700 0.9700

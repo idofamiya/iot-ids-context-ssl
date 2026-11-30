@@ -1,0 +1,31 @@
+=== noSttl seed 42 17:19:18
+ok
+=== noSttl seed 1 17:21:04
+ok
+=== noSttl seed 2 17:22:36
+ok
+=== noSttl seed 3 17:24:21
+ok
+=== noSttl seed 4 17:26:12
+ok
+=== noCtStateTtl seed 42 17:27:51
+ok
+=== noCtStateTtl seed 1 17:29:31
+ok
+=== noCtStateTtl seed 2 17:30:52
+ok
+=== noCtStateTtl seed 3 17:32:27
+ok
+=== noCtStateTtl seed 4 17:34:12
+ok
+=== noSttlCt seed 42 17:35:39
+ok
+=== noSttlCt seed 1 17:37:28
+ok
+=== noSttlCt seed 2 17:39:01
+ok
+=== noSttlCt seed 3 17:40:57
+ok
+=== noSttlCt seed 4 17:42:58
+ok
+=== noTTL seed 42 17:44:42

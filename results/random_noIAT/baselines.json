@@ -1,0 +1,242 @@
+{
+  "args": {
+    "data": "~/datasets/CICIoT2023.parquet",
+    "sample": 2000000,
+    "split": "random",
+    "min_files": 4,
+    "drop": "IAT",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 42,
+    "out": "results/random_noIAT"
+  },
+  "split_plan": {},
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "random",
+      "dropped": [
+        "IAT"
+      ],
+      "n_classes": 2,
+      "train_rows": 1600000,
+      "test_rows": 400000,
+      "accuracy": 0.9922975,
+      "macro_f1": 0.9165758371257446,
+      "weighted_f1": 0.9923159790209252,
+      "fit_seconds": 10.4,
+      "top_features": [
+        [
+          "Number",
+          0.1344
+        ],
+        [
+          "Rate",
+          0.1124
+        ],
+        [
+          "Time_To_Live",
+          0.0854
+        ],
+        [
+          "HTTPS",
+          0.0831
+        ],
+        [
+          "Header_Length",
+          0.0745
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "random",
+      "dropped": [
+        "IAT"
+      ],
+      "n_classes": 2,
+      "train_rows": 1600000,
+      "test_rows": 400000,
+      "accuracy": 0.9925825,
+      "macro_f1": 0.9207820815353001,
+      "weighted_f1": 0.9926516960452414,
+      "fit_seconds": 2.6,
+      "top_features": [
+        [
+          "Number",
+          0.918
+        ],
+        [
+          "Max",
+          0.0216
+        ],
+        [
+          "HTTPS",
+          0.0119
+        ],
+        [
+          "Min",
+          0.0101
+        ],
+        [
+          "syn_flag_number",
+          0.0075
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "random",
+      "dropped": [
+        "IAT"
+      ],
+      "n_classes": 8,
+      "train_rows": 1600000,
+      "test_rows": 400000,
+      "accuracy": 0.8397325,
+      "macro_f1": 0.6586644697796115,
+      "weighted_f1": 0.830598947048783,
+      "fit_seconds": 20.7,
+      "top_features": [
+        [
+          "Rate",
+          0.2606
+        ],
+        [
+          "AVG",
+          0.0876
+        ],
+        [
+          "Tot size",
+          0.0864
+        ],
+        [
+          "Tot sum",
+          0.0664
+        ],
+        [
+          "Max",
+          0.0569
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "random",
+      "dropped": [
+        "IAT"
+      ],
+      "n_classes": 8,
+      "train_rows": 1600000,
+      "test_rows": 400000,
+      "accuracy": 0.857105,
+      "macro_f1": 0.6728649426130919,
+      "weighted_f1": 0.8353702669532246,
+      "fit_seconds": 17.6,
+      "top_features": [
+        [
+          "Tot sum",
+          0.2105
+        ],
+        [
+          "Number",
+          0.199
+        ],
+        [
+          "AVG",
+          0.0929
+        ],
+        [
+          "fin_flag_number",
+          0.0618
+        ],
+        [
+          "fin_count",
+          0.0573
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "random",
+      "dropped": [
+        "IAT"
+      ],
+      "n_classes": 34,
+      "train_rows": 1600000,
+      "test_rows": 400000,
+      "accuracy": 0.7678225,
+      "macro_f1": 0.5959347326670619,
+      "weighted_f1": 0.7631873543195127,
+      "fit_seconds": 23.4,
+      "top_features": [
+        [
+          "Rate",
+          0.1441
+        ],
+        [
+          "Protocol Type",
+          0.0772
+        ],
+        [
+          "ICMP",
+          0.0719
+        ],
+        [
+          "Header_Length",
+          0.0639
+        ],
+        [
+          "syn_count",
+          0.0545
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "random",
+      "dropped": [
+        "IAT"
+      ],
+      "n_classes": 34,
+      "train_rows": 1600000,
+      "test_rows": 400000,
+      "accuracy": 0.7880525,
+      "macro_f1": 0.6011396463616103,
+      "weighted_f1": 0.7747193865823663,
+      "fit_seconds": 68.6,
+      "top_features": [
+        [
+          "syn_count",
+          0.2467
+        ],
+        [
+          "Protocol Type",
+          0.2015
+        ],
+        [
+          "ICMP",
+          0.1205
+        ],
+        [
+          "fin_flag_number",
+          0.08
+        ],
+        [
+          "UDP",
+          0.066
+        ]
+      ]
+    }
+  ]
+}

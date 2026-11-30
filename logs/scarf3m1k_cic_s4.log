@@ -1,0 +1,79 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 46,776,697 rows x 37 numeric + 0 categorical features in 7s
+data=~/datasets/CICIoT2023.parquet meta=None dropped=['IAT', 'Number'] seed=4
+rows 2,000,000: fit 1,252,814, validation 264,427, test 482,759
+preprocessed input dim 37
+SCARF encoder loaded from results/scarf_cic_s4/scarf_encoder.pt
+
+=== task=binary (2 classes)  labels=1%: fit 12,528, val 2,644, test 482,759
+  scarf_linear[none]  val=0.8988  test macroF1=0.8117  benignR=0.5027  attackR=0.9965  7s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_linear[sqrt]  val=0.9797  test macroF1=0.8924  benignR=0.8180  attackR=0.9890  6s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  raw_linear[none]    val=0.7942  test macroF1=0.7587  benignR=0.3885  attackR=0.9968  1s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  raw_linear[sqrt]    val=0.9643  test macroF1=0.8971  benignR=0.9105  attackR=0.9839  1s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_ft[none]      val=0.8956  test macroF1=0.8336  benignR=0.5554  attackR=0.9963  16s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_ft[sqrt]      val=0.9051  test macroF1=0.8484  benignR=0.6027  attackR=0.9955  15s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  mlp_scratch[none]   val=0.8858  test macroF1=0.8314  benignR=0.5523  attackR=0.9962  15s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  mlp_scratch[sqrt]   val=0.9233  test macroF1=0.8493  benignR=0.6070  attackR=0.9953  16s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+
+=== task=binary (2 classes)  labels=10%: fit 125,281, val 26,443, test 482,759
+  scarf_linear[none]  val=0.9060  test macroF1=0.8224  benignR=0.5203  attackR=0.9971  5s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_linear[sqrt]  val=0.9899  test macroF1=0.9054  benignR=0.8730  attackR=0.9883  6s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  raw_linear[none]    val=0.8662  test macroF1=0.7893  benignR=0.4508  attackR=0.9968  2s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  raw_linear[sqrt]    val=0.9926  test macroF1=0.8991  benignR=0.9160  attackR=0.9841  2s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_ft[none]      val=0.9379  test macroF1=0.8593  benignR=0.6085  attackR=0.9972  27s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_ft[sqrt]      val=0.9835  test macroF1=0.9054  benignR=0.7932  attackR=0.9934  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  mlp_scratch[none]   val=0.9345  test macroF1=0.8500  benignR=0.5859  attackR=0.9971  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  mlp_scratch[sqrt]   val=0.9863  test macroF1=0.9012  benignR=0.7995  attackR=0.9922  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+
+=== task=category (8 classes)  labels=1%: fit 12,535, val 2,645, test 482,759
+  scarf_linear[none]  val=0.4842  test macroF1=0.4651  benignR=0.6116  attackR=0.9948  4s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_linear[sqrt]  val=0.5287  test macroF1=0.4737  benignR=0.6010  attackR=0.9951  4s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  raw_linear[none]    val=0.4049  test macroF1=0.4611  benignR=0.5951  attackR=0.9943  1s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  raw_linear[sqrt]    val=0.4313  test macroF1=0.4991  benignR=0.5736  attackR=0.9947  1s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_ft[none]      val=0.5044  test macroF1=0.5177  benignR=0.5935  attackR=0.9962  15s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_ft[sqrt]      val=0.5463  test macroF1=0.5368  benignR=0.5721  attackR=0.9964  16s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  mlp_scratch[none]   val=0.6119  test macroF1=0.5111  benignR=0.5704  attackR=0.9963  15s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  mlp_scratch[sqrt]   val=0.5463  test macroF1=0.5311  benignR=0.5805  attackR=0.9960  15s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+
+=== task=category (8 classes)  labels=10%: fit 125,281, val 26,443, test 482,759
+  scarf_linear[none]  val=0.3797  test macroF1=0.4781  benignR=0.6293  attackR=0.9954  5s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_linear[sqrt]  val=0.4129  test macroF1=0.5271  benignR=0.6234  attackR=0.9956  5s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  raw_linear[none]    val=0.4761  test macroF1=0.4552  benignR=0.5950  attackR=0.9949  2s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  raw_linear[sqrt]    val=0.4483  test macroF1=0.5164  benignR=0.5795  attackR=0.9952  2s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_ft[none]      val=0.5170  test macroF1=0.5326  benignR=0.6568  attackR=0.9963  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_ft[sqrt]      val=0.4831  test macroF1=0.5869  benignR=0.6484  attackR=0.9966  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  mlp_scratch[none]   val=0.5124  test macroF1=0.5561  benignR=0.6488  attackR=0.9964  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  mlp_scratch[sqrt]   val=0.4201  test macroF1=0.5830  benignR=0.6471  attackR=0.9965  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+
+=== task=label (34 classes)  labels=1%: fit 12,597, val 2,643, test 482,759
+  scarf_linear[none]  val=0.6088  test macroF1=0.4736  benignR=0.6548  attackR=0.9945  4s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_linear[sqrt]  val=0.5185  test macroF1=0.4691  benignR=0.5549  attackR=0.9960  4s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  raw_linear[none]    val=0.5463  test macroF1=0.4356  benignR=0.6710  attackR=0.9935  1s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  raw_linear[sqrt]    val=0.4674  test macroF1=0.4377  benignR=0.5789  attackR=0.9955  1s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_ft[none]      val=0.5352  test macroF1=0.4630  benignR=0.5984  attackR=0.9956  15s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  scarf_ft[sqrt]      val=0.5679  test macroF1=0.4611  benignR=0.5750  attackR=0.9959  16s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  mlp_scratch[none]   val=0.5377  test macroF1=0.4554  benignR=0.5972  attackR=0.9952  16s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+  mlp_scratch[sqrt]   val=0.4920  test macroF1=0.4641  benignR=0.5793  attackR=0.9956  16s  {'steps': 1000, 'planned_steps': 1000, 'best_step': 1000, 'epochs': 83.33}
+
+=== task=label (34 classes)  labels=10%: fit 125,284, val 26,444, test 482,759
+  scarf_linear[none]  val=0.5067  test macroF1=0.4972  benignR=0.6879  attackR=0.9946  6s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_linear[sqrt]  val=0.4154  test macroF1=0.4948  benignR=0.6112  attackR=0.9961  6s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  raw_linear[none]    val=0.4940  test macroF1=0.4427  benignR=0.6706  attackR=0.9936  2s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  raw_linear[sqrt]    val=0.4166  test macroF1=0.4506  benignR=0.5956  attackR=0.9952  2s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_ft[none]      val=0.5245  test macroF1=0.5027  benignR=0.6957  attackR=0.9958  29s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  scarf_ft[sqrt]      val=0.4145  test macroF1=0.5118  benignR=0.6306  attackR=0.9967  29s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  mlp_scratch[none]   val=0.5306  test macroF1=0.4978  benignR=0.6786  attackR=0.9959  27s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+  mlp_scratch[sqrt]   val=0.4056  test macroF1=0.4970  benignR=0.6271  attackR=0.9966  26s  {'steps': 1830, 'planned_steps': 1830, 'best_step': 1830, 'epochs': 15.0}
+
+Summary (test macro-F1 of the validation-selected variant)
+task      labels  scarf_linear    raw_linear      scarf_ft   mlp_scratch
+binary        1%    0.8924(s)    0.8971(s)    0.8484(s)    0.8493(s)
+binary       10%    0.9054(s)    0.8991(s)    0.9054(s)    0.9012(s)
+category      1%    0.4737(s)    0.4991(s)    0.5368(s)    0.5111(n)
+category     10%    0.5271(s)    0.4552(n)    0.5326(n)    0.5561(n)
+label         1%    0.4736(n)    0.4356(n)    0.4611(s)    0.4554(n)
+label        10%    0.4972(n)    0.4427(n)    0.5027(n)    0.4978(n)
+
+scarf.json in ~/ciciot2023/results/scarf3m1k_cic_s4

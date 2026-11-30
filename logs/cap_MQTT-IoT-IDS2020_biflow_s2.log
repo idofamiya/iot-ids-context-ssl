@@ -1,0 +1,39 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 259,379 of 259,379 rows x 26 numeric + 1 categorical features in 0s
+data=~/datasets/MQTT-IoT-IDS2020_biflow.parquet  meta=~/datasets/MQTT-IoT-IDS2020_biflow.meta.json  split=file  dropped=none
+numeric: ['fwd_num_pkts', 'bwd_num_pkts', 'fwd_mean_iat', 'bwd_mean_iat', 'fwd_std_iat', 'bwd_std_iat', 'fwd_min_iat', 'bwd_min_iat', 'fwd_max_iat', 'bwd_max_iat', 'fwd_mean_pkt_len', 'bwd_mean_pkt_len', 'fwd_std_pkt_len', 'bwd_std_pkt_len', 'fwd_min_pkt_len', 'bwd_min_pkt_len', 'fwd_max_pkt_len', 'bwd_max_pkt_len', 'fwd_num_bytes', 'bwd_num_bytes', 'fwd_num_psh_flags', 'bwd_num_psh_flags', 'fwd_num_rst_flags', 'bwd_num_rst_flags', 'fwd_num_urg_flags', 'bwd_num_urg_flags']
+categorical: ['proto']
+File split (cap=0.3): 39,366 test rows (15.2%)
+  MQTT_BruteForce            block split inside 1 file(s): last 20% of rows in test
+  Normal                     file holdout: 3/5 files in test (13% of rows)
+  Scan_A                     block split inside 1 file(s): last 20% of rows in test
+  Scan_sU                    block split inside 1 file(s): last 20% of rows in test
+  Sparta_SSH_BruteForce      block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary: 2 classes, train 220,013, test 39,366
+  RandomForest acc=0.9868  macroF1=0.9857  weightedF1=0.9868  benignR=0.9915  attackR=0.9787  fit=1s  top=[('fwd_mean_pkt_len', 0.1506), ('bwd_min_pkt_len', 0.1054), ('fwd_max_pkt_len', 0.0935)]
+  XGBoost      acc=0.9884  macroF1=0.9874  weightedF1=0.9884  benignR=0.9946  attackR=0.9775  fit=0s  top=[('fwd_num_psh_flags', 0.4939), ('fwd_mean_pkt_len', 0.4655), ('bwd_max_pkt_len', 0.0305)]
+[category] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=category: 3 classes, train 220,013, test 39,366
+  RandomForest acc=0.9869  macroF1=0.9824  weightedF1=0.9869  benignR=0.9915  attackR=0.9787  fit=1s  top=[('bwd_num_bytes', 0.128), ('fwd_num_bytes', 0.1262), ('fwd_mean_pkt_len', 0.1067)]
+  XGBoost      acc=0.9869  macroF1=0.9824  weightedF1=0.9869  benignR=0.9915  attackR=0.9787  fit=1s  top=[('fwd_max_pkt_len', 0.4343), ('fwd_num_psh_flags', 0.3891), ('fwd_mean_pkt_len', 0.1699)]
+[label] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=label: 5 classes, train 220,013, test 39,366
+  RandomForest acc=0.9868  macroF1=0.9810  weightedF1=0.9868  benignR=0.9915  attackR=0.9787  fit=1s  top=[('bwd_num_bytes', 0.0968), ('fwd_mean_pkt_len', 0.0918), ('fwd_num_bytes', 0.0917)]
+  XGBoost      acc=0.9872  macroF1=0.9814  weightedF1=0.9872  benignR=0.9922  attackR=0.9783  fit=1s  top=[('bwd_num_psh_flags', 0.2579), ('bwd_num_rst_flags', 0.2478), ('fwd_num_psh_flags', 0.2443)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.9868   0.9857   0.9868   0.9915   0.9787      1
+binary    XGBoost          -       2    0.9884   0.9874   0.9884   0.9946   0.9775      0
+category  RandomForest     -       3    0.9869   0.9824   0.9869   0.9915   0.9787      1
+category  XGBoost          -       3    0.9869   0.9824   0.9869   0.9915   0.9787      0
+label     RandomForest     -       5    0.9868   0.9810   0.9868   0.9915   0.9787      1
+label     XGBoost          -       5    0.9872   0.9814   0.9872   0.9922   0.9783      1
+
+Per-class reports and baselines.json in ~/ciciot2023/results/cap_MQTT-IoT-IDS2020_biflow_s2

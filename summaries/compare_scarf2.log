@@ -1,0 +1,22 @@
+| Comparison | binary 1% | binary 10% | binary 100% | category 1% | category 10% | category 100% | label 1% | label 10% | label 100% |
+|---|---|---|---|---|---|---|---|---|---|
+| scarf_ft[none] − mlp_scratch[none] | +0.011 [5] | +0.006 [5] | +0.001 [4] | +0.008 [4] | -0.005 [1] | -0.000 [3] | +0.014 [5] | +0.021 [5] | +0.014 [5] |
+| scarf_ft[sqrt] − mlp_scratch[sqrt] | +0.012 [5] | +0.004 [5] | +0.001 [4] | +0.016 [5] | +0.018 [5] | +0.004 [4] | +0.021 [5] | +0.021 [5] | +0.016 [5] |
+| scarf_linear[none] − raw_linear[none] | +0.023 [5] | +0.028 [5] | +0.016 [5] | +0.003 [2] | +0.053 [5] | +0.050 [5] | +0.015 [5] | +0.053 [5] | +0.052 [5] |
+| scarf_ft[none] − xgb[none] | -0.025 [0] | -0.011 [0] | -0.006 [0] | -0.060 [0] | -0.036 [0] | -0.029 [0] | -0.033 [0] | -0.014 [0] | -0.012 [0] |
+| scarf_ft[sqrt] − xgb[sqrt] | -0.052 [0] | -0.011 [0] | -0.006 [0] | -0.063 [0] | -0.035 [0] | -0.039 [0] | -0.026 [0] | -0.019 [0] | -0.018 [0] |
+| scarf_ft fixed[none] − v1 scarf_ft | -0.007 [1] | -0.001 [2] | +0.000 [3] | -0.014 [1] | -0.015 [1] | +0.025 [5] | +0.004 [3] | +0.002 [2] | +0.048 [5] |
+| mlp_scratch fixed[none] − v1 mlp_scratch | +0.001 [1] | -0.006 [0] | +0.005 [3] | -0.009 [1] | -0.007 [1] | +0.041 [5] | +0.010 [4] | +0.025 [5] | +0.039 [5] |
+
+XGBoost (early stopping, same fit/val rows) macro-F1 mean: 
+  xgb[none]: binary 1% 0.884  binary 10% 0.903  binary 100% 0.910  category 1% 0.585  category 10% 0.620  category 100% 0.661  label 1% 0.517  label 10% 0.560  label 100% 0.584
+  xgb[sqrt]: binary 1% 0.915  binary 10% 0.925  binary 100% 0.929  category 1% 0.608  category 10% 0.640  category 100% 0.680  label 1% 0.515  label 10% 0.561  label 100% 0.584
+
+binary 100%, seed 1 (BenignTraffic held out): benign recall / attack recall / macro-F1
+  xgb[none]            0.603 / 0.997 / 0.855
+  xgb[sqrt]            0.793 / 0.994 / 0.895
+  scarf_ft[none]       0.593 / 0.997 / 0.848
+  scarf_ft[sqrt]       0.772 / 0.993 / 0.888
+  mlp_scratch[sqrt]    0.771 / 0.993 / 0.886
+  raw_linear[sqrt]     0.838 / 0.987 / 0.870
+  scarf_linear[sqrt]   0.853 / 0.989 / 0.884

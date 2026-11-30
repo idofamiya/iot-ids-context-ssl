@@ -1,0 +1,586 @@
+numeric ['duration', 'orig_bytes', 'resp_bytes', 'missed_bytes', 'orig_pkts', 'orig_ip_bytes', 'resp_pkts', 'resp_ip_bytes']
+categorical ['proto', 'service', 'conn_state', 'history', 'local_orig', 'local_resp', 'tunnel_parents']
+sampled 400,271 of 325,309,946 flows (183,361 benign, 216,910 attack) 62s
+attack test 84,881 of 216,910; 20 benign folds: CTU-Honeypot-Capture-5-1=1,374, CTU-IoT-Malware-Capture-20-1=3,193, CTU-IoT-Malware-Capture-21-1=3,272, CTU-IoT-Malware-Capture-42-1=4,420, CTU-IoT-Malware-Capture-8-1=2,181, CTU-IoT-Malware-Capture-34-1=1,923, CTU-IoT-Malware-Capture-3-1=4,536, CTU-IoT-Malware-Capture-1-1=20,000, CTU-IoT-Malware-Capture-60-1=2,476, CTU-IoT-Malware-Capture-48-1=3,734, CTU-IoT-Malware-Capture-49-1=3,665, CTU-IoT-Malware-Capture-9-1=20,000, CTU-IoT-Malware-Capture-35-1=20,000, CTU-IoT-Malware-Capture-7-1=20,000, CTU-IoT-Malware-Capture-36-1=2,663, CTU-IoT-Malware-Capture-52-1=1,794, CTU-IoT-Malware-Capture-33-1=20,000, CTU-IoT-Malware-Capture-17-1=20,000, CTU-IoT-Malware-Capture-43-1=20,000, CTU-IoT-Malware-Capture-39-1=7,337
+  Attack                             file holdout: 2/5 files in test (3% of rows)
+  Benign                             file holdout: 12/23 files in test (24% of rows)
+  C&C                                file holdout: 7/10 files in test (14% of rows)
+  C&C-FileDownload                   file holdout: 4/6 files in test (9% of rows)
+  C&C-HeartBeat                      file holdout: 1/5 files in test (23% of rows)
+  C&C-HeartBeat-Attack               block split inside 1 file(s): last 20% of rows in test
+  C&C-HeartBeat-FileDownload         block split inside 1 file(s): last 20% of rows in test
+  C&C-Mirai                          block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan      block split inside 1 file(s): last 20% of rows in test
+  C&C-Torii                          block split inside 2 file(s): last 20% of rows in test
+  DDoS                               file holdout: 4/6 files in test (18% of rows)
+  FileDownload                       block split inside 3 file(s): last 20% of rows in test
+  Okiru                              file holdout: 2/5 files in test (26% of rows)
+  Okiru-Attack                       block split inside 1 file(s): last 20% of rows in test
+  PartOfAHorizontalPortScan          file holdout: 6/10 files in test (18% of rows)
+  PartOfAHorizontalPortScan-Attack   block split inside 1 file(s): last 20% of rows in test
+  CTU-Honeypot-Capture-7-1                 130 flows,     130 sampled,      130 vote rows  0s
+  CTU-IoT-Malware-Capture-44-1             237 flows,     236 sampled,      236 vote rows  0s
+  CTU-Honeypot-Capture-4-1                 452 flows,     452 sampled,      452 vote rows  0s
+  CTU-Honeypot-Capture-5-1               1,374 flows,   1,374 sampled,    1,374 vote rows  1s
+  CTU-IoT-Malware-Capture-20-1           3,209 flows,   3,209 sampled,    3,209 vote rows  1s
+  CTU-IoT-Malware-Capture-21-1           3,286 flows,   3,286 sampled,    3,286 vote rows  1s
+  CTU-IoT-Malware-Capture-42-1           4,426 flows,   4,426 sampled,    4,426 vote rows  1s
+  CTU-IoT-Malware-Capture-8-1           10,403 flows,  10,403 sampled,   10,403 vote rows  3s
+  CTU-IoT-Malware-Capture-34-1          23,145 flows,   8,663 sampled,    9,006 vote rows  2s
+  CTU-IoT-Malware-Capture-3-1          156,103 flows,  10,543 sampled,   97,899 vote rows  3s
+  CTU-IoT-Malware-Capture-1-1        1,008,748 flows,  20,118 sampled,  623,581 vote rows  7s
+  CTU-IoT-Malware-Capture-60-1       3,581,028 flows,  11,607 sampled,  427,895 vote rows  8s
+  CTU-IoT-Malware-Capture-48-1       3,394,338 flows,   9,011 sampled,  123,623 vote rows  8s
+  CTU-IoT-Malware-Capture-49-1       5,410,561 flows,   6,858 sampled,  254,475 vote rows  16s
+  CTU-IoT-Malware-Capture-9-1        6,378,293 flows,  21,516 sampled,  498,231 vote rows  22s
+  CTU-IoT-Malware-Capture-35-1      10,447,787 flows,  25,741 sampled, 1,211,899 vote rows  28s
+  CTU-IoT-Malware-Capture-7-1       11,454,714 flows,  35,229 sampled,  569,999 vote rows  39s
+  CTU-IoT-Malware-Capture-36-1      13,645,098 flows,  29,541 sampled,  107,827 vote rows  43s
+  CTU-IoT-Malware-Capture-52-1      19,781,378 flows,   6,430 sampled,   21,014 vote rows  55s
+  CTU-IoT-Malware-Capture-33-1      54,454,591 flows,  45,833 sampled, 1,420,757 vote rows  170s
+  CTU-IoT-Malware-Capture-17-1      54,659,855 flows,  79,342 sampled, 1,630,272 vote rows  179s
+  CTU-IoT-Malware-Capture-43-1      67,321,809 flows,  39,543 sampled,  989,974 vote rows  203s
+  CTU-IoT-Malware-Capture-39-1      73,568,981 flows,  26,780 sampled,  220,800 vote rows  211s
+features: row 15, context 147, vote store 8,230,768 rows; read + context 1072s
+
+  fold CTU-Honeypot-Capture-5-1: train 314,016 (181,987 benign, 132,029 attack), test 86,255 (1,374 benign; 0.000 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.497, orig_ip_bytes=0.158, resp_ip_bytes=0.098, src60_n=0.035, dst60_share_SF=0.032, src60_nu_resp_p=0.031, src60_std_rate=0.030, duration=0.022, slice60_mean_rate=0.017, dst60_mean_pkts=0.008
+    xgb-row    [none] F1=0.5604 benR=0.8493 attR=0.8814 AUC=0.9214 benR@.99=0.6536 benR mixed/pure=-/0.8493 1s
+    xgb-vote   [none] F1=0.4631 benR=0.9782 attR=0.7076 AUC=0.9435 benR@.99=0.4163 benR mixed/pure=-/0.9782 1s
+    rf-row     [none] F1=0.5608 benR=0.9236 attR=0.8735 AUC=0.9343 benR@.99=0.6572 benR mixed/pure=-/0.9236 3s
+    rf-vote    [none] F1=0.5161 benR=0.9818 attR=0.8053 AUC=0.9753 benR@.99=0.7671 benR mixed/pure=-/0.9818 3s
+    ctx-src10  [none] F1=0.4182 benR=0.9651 attR=0.6151 AUC=0.9455 benR@.99=0.6492 benR mixed/pure=-/0.9651 1s
+    ctx-all10  [none] F1=0.4070 benR=0.9498 attR=0.5928 AUC=0.9248 benR@.99=0.6492 benR mixed/pure=-/0.9498 2s
+    ctx-all60  [none] F1=0.4102 benR=0.9796 attR=0.5970 AUC=0.9090 benR@.99=0.1776 benR mixed/pure=-/0.9796 2s
+    ens        [none] F1=0.4045 benR=0.9934 attR=0.5838 AUC=0.9520 benR@.99=0.4163 benR mixed/pure=-/0.9934 3s
+    xgb-row    [sqrt] F1=0.5866 benR=0.9156 attR=0.9001 AUC=0.9344 benR@.99=0.6507 benR mixed/pure=-/0.9156 1s
+    xgb-vote   [sqrt] F1=0.4930 benR=0.9847 attR=0.7649 AUC=0.9544 benR@.99=0.4425 benR mixed/pure=-/0.9847 1s
+    rf-row     [sqrt] F1=0.5619 benR=0.9250 attR=0.8746 AUC=0.9324 benR@.99=0.5902 benR mixed/pure=-/0.9250 3s
+    rf-vote    [sqrt] F1=0.5283 benR=0.9818 attR=0.8244 AUC=0.9683 benR@.99=0.6310 benR mixed/pure=-/0.9818 3s
+    ctx-src10  [sqrt] F1=0.4231 benR=0.9636 attR=0.6256 AUC=0.9490 benR@.99=0.6739 benR mixed/pure=-/0.9636 1s
+    ctx-all10  [sqrt] F1=0.4132 benR=0.9345 attR=0.6071 AUC=0.9296 benR@.99=0.6492 benR mixed/pure=-/0.9345 2s
+    ctx-all60  [sqrt] F1=0.4097 benR=0.9920 attR=0.5949 AUC=0.9050 benR@.99=0.2525 benR mixed/pure=-/0.9920 2s
+    ens        [sqrt] F1=0.4205 benR=0.9949 attR=0.6173 AUC=0.9633 benR@.99=0.4250 benR mixed/pure=-/0.9949 3s
+    xgb-row    [bal ] F1=0.5818 benR=0.8668 attR=0.9008 AUC=0.9335 benR@.99=0.6492 benR mixed/pure=-/0.8668 1s
+    xgb-vote   [bal ] F1=0.5068 benR=0.9862 attR=0.7894 AUC=0.9492 benR@.99=0.3908 benR mixed/pure=-/0.9862 1s
+    rf-row     [bal ] F1=0.5635 benR=0.9258 attR=0.8763 AUC=0.9380 benR@.99=0.6616 benR mixed/pure=-/0.9258 3s
+    rf-vote    [bal ] F1=0.5406 benR=0.9825 attR=0.8419 AUC=0.9778 benR@.99=0.7766 benR mixed/pure=-/0.9825 3s
+    ctx-src10  [bal ] F1=0.4285 benR=0.9578 attR=0.6375 AUC=0.9472 benR@.99=0.6492 benR mixed/pure=-/0.9578 1s
+    ctx-all10  [bal ] F1=0.4349 benR=0.9374 attR=0.6530 AUC=0.9404 benR@.99=0.6492 benR mixed/pure=-/0.9374 2s
+    ctx-all60  [bal ] F1=0.4091 benR=0.9782 attR=0.5947 AUC=0.9076 benR@.99=0.0735 benR mixed/pure=-/0.9782 2s
+    ens        [bal ] F1=0.4497 benR=0.9964 attR=0.6782 AUC=0.9545 benR@.99=0.4054 benR mixed/pure=-/0.9964 3s
+
+  fold CTU-IoT-Malware-Capture-20-1: train 312,184 (180,168 benign, 132,016 attack), test 88,074 (3,193 benign; 0.016 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.452, orig_ip_bytes=0.128, resp_ip_bytes=0.089, history=0.055, src60_mean_rate=0.041, src60_n=0.034, src60_nu_resp_p=0.032, src60_std_rate=0.031, dst60_share_SF=0.021, duration=0.020
+    xgb-row    [none] F1=0.6736 benR=1.0000 attR=0.8897 AUC=0.9990 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [none] F1=0.5240 benR=1.0000 attR=0.7193 AUC=0.9988 benR@.99=0.9840 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [none] F1=0.6549 benR=1.0000 attR=0.8753 AUC=0.9976 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.5862 benR=1.0000 attR=0.8063 AUC=0.9992 benR@.99=0.9966 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [none] F1=0.4549 benR=1.0000 attR=0.6014 AUC=0.9997 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [none] F1=0.4585 benR=1.0000 attR=0.6078 AUC=0.9989 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [none] F1=0.4561 benR=1.0000 attR=0.6035 AUC=0.9876 benR@.99=0.3946 benR mixed/pure=1.0000/1.0000 2s
+    ens        [none] F1=0.4506 benR=1.0000 attR=0.5937 AUC=0.9995 benR@.99=0.9837 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.6990 benR=1.0000 attR=0.9069 AUC=0.9997 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.5653 benR=1.0000 attR=0.7796 AUC=0.9989 benR@.99=0.9840 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [sqrt] F1=0.6539 benR=1.0000 attR=0.8745 AUC=0.9973 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.5997 benR=1.0000 attR=0.8220 AUC=0.9989 benR@.99=0.9931 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4725 benR=1.0000 attR=0.6326 AUC=0.9999 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4586 benR=1.0000 attR=0.6080 AUC=0.9994 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4487 benR=1.0000 attR=0.5902 AUC=0.9961 benR@.99=0.9073 benR mixed/pure=1.0000/1.0000 2s
+    ens        [sqrt] F1=0.4675 benR=1.0000 attR=0.6239 AUC=0.9996 benR@.99=0.9837 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.6884 benR=1.0000 attR=0.9000 AUC=0.9997 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [bal ] F1=0.5839 benR=1.0000 attR=0.8034 AUC=0.9989 benR@.99=0.9840 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [bal ] F1=0.6551 benR=1.0000 attR=0.8754 AUC=0.9973 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [bal ] F1=0.6141 benR=1.0000 attR=0.8376 AUC=0.9989 benR@.99=0.9931 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [bal ] F1=0.4640 benR=1.0000 attR=0.6176 AUC=0.9991 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.4736 benR=1.0000 attR=0.6346 AUC=0.9993 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [bal ] F1=0.4522 benR=1.0000 attR=0.5966 AUC=0.9929 benR@.99=0.6780 benR mixed/pure=1.0000/1.0000 2s
+    ens        [bal ] F1=0.5010 benR=1.0000 attR=0.6817 AUC=0.9994 benR@.99=0.9837 benR mixed/pure=1.0000/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-21-1: train 312,106 (180,089 benign, 132,017 attack), test 88,153 (3,272 benign; 0.010 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.428, orig_ip_bytes=0.156, resp_ip_bytes=0.103, history=0.066, src60_n=0.033, src60_std_rate=0.028, src60_nu_resp_p=0.026, src60_mean_rate=0.023, dst60_share_SF=0.021, duration=0.017
+    xgb-row    [none] F1=0.6702 benR=1.0000 attR=0.8850 AUC=0.9977 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [none] F1=0.5300 benR=1.0000 attR=0.7254 AUC=0.9982 benR@.99=0.9893 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [none] F1=0.6567 benR=1.0000 attR=0.8744 AUC=0.9973 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.5882 benR=1.0000 attR=0.8056 AUC=0.9984 benR@.99=0.9924 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [none] F1=0.4537 benR=1.0000 attR=0.5963 AUC=0.9997 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [none] F1=0.4487 benR=1.0000 attR=0.5873 AUC=0.9981 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [none] F1=0.4451 benR=1.0000 attR=0.5808 AUC=0.9873 benR@.99=0.4358 benR mixed/pure=1.0000/1.0000 2s
+    ens        [none] F1=0.4473 benR=1.0000 attR=0.5847 AUC=0.9996 benR@.99=0.9893 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.7108 benR=1.0000 attR=0.9122 AUC=0.9977 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.5697 benR=1.0000 attR=0.7823 AUC=0.9971 benR@.99=0.9893 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [sqrt] F1=0.6582 benR=1.0000 attR=0.8756 AUC=0.9973 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.6012 benR=1.0000 attR=0.8208 AUC=0.9985 benR@.99=0.9945 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4576 benR=1.0000 attR=0.6032 AUC=0.9998 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4567 benR=1.0000 attR=0.6016 AUC=0.9991 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4513 benR=1.0000 attR=0.5920 AUC=0.9783 benR@.99=0.0021 benR mixed/pure=1.0000/1.0000 2s
+    ens        [sqrt] F1=0.4639 benR=1.0000 attR=0.6145 AUC=0.9993 benR@.99=0.9893 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.7017 benR=1.0000 attR=0.9067 AUC=0.9989 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [bal ] F1=0.5840 benR=1.0000 attR=0.8006 AUC=0.9989 benR@.99=0.9893 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [bal ] F1=0.6587 benR=1.0000 attR=0.8761 AUC=0.9974 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [bal ] F1=0.6191 benR=1.0000 attR=0.8400 AUC=0.9986 benR@.99=0.9945 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [bal ] F1=0.5077 benR=1.0000 attR=0.6898 AUC=0.9993 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.4709 benR=1.0000 attR=0.6267 AUC=0.9979 benR@.99=0.9997 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [bal ] F1=0.4489 benR=1.0000 attR=0.5876 AUC=0.9820 benR@.99=0.1684 benR mixed/pure=1.0000/1.0000 2s
+    ens        [bal ] F1=0.4949 benR=1.0000 attR=0.6683 AUC=0.9995 benR@.99=0.9893 benR mixed/pure=1.0000/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-42-1: train 310,967 (178,941 benign, 132,026 attack), test 89,301 (4,420 benign; 0.014 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.469, orig_ip_bytes=0.261, slice60_mean_rate=0.085, conn_state=0.042, src60_nu_resp_p=0.024, src60_share_tcp=0.024, src60_std_rate=0.010, duration=0.010, dst60_n=0.008, dst60_mean_bytes=0.007
+    xgb-row    [none] F1=0.6815 benR=0.7774 attR=0.9003 AUC=0.9319 benR@.99=0.5486 benR mixed/pure=0.7778/0.7774 1s
+    xgb-vote   [none] F1=0.6171 benR=0.9998 attR=0.8017 AUC=0.9445 benR@.99=0.1765 benR mixed/pure=1.0000/0.9998 1s
+    rf-row     [none] F1=0.6534 benR=0.7903 attR=0.8758 AUC=0.9065 benR@.99=0.5554 benR mixed/pure=0.8254/0.7898 3s
+    rf-vote    [none] F1=0.6330 benR=1.0000 attR=0.8192 AUC=0.9420 benR@.99=0.1819 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [none] F1=0.4815 benR=0.5907 attR=0.6900 AUC=0.8453 benR@.99=0.5486 benR mixed/pure=0.6667/0.5896 1s
+    ctx-all10  [none] F1=0.4858 benR=0.7204 attR=0.6676 AUC=0.8438 benR@.99=0.5486 benR mixed/pure=0.6984/0.7207 2s
+    ctx-all60  [none] F1=0.4735 benR=0.9303 attR=0.6044 AUC=0.8574 benR@.99=0.5355 benR mixed/pure=0.7302/0.9332 2s
+    ens        [none] F1=0.4773 benR=0.9966 attR=0.5989 AUC=0.9414 benR@.99=0.1765 benR mixed/pure=0.9048/0.9979 3s
+    xgb-row    [sqrt] F1=0.7027 benR=0.7554 attR=0.9182 AUC=0.9304 benR@.99=0.5486 benR mixed/pure=0.7778/0.7551 1s
+    xgb-vote   [sqrt] F1=0.6341 benR=1.0000 attR=0.8203 AUC=0.9448 benR@.99=0.1783 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [sqrt] F1=0.6542 benR=0.7885 attR=0.8768 AUC=0.9164 benR@.99=0.5545 benR mixed/pure=0.8254/0.7879 3s
+    rf-vote    [sqrt] F1=0.6505 benR=1.0000 attR=0.8370 AUC=0.9426 benR@.99=0.1821 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4850 benR=0.5943 attR=0.6954 AUC=0.8429 benR@.99=0.5486 benR mixed/pure=0.6508/0.5935 1s
+    ctx-all10  [sqrt] F1=0.5030 benR=0.7265 attR=0.6960 AUC=0.8576 benR@.99=0.5486 benR mixed/pure=0.7302/0.7264 2s
+    ctx-all60  [sqrt] F1=0.4778 benR=0.9455 attR=0.6090 AUC=0.8526 benR@.99=0.3869 benR mixed/pure=0.7302/0.9486 2s
+    ens        [sqrt] F1=0.4964 benR=0.9975 attR=0.6306 AUC=0.9192 benR@.99=0.1783 benR mixed/pure=0.9048/0.9989 3s
+    xgb-row    [bal ] F1=0.7211 benR=0.7552 attR=0.9293 AUC=0.9321 benR@.99=0.5486 benR mixed/pure=0.7778/0.7549 1s
+    xgb-vote   [bal ] F1=0.6453 benR=0.9998 attR=0.8319 AUC=0.9447 benR@.99=0.1781 benR mixed/pure=1.0000/0.9998 1s
+    rf-row     [bal ] F1=0.6555 benR=0.7867 attR=0.8782 AUC=0.9166 benR@.99=0.5548 benR mixed/pure=0.8254/0.7861 3s
+    rf-vote    [bal ] F1=0.6624 benR=1.0000 attR=0.8482 AUC=0.9421 benR@.99=0.1824 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [bal ] F1=0.4922 benR=0.5848 attR=0.7107 AUC=0.8420 benR@.99=0.5486 benR mixed/pure=0.6349/0.5841 1s
+    ctx-all10  [bal ] F1=0.5001 benR=0.7095 attR=0.6948 AUC=0.8560 benR@.99=0.5486 benR mixed/pure=0.7460/0.7090 2s
+    ctx-all60  [bal ] F1=0.4805 benR=0.9667 attR=0.6097 AUC=0.8598 benR@.99=0.3722 benR mixed/pure=0.7302/0.9702 2s
+    ens        [bal ] F1=0.5263 benR=0.9946 attR=0.6792 AUC=0.9332 benR@.99=0.1787 benR mixed/pure=0.8413/0.9968 3s
+
+  fold CTU-IoT-Malware-Capture-8-1: train 313,209 (181,180 benign, 132,029 attack), test 87,062 (2,181 benign; 0.948 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.433, orig_ip_bytes=0.140, resp_ip_bytes=0.126, history=0.056, src60_std_rate=0.029, src60_nu_resp_p=0.028, src60_n=0.027, slice60_mean_rate=0.024, dst60_share_SF=0.020, duration=0.017
+    xgb-row    [none] F1=0.6200 benR=1.0000 attR=0.8817 AUC=0.9996 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [none] F1=0.4969 benR=0.9927 attR=0.7223 AUC=0.8382 benR@.99=0.0523 benR mixed/pure=0.9923/1.0000 1s
+    rf-row     [none] F1=0.6108 benR=1.0000 attR=0.8736 AUC=0.9973 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.5311 benR=0.8152 attR=0.8044 AUC=0.8569 benR@.99=0.0523 benR mixed/pure=0.8050/1.0000 3s
+    ctx-src10  [none] F1=0.4317 benR=1.0000 attR=0.5995 AUC=0.9996 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [none] F1=0.4273 benR=1.0000 attR=0.5910 AUC=0.9946 benR@.99=0.9991 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [none] F1=0.4157 benR=1.0000 attR=0.5685 AUC=0.9905 benR@.99=0.8450 benR mixed/pure=1.0000/1.0000 2s
+    ens        [none] F1=0.4248 benR=1.0000 attR=0.5863 AUC=0.8764 benR@.99=0.0514 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.6428 benR=1.0000 attR=0.8996 AUC=1.0000 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.5069 benR=0.7785 attR=0.7711 AUC=0.8304 benR@.99=0.0523 benR mixed/pure=0.7663/1.0000 1s
+    rf-row     [sqrt] F1=0.6125 benR=1.0000 attR=0.8751 AUC=0.9973 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.5341 benR=0.7464 attR=0.8197 AUC=0.8556 benR@.99=0.0523 benR mixed/pure=0.7325/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4360 benR=1.0000 attR=0.6079 AUC=0.9997 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4316 benR=1.0000 attR=0.5993 AUC=0.9984 benR@.99=0.9991 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4213 benR=1.0000 attR=0.5794 AUC=0.9801 benR@.99=0.0000 benR mixed/pure=1.0000/1.0000 2s
+    ens        [sqrt] F1=0.4416 benR=1.0000 attR=0.6187 AUC=0.8716 benR@.99=0.0514 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.6564 benR=1.0000 attR=0.9089 AUC=1.0000 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [bal ] F1=0.5116 benR=0.6364 attR=0.8032 AUC=0.8337 benR@.99=0.0523 benR mixed/pure=0.6164/1.0000 1s
+    rf-row     [bal ] F1=0.6128 benR=1.0000 attR=0.8754 AUC=0.9973 benR@.99=0.9991 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [bal ] F1=0.5335 benR=0.6414 attR=0.8367 AUC=0.8557 benR@.99=0.0523 benR mixed/pure=0.6217/1.0000 3s
+    ctx-src10  [bal ] F1=0.4441 benR=1.0000 attR=0.6235 AUC=0.9999 benR@.99=1.0000 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.4485 benR=1.0000 attR=0.6320 AUC=0.9974 benR@.99=0.9991 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [bal ] F1=0.4336 benR=1.0000 attR=0.6032 AUC=0.9879 benR@.99=0.0578 benR mixed/pure=1.0000/1.0000 2s
+    ens        [bal ] F1=0.4670 benR=1.0000 attR=0.6671 AUC=0.8941 benR@.99=0.0514 benR mixed/pure=1.0000/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-34-1: train 313,433 (181,438 benign, 131,995 attack), test 86,804 (1,923 benign; 0.556 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.381, orig_ip_bytes=0.143, history=0.124, resp_ip_bytes=0.070, slice60_mean_rate=0.036, src60_nu_resp_p=0.033, src60_mean_bytes=0.025, src60_n=0.025, dst60_share_SF=0.023, src60_std_rate=0.023
+    xgb-row    [none] F1=0.5204 benR=0.9449 attR=0.7824 AUC=0.9751 benR@.99=0.9423 benR mixed/pure=0.9242/0.9707 1s
+    xgb-vote   [none] F1=0.4328 benR=0.9418 attR=0.6201 AUC=0.8514 benR@.99=0.4238 benR mixed/pure=0.9083/0.9836 1s
+    rf-row     [none] F1=0.5108 benR=0.9449 attR=0.7667 AUC=0.9720 benR@.99=0.9423 benR mixed/pure=0.9233/0.9719 3s
+    rf-vote    [none] F1=0.4721 benR=0.9184 attR=0.7004 AUC=0.8611 benR@.99=0.4238 benR mixed/pure=0.8653/0.9848 3s
+    ctx-src10  [none] F1=0.4884 benR=0.9522 attR=0.7265 AUC=0.9740 benR@.99=0.9423 benR mixed/pure=0.9364/0.9719 1s
+    ctx-all10  [none] F1=0.4274 benR=0.9646 attR=0.6068 AUC=0.9760 benR@.99=0.9423 benR mixed/pure=0.9579/0.9731 2s
+    ctx-all60  [none] F1=0.3912 benR=0.9704 attR=0.5344 AUC=0.9619 benR@.99=0.3817 benR mixed/pure=0.9654/0.9766 2s
+    ens        [none] F1=0.4003 benR=0.9667 attR=0.5527 AUC=0.8671 benR@.99=0.4238 benR mixed/pure=0.9579/0.9778 3s
+    xgb-row    [sqrt] F1=0.5323 benR=0.9433 attR=0.8009 AUC=0.9744 benR@.99=0.9423 benR mixed/pure=0.9224/0.9696 1s
+    xgb-vote   [sqrt] F1=0.4561 benR=0.8606 attR=0.6765 AUC=0.8431 benR@.99=0.4238 benR mixed/pure=0.7624/0.9836 1s
+    rf-row     [sqrt] F1=0.5120 benR=0.9449 attR=0.7686 AUC=0.9709 benR@.99=0.9423 benR mixed/pure=0.9233/0.9719 3s
+    rf-vote    [sqrt] F1=0.4792 benR=0.9048 attR=0.7157 AUC=0.8639 benR@.99=0.4238 benR mixed/pure=0.8428/0.9824 3s
+    ctx-src10  [sqrt] F1=0.4930 benR=0.9511 attR=0.7348 AUC=0.9748 benR@.99=0.9423 benR mixed/pure=0.9355/0.9707 1s
+    ctx-all10  [sqrt] F1=0.4417 benR=0.9626 attR=0.6356 AUC=0.9754 benR@.99=0.9423 benR mixed/pure=0.9551/0.9719 2s
+    ctx-all60  [sqrt] F1=0.4048 benR=0.9667 attR=0.5616 AUC=0.9632 benR@.99=0.4233 benR mixed/pure=0.9588/0.9766 2s
+    ens        [sqrt] F1=0.4271 benR=0.9667 attR=0.6061 AUC=0.8639 benR@.99=0.4238 benR mixed/pure=0.9588/0.9766 3s
+    xgb-row    [bal ] F1=0.5348 benR=0.9428 attR=0.8046 AUC=0.9751 benR@.99=0.9423 benR mixed/pure=0.9214/0.9696 1s
+    xgb-vote   [bal ] F1=0.4634 benR=0.8352 attR=0.6943 AUC=0.8475 benR@.99=0.4238 benR mixed/pure=0.7184/0.9813 1s
+    rf-row     [bal ] F1=0.5120 benR=0.9449 attR=0.7686 AUC=0.9705 benR@.99=0.9423 benR mixed/pure=0.9233/0.9719 3s
+    rf-vote    [bal ] F1=0.4869 benR=0.8814 attR=0.7332 AUC=0.8648 benR@.99=0.4238 benR mixed/pure=0.8026/0.9801 3s
+    ctx-src10  [bal ] F1=0.4511 benR=0.9516 attR=0.6554 AUC=0.9750 benR@.99=0.9423 benR mixed/pure=0.9364/0.9707 1s
+    ctx-all10  [bal ] F1=0.4924 benR=0.9610 attR=0.7326 AUC=0.9752 benR@.99=0.9423 benR mixed/pure=0.9523/0.9719 2s
+    ctx-all60  [bal ] F1=0.4123 benR=0.9662 attR=0.5766 AUC=0.9526 benR@.99=0.0458 benR mixed/pure=0.9560/0.9789 2s
+    ens        [bal ] F1=0.4550 benR=0.9568 attR=0.6625 AUC=0.8671 benR@.99=0.4238 benR mixed/pure=0.9392/0.9789 3s
+
+  fold CTU-IoT-Malware-Capture-3-1: train 310,817 (178,825 benign, 131,992 attack), test 89,417 (4,536 benign; 0.731 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.542, orig_ip_bytes=0.119, resp_ip_bytes=0.100, src60_n=0.034, src60_nu_resp_p=0.033, slice60_std_rate=0.030, dst60_share_SF=0.024, duration=0.022, slice60_mean_rate=0.012, slice60_n=0.010
+    xgb-row    [none] F1=0.6003 benR=0.4843 attR=0.8894 AUC=0.7405 benR@.99=0.4354 benR mixed/pure=0.2948/1.0000 1s
+    xgb-vote   [none] F1=0.5640 benR=0.9921 attR=0.7319 AUC=0.9292 benR@.99=0.2685 benR mixed/pure=0.9891/1.0000 1s
+    rf-row     [none] F1=0.6364 benR=0.7083 attR=0.8737 AUC=0.8090 benR@.99=0.4691 benR mixed/pure=0.6011/1.0000 3s
+    rf-vote    [none] F1=0.5691 benR=0.9978 attR=0.7378 AUC=0.9401 benR@.99=0.2906 benR mixed/pure=0.9970/1.0000 3s
+    ctx-src10  [none] F1=0.5314 benR=0.9557 attR=0.6908 AUC=0.9102 benR@.99=0.4286 benR mixed/pure=0.9394/1.0000 1s
+    ctx-all10  [none] F1=0.5172 benR=0.9511 attR=0.6693 AUC=0.9249 benR@.99=0.4288 benR mixed/pure=0.9331/1.0000 2s
+    ctx-all60  [none] F1=0.4465 benR=0.9193 attR=0.5564 AUC=0.8319 benR@.99=0.3274 benR mixed/pure=0.8897/1.0000 2s
+    ens        [none] F1=0.4668 benR=0.9405 attR=0.5877 AUC=0.8832 benR@.99=0.2685 benR mixed/pure=0.9186/1.0000 3s
+    xgb-row    [sqrt] F1=0.6184 benR=0.4740 attR=0.9089 AUC=0.7326 benR@.99=0.4317 benR mixed/pure=0.2807/1.0000 1s
+    xgb-vote   [sqrt] F1=0.5991 benR=0.9773 attR=0.7810 AUC=0.9259 benR@.99=0.2685 benR mixed/pure=0.9689/1.0000 1s
+    rf-row     [sqrt] F1=0.6374 benR=0.7079 attR=0.8747 AUC=0.8091 benR@.99=0.4612 benR mixed/pure=0.6005/1.0000 3s
+    rf-vote    [sqrt] F1=0.5814 benR=0.9985 attR=0.7544 AUC=0.9303 benR@.99=0.2718 benR mixed/pure=0.9979/1.0000 3s
+    ctx-src10  [sqrt] F1=0.5355 benR=0.9579 attR=0.6965 AUC=0.9170 benR@.99=0.4286 benR mixed/pure=0.9424/1.0000 1s
+    ctx-all10  [sqrt] F1=0.5261 benR=0.9586 attR=0.6819 AUC=0.9317 benR@.99=0.4288 benR mixed/pure=0.9433/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4527 benR=0.9160 attR=0.5679 AUC=0.8617 benR@.99=0.0445 benR mixed/pure=0.8851/1.0000 2s
+    ens        [sqrt] F1=0.4820 benR=0.9220 attR=0.6170 AUC=0.8886 benR@.99=0.2685 benR mixed/pure=0.8933/1.0000 3s
+    xgb-row    [bal ] F1=0.6207 benR=0.4786 attR=0.9098 AUC=0.7312 benR@.99=0.4308 benR mixed/pure=0.2870/1.0000 1s
+    xgb-vote   [bal ] F1=0.6341 benR=0.7348 attR=0.8662 AUC=0.8973 benR@.99=0.2685 benR mixed/pure=0.6373/1.0000 1s
+    rf-row     [bal ] F1=0.6408 benR=0.7156 attR=0.8763 AUC=0.8185 benR@.99=0.4674 benR mixed/pure=0.6111/1.0000 3s
+    rf-vote    [bal ] F1=0.5950 benR=0.9978 attR=0.7721 AUC=0.9289 benR@.99=0.2687 benR mixed/pure=0.9970/1.0000 3s
+    ctx-src10  [bal ] F1=0.5311 benR=0.9511 attR=0.6911 AUC=0.9258 benR@.99=0.4288 benR mixed/pure=0.9331/1.0000 1s
+    ctx-all10  [bal ] F1=0.5353 benR=0.9550 attR=0.6969 AUC=0.9352 benR@.99=0.4288 benR mixed/pure=0.9385/1.0000 2s
+    ctx-all60  [bal ] F1=0.4649 benR=0.9760 attR=0.5781 AUC=0.9029 benR@.99=0.2568 benR mixed/pure=0.9671/1.0000 2s
+    ens        [bal ] F1=0.5139 benR=0.9535 attR=0.6636 AUC=0.8924 benR@.99=0.2685 benR mixed/pure=0.9364/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-1-1: train 295,382 (163,361 benign, 132,021 attack), test 104,881 (20,000 benign; 0.960 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.314, history=0.129, orig_ip_bytes=0.117, slice60_mean_rate=0.076, src60_mean_rate=0.074, src60_nu_resp_p=0.043, dst60_mean_pkts=0.038, slice60_mean_bytes=0.032, dst60_mean_dur=0.026, conn_state=0.020
+    xgb-row    [none] F1=0.8364 benR=0.9102 attR=0.8772 AUC=0.9725 benR@.99=0.9087 benR mixed/pure=0.9065/0.9987 2s
+    xgb-vote   [none] F1=0.7942 benR=0.9991 attR=0.7988 AUC=0.9089 benR@.99=0.0394 benR mixed/pure=0.9992/0.9987 2s
+    rf-row     [none] F1=0.8353 benR=0.9102 attR=0.8760 AUC=0.9617 benR@.99=0.9100 benR mixed/pure=0.9065/0.9987 3s
+    rf-vote    [none] F1=0.8088 benR=0.9999 attR=0.8159 AUC=0.8811 benR@.99=0.0397 benR mixed/pure=0.9999/0.9987 3s
+    ctx-src10  [none] F1=0.6634 benR=0.9994 attR=0.6257 AUC=0.9888 benR@.99=0.9097 benR mixed/pure=0.9994/1.0000 1s
+    ctx-all10  [none] F1=0.6293 benR=0.9271 attR=0.6036 AUC=0.9543 benR@.99=0.8019 benR mixed/pure=0.9240/1.0000 1s
+    ctx-all60  [none] F1=0.6582 benR=0.9744 attR=0.6275 AUC=0.9548 benR@.99=0.0353 benR mixed/pure=0.9733/1.0000 1s
+    ens        [none] F1=0.6468 benR=0.9816 attR=0.6087 AUC=0.9442 benR@.99=0.0396 benR mixed/pure=0.9808/1.0000 3s
+    xgb-row    [sqrt] F1=0.8519 benR=0.9102 attR=0.8935 AUC=0.9723 benR@.99=0.9087 benR mixed/pure=0.9065/0.9987 2s
+    xgb-vote   [sqrt] F1=0.8237 benR=0.9994 attR=0.8332 AUC=0.9045 benR@.99=0.0396 benR mixed/pure=0.9995/0.9987 2s
+    rf-row     [sqrt] F1=0.8342 benR=0.9102 attR=0.8749 AUC=0.9597 benR@.99=0.9099 benR mixed/pure=0.9065/0.9987 3s
+    rf-vote    [sqrt] F1=0.8180 benR=0.9995 attR=0.8267 AUC=0.8797 benR@.99=0.0396 benR mixed/pure=0.9995/0.9987 3s
+    ctx-src10  [sqrt] F1=0.6629 benR=0.9985 attR=0.6253 AUC=0.9906 benR@.99=0.9097 benR mixed/pure=0.9984/1.0000 1s
+    ctx-all10  [sqrt] F1=0.6491 benR=0.9517 attR=0.6229 AUC=0.9636 benR@.99=0.9089 benR mixed/pure=0.9497/1.0000 1s
+    ctx-all60  [sqrt] F1=0.6388 benR=0.9451 attR=0.6105 AUC=0.9447 benR@.99=0.0040 benR mixed/pure=0.9428/1.0000 1s
+    ens        [sqrt] F1=0.6557 benR=0.9613 attR=0.6288 AUC=0.9233 benR@.99=0.0396 benR mixed/pure=0.9596/1.0000 3s
+    xgb-row    [bal ] F1=0.8604 benR=0.9102 attR=0.9021 AUC=0.9727 benR@.99=0.9087 benR mixed/pure=0.9065/0.9987 2s
+    xgb-vote   [bal ] F1=0.8400 benR=0.9994 attR=0.8516 AUC=0.9115 benR@.99=0.0394 benR mixed/pure=0.9995/0.9987 2s
+    rf-row     [bal ] F1=0.8345 benR=0.9102 attR=0.8751 AUC=0.9597 benR@.99=0.9101 benR mixed/pure=0.9065/0.9987 3s
+    rf-vote    [bal ] F1=0.8291 benR=0.9980 attR=0.8399 AUC=0.8833 benR@.99=0.0397 benR mixed/pure=0.9980/0.9987 3s
+    ctx-src10  [bal ] F1=0.6755 benR=0.9996 attR=0.6427 AUC=0.9892 benR@.99=0.9097 benR mixed/pure=0.9996/1.0000 1s
+    ctx-all10  [bal ] F1=0.6461 benR=0.9345 attR=0.6251 AUC=0.9595 benR@.99=0.9058 benR mixed/pure=0.9318/1.0000 1s
+    ctx-all60  [bal ] F1=0.6374 benR=0.9395 attR=0.6107 AUC=0.9411 benR@.99=0.0203 benR mixed/pure=0.9369/1.0000 1s
+    ens        [bal ] F1=0.6764 benR=0.9418 attR=0.6654 AUC=0.9225 benR@.99=0.0394 benR mixed/pure=0.9394/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-60-1: train 312,819 (180,885 benign, 131,934 attack), test 87,357 (2,476 benign; 0.772 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.484, orig_ip_bytes=0.198, slice60_std_bytes=0.122, src60_std_rate=0.038, src60_nu_resp_p=0.027, conn_state=0.025, dst60_share_REJ=0.015, resp_pkts=0.015, duration=0.011, dst60_n=0.010
+    xgb-row    [none] F1=0.5007 benR=0.2027 attR=0.8803 AUC=0.5897 benR@.99=0.2027 benR mixed/pure=0.0094/0.8566 1s
+    xgb-vote   [none] F1=0.4320 benR=0.2019 attR=0.7207 AUC=0.5471 benR@.99=0.2019 benR mixed/pure=0.0084/0.8566 1s
+    rf-row     [none] F1=0.4975 benR=0.2032 attR=0.8741 AUC=0.5612 benR@.99=0.2007 benR mixed/pure=0.0094/0.8584 3s
+    rf-vote    [none] F1=0.4663 benR=0.2023 attR=0.8057 AUC=0.5561 benR@.99=0.1995 benR mixed/pure=0.0084/0.8584 3s
+    ctx-src10  [none] F1=0.4038 benR=0.2302 attR=0.6444 AUC=0.6628 benR@.99=0.2027 benR mixed/pure=0.0372/0.8832 1s
+    ctx-all10  [none] F1=0.3867 benR=0.2032 attR=0.6081 AUC=0.6468 benR@.99=0.2027 benR mixed/pure=0.0094/0.8584 2s
+    ctx-all60  [none] F1=0.3658 benR=0.2044 attR=0.5590 AUC=0.5495 benR@.99=0.1321 benR mixed/pure=0.0094/0.8637 2s
+    ens        [none] F1=0.3754 benR=0.2032 attR=0.5814 AUC=0.4645 benR@.99=0.2019 benR mixed/pure=0.0094/0.8584 3s
+    xgb-row    [sqrt] F1=0.5160 benR=0.2027 attR=0.9069 AUC=0.5922 benR@.99=0.2027 benR mixed/pure=0.0094/0.8566 1s
+    xgb-vote   [sqrt] F1=0.4550 benR=0.2019 attR=0.7783 AUC=0.5465 benR@.99=0.2019 benR mixed/pure=0.0084/0.8566 1s
+    rf-row     [sqrt] F1=0.4981 benR=0.2032 attR=0.8752 AUC=0.5631 benR@.99=0.2007 benR mixed/pure=0.0094/0.8584 3s
+    rf-vote    [sqrt] F1=0.4735 benR=0.2023 attR=0.8227 AUC=0.5604 benR@.99=0.1995 benR mixed/pure=0.0084/0.8584 3s
+    ctx-src10  [sqrt] F1=0.4181 benR=0.2112 attR=0.6837 AUC=0.6965 benR@.99=0.2027 benR mixed/pure=0.0173/0.8673 1s
+    ctx-all10  [sqrt] F1=0.3911 benR=0.2032 attR=0.6189 AUC=0.6451 benR@.99=0.2027 benR mixed/pure=0.0094/0.8584 2s
+    ctx-all60  [sqrt] F1=0.3679 benR=0.2044 attR=0.5638 AUC=0.5208 benR@.99=0.0008 benR mixed/pure=0.0094/0.8637 2s
+    ens        [sqrt] F1=0.3874 benR=0.2032 attR=0.6099 AUC=0.4512 benR@.99=0.2019 benR mixed/pure=0.0094/0.8584 3s
+    xgb-row    [bal ] F1=0.5173 benR=0.2027 attR=0.9090 AUC=0.6012 benR@.99=0.2027 benR mixed/pure=0.0094/0.8566 1s
+    xgb-vote   [bal ] F1=0.4674 benR=0.2019 attR=0.8085 AUC=0.5564 benR@.99=0.2019 benR mixed/pure=0.0084/0.8566 1s
+    rf-row     [bal ] F1=0.4995 benR=0.2032 attR=0.8780 AUC=0.6089 benR@.99=0.2027 benR mixed/pure=0.0094/0.8584 3s
+    rf-vote    [bal ] F1=0.4801 benR=0.2023 attR=0.8377 AUC=0.5834 benR@.99=0.1995 benR mixed/pure=0.0084/0.8584 3s
+    ctx-src10  [bal ] F1=0.4285 benR=0.2027 attR=0.7116 AUC=0.7143 benR@.99=0.2027 benR mixed/pure=0.0094/0.8566 1s
+    ctx-all10  [bal ] F1=0.3981 benR=0.2032 attR=0.6358 AUC=0.6403 benR@.99=0.2027 benR mixed/pure=0.0094/0.8584 2s
+    ctx-all60  [bal ] F1=0.3742 benR=0.2040 attR=0.5786 AUC=0.5359 benR@.99=0.0541 benR mixed/pure=0.0094/0.8619 2s
+    ens        [bal ] F1=0.4072 benR=0.2032 attR=0.6582 AUC=0.5326 benR@.99=0.2019 benR mixed/pure=0.0094/0.8584 3s
+
+  fold CTU-IoT-Malware-Capture-48-1: train 307,516 (179,627 benign, 127,889 attack), test 88,615 (3,734 benign; 0.375 of them in src windows with attack flows)
+    top features history=0.296, proto=0.210, orig_ip_bytes=0.104, src60_mean_bytes=0.069, slice60_mean_rate=0.048, src60_mean_rate=0.045, src60_nu_resp_p=0.037, src60_n=0.032, dst60_share_tcp=0.028, dst60_std_pkts=0.018
+    xgb-row    [none] F1=0.6826 benR=1.0000 attR=0.8823 AUC=0.9982 benR@.99=0.9995 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [none] F1=0.5517 benR=0.6414 attR=0.8106 AUC=0.8096 benR@.99=0.6251 benR mixed/pure=0.0429/1.0000 1s
+    rf-row     [none] F1=0.5920 benR=1.0000 attR=0.7937 AUC=0.9967 benR@.99=0.9946 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.5752 benR=0.8484 attR=0.7996 AUC=0.9063 benR@.99=0.6251 benR mixed/pure=0.5954/1.0000 3s
+    ctx-src10  [none] F1=0.4569 benR=1.0000 attR=0.5855 AUC=0.9988 benR@.99=0.9847 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [none] F1=0.4619 benR=1.0000 attR=0.5943 AUC=0.9993 benR@.99=0.9925 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [none] F1=0.4423 benR=1.0000 attR=0.5600 AUC=0.9991 benR@.99=0.9930 benR mixed/pure=1.0000/1.0000 2s
+    ens        [none] F1=0.4626 benR=0.9984 attR=0.5959 AUC=0.8935 benR@.99=0.6251 benR mixed/pure=0.9957/1.0000 3s
+    xgb-row    [sqrt] F1=0.7208 benR=1.0000 attR=0.9083 AUC=0.9982 benR@.99=0.9995 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.5442 benR=0.6371 attR=0.8009 AUC=0.8108 benR@.99=0.6251 benR mixed/pure=0.0315/1.0000 1s
+    rf-row     [sqrt] F1=0.5936 benR=1.0000 attR=0.7956 AUC=0.9970 benR@.99=0.9946 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.5928 benR=0.8535 attR=0.8203 AUC=0.9162 benR@.99=0.6251 benR mixed/pure=0.6090/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4570 benR=1.0000 attR=0.5858 AUC=0.9995 benR@.99=0.9837 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4682 benR=1.0000 attR=0.6053 AUC=0.9989 benR@.99=0.9901 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4465 benR=1.0000 attR=0.5673 AUC=0.9988 benR@.99=0.9928 benR mixed/pure=1.0000/1.0000 2s
+    ens        [sqrt] F1=0.4782 benR=0.9979 attR=0.6230 AUC=0.8951 benR@.99=0.6251 benR mixed/pure=0.9943/1.0000 3s
+    xgb-row    [bal ] F1=0.7252 benR=1.0000 attR=0.9110 AUC=0.9997 benR@.99=0.9995 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [bal ] F1=0.5610 benR=0.6256 attR=0.8268 AUC=0.8087 benR@.99=0.6251 benR mixed/pure=0.0007/1.0000 1s
+    rf-row     [bal ] F1=0.5936 benR=1.0000 attR=0.7957 AUC=0.9966 benR@.99=0.9946 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [bal ] F1=0.6082 benR=0.8591 attR=0.8367 AUC=0.9247 benR@.99=0.6251 benR mixed/pure=0.6240/1.0000 3s
+    ctx-src10  [bal ] F1=0.4725 benR=1.0000 attR=0.6127 AUC=0.9986 benR@.99=0.9847 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.4715 benR=1.0000 attR=0.6109 AUC=0.9968 benR@.99=0.9888 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [bal ] F1=0.4507 benR=1.0000 attR=0.5747 AUC=0.9991 benR@.99=0.9933 benR mixed/pure=1.0000/1.0000 2s
+    ens        [bal ] F1=0.5093 benR=0.9981 attR=0.6750 AUC=0.9005 benR@.99=0.6251 benR mixed/pure=0.9950/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-49-1: train 311,713 (179,696 benign, 132,017 attack), test 88,546 (3,665 benign; 0.550 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.574, orig_ip_bytes=0.167, src60_n=0.041, src60_nu_resp_p=0.036, slice60_std_rate=0.026, dst60_share_REJ=0.023, duration=0.021, conn_state=0.019, src60_nu_resp_h=0.019, slice60_mean_rate=0.015
+    xgb-row    [none] F1=0.6480 benR=0.7645 attR=0.8919 AUC=0.8391 benR@.99=0.4980 benR mixed/pure=0.5720/0.9994 1s
+    xgb-vote   [none] F1=0.4677 benR=0.4502 attR=0.7160 AUC=0.6254 benR@.99=0.4499 benR mixed/pure=0.0000/0.9994 1s
+    rf-row     [none] F1=0.6274 benR=0.7593 attR=0.8751 AUC=0.8647 benR@.99=0.7520 benR mixed/pure=0.5621/1.0000 3s
+    rf-vote    [none] F1=0.5156 benR=0.4505 attR=0.8049 AUC=0.6873 benR@.99=0.4499 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [none] F1=0.4584 benR=0.5471 attR=0.6745 AUC=0.8222 benR@.99=0.4977 benR mixed/pure=0.1758/1.0000 1s
+    ctx-all10  [none] F1=0.4291 benR=0.5119 attR=0.6233 AUC=0.7819 benR@.99=0.4974 benR mixed/pure=0.1117/1.0000 2s
+    ctx-all60  [none] F1=0.4521 benR=0.9984 attR=0.5797 AUC=0.9348 benR@.99=0.4764 benR mixed/pure=0.9970/1.0000 2s
+    ens        [none] F1=0.4371 benR=0.7727 attR=0.5894 AUC=0.7752 benR@.99=0.4499 benR mixed/pure=0.5864/1.0000 3s
+    xgb-row    [sqrt] F1=0.6575 benR=0.7645 attR=0.8993 AUC=0.8395 benR@.99=0.5108 benR mixed/pure=0.5720/0.9994 1s
+    xgb-vote   [sqrt] F1=0.4937 benR=0.4502 attR=0.7663 AUC=0.6259 benR@.99=0.4499 benR mixed/pure=0.0000/0.9994 1s
+    rf-row     [sqrt] F1=0.6296 benR=0.7610 attR=0.8769 AUC=0.8623 benR@.99=0.7222 benR mixed/pure=0.5650/1.0000 3s
+    rf-vote    [sqrt] F1=0.5256 benR=0.4505 attR=0.8211 AUC=0.6875 benR@.99=0.4499 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4968 benR=0.5124 attR=0.7557 AUC=0.7724 benR@.99=0.4977 benR mixed/pure=0.1127/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4252 benR=0.5124 attR=0.6154 AUC=0.7579 benR@.99=0.4974 benR mixed/pure=0.1127/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4622 benR=0.9981 attR=0.5976 AUC=0.9337 benR@.99=0.4982 benR mixed/pure=0.9965/1.0000 2s
+    ens        [sqrt] F1=0.4590 benR=0.7637 attR=0.6319 AUC=0.7985 benR@.99=0.4499 benR mixed/pure=0.5700/1.0000 3s
+    xgb-row    [bal ] F1=0.6600 benR=0.7645 attR=0.9011 AUC=0.8408 benR@.99=0.5302 benR mixed/pure=0.5720/0.9994 1s
+    xgb-vote   [bal ] F1=0.5160 benR=0.4502 attR=0.8056 AUC=0.6257 benR@.99=0.4499 benR mixed/pure=0.0000/0.9994 1s
+    rf-row     [bal ] F1=0.6445 benR=0.7613 attR=0.8896 AUC=0.8667 benR@.99=0.7372 benR mixed/pure=0.5655/1.0000 3s
+    rf-vote    [bal ] F1=0.5362 benR=0.4505 attR=0.8372 AUC=0.6881 benR@.99=0.4499 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [bal ] F1=0.4812 benR=0.5067 attR=0.7282 AUC=0.7640 benR@.99=0.4977 benR mixed/pure=0.1023/1.0000 1s
+    ctx-all10  [bal ] F1=0.4396 benR=0.5124 attR=0.6447 AUC=0.7770 benR@.99=0.4974 benR mixed/pure=0.1127/1.0000 2s
+    ctx-all60  [bal ] F1=0.4780 benR=0.9967 attR=0.6252 AUC=0.9525 benR@.99=0.4679 benR mixed/pure=0.9940/1.0000 2s
+    ens        [bal ] F1=0.4800 benR=0.7577 attR=0.6712 AUC=0.8173 benR@.99=0.4499 benR mixed/pure=0.5591/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-9-1: train 295,390 (163,361 benign, 132,029 attack), test 104,881 (20,000 benign; 0.855 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.472, orig_ip_bytes=0.293, slice60_mean_rate=0.088, src60_nu_resp_p=0.029, duration=0.026, src60_n=0.020, conn_state=0.012, dst60_share_REJ=0.007, resp_ip_bytes=0.005, slice60_n=0.004
+    xgb-row    [none] F1=0.8671 benR=0.9915 attR=0.8832 AUC=0.9923 benR@.99=0.9539 benR mixed/pure=0.9903/0.9983 1s
+    xgb-vote   [none] F1=0.4608 benR=0.2077 attR=0.7128 AUC=0.7400 benR@.99=0.1449 benR mixed/pure=0.0734/0.9983 1s
+    rf-row     [none] F1=0.8709 benR=0.9922 attR=0.8869 AUC=0.9929 benR@.99=0.9768 benR mixed/pure=0.9911/0.9990 3s
+    rf-vote    [none] F1=0.5065 benR=0.2078 attR=0.8054 AUC=0.8051 benR@.99=0.1450 benR mixed/pure=0.0734/0.9990 3s
+    ctx-src10  [none] F1=0.6468 benR=0.9846 attR=0.6075 AUC=0.9575 benR@.99=0.8004 benR mixed/pure=0.9819/1.0000 1s
+    ctx-all10  [none] F1=0.6471 benR=0.9591 attR=0.6174 AUC=0.9477 benR@.99=0.7692 benR mixed/pure=0.9521/1.0000 1s
+    ctx-all60  [none] F1=0.5935 benR=0.8122 attR=0.5958 AUC=0.8933 benR@.99=0.1790 benR mixed/pure=0.7804/0.9993 1s
+    ens        [none] F1=0.6018 benR=0.8097 attR=0.6093 AUC=0.7617 benR@.99=0.1449 benR mixed/pure=0.7775/0.9993 3s
+    xgb-row    [sqrt] F1=0.8790 benR=0.9919 attR=0.8953 AUC=0.9931 benR@.99=0.9576 benR mixed/pure=0.9907/0.9986 1s
+    xgb-vote   [sqrt] F1=0.4659 benR=0.1890 attR=0.7406 AUC=0.7391 benR@.99=0.1449 benR mixed/pure=0.0514/0.9986 1s
+    rf-row     [sqrt] F1=0.8719 benR=0.9924 attR=0.8878 AUC=0.9930 benR@.99=0.9777 benR mixed/pure=0.9912/0.9997 3s
+    rf-vote    [sqrt] F1=0.5020 benR=0.1873 attR=0.8167 AUC=0.8018 benR@.99=0.1451 benR mixed/pure=0.0493/0.9997 3s
+    ctx-src10  [sqrt] F1=0.6462 benR=0.9797 attR=0.6085 AUC=0.9507 benR@.99=0.8003 benR mixed/pure=0.9762/1.0000 1s
+    ctx-all10  [sqrt] F1=0.6421 benR=0.9562 attR=0.6113 AUC=0.9464 benR@.99=0.7724 benR mixed/pure=0.9487/1.0000 1s
+    ctx-all60  [sqrt] F1=0.6099 benR=0.8374 attR=0.6101 AUC=0.8950 benR@.99=0.1084 benR mixed/pure=0.8099/0.9993 1s
+    ens        [sqrt] F1=0.6183 benR=0.8263 attR=0.6270 AUC=0.7709 benR@.99=0.1449 benR mixed/pure=0.7968/0.9993 3s
+    xgb-row    [bal ] F1=0.8837 benR=0.9911 attR=0.9002 AUC=0.9893 benR@.99=0.8145 benR mixed/pure=0.9899/0.9983 1s
+    xgb-vote   [bal ] F1=0.4724 benR=0.1666 attR=0.7765 AUC=0.7392 benR@.99=0.1448 benR mixed/pure=0.0253/0.9983 1s
+    rf-row     [bal ] F1=0.8729 benR=0.9925 attR=0.8889 AUC=0.9929 benR@.99=0.9784 benR mixed/pure=0.9912/0.9997 3s
+    rf-vote    [bal ] F1=0.4968 benR=0.1668 attR=0.8275 AUC=0.7989 benR@.99=0.1450 benR mixed/pure=0.0253/0.9997 3s
+    ctx-src10  [bal ] F1=0.6602 benR=0.9870 attR=0.6257 AUC=0.9593 benR@.99=0.8003 benR mixed/pure=0.9848/1.0000 1s
+    ctx-all10  [bal ] F1=0.6370 benR=0.9472 attR=0.6072 AUC=0.9466 benR@.99=0.7722 benR mixed/pure=0.9382/1.0000 1s
+    ctx-all60  [bal ] F1=0.6140 benR=0.8149 attR=0.6252 AUC=0.8967 benR@.99=0.1147 benR mixed/pure=0.7835/1.0000 2s
+    ens        [bal ] F1=0.6409 benR=0.8105 attR=0.6667 AUC=0.7619 benR@.99=0.1449 benR mixed/pure=0.7785/0.9993 3s
+
+  fold CTU-IoT-Malware-Capture-35-1: train 295,390 (163,361 benign, 132,029 attack), test 104,881 (20,000 benign; 0.067 of them in src windows with attack flows)
+    top features history=0.330, dst60_share_tcp=0.240, slice60_mean_bytes=0.063, orig_ip_bytes=0.063, dst60_mean_dur=0.042, src60_nu_resp_h=0.037, src60_nu_resp_p=0.036, src60_share_udp=0.027, dst60_n=0.021, resp_ip_bytes=0.020
+    xgb-row    [none] F1=0.4217 benR=0.0009 attR=0.8986 AUC=0.5060 benR@.99=0.0008 benR mixed/pure=0.0007/0.0010 2s
+    xgb-vote   [none] F1=0.4227 benR=0.0016 attR=0.9003 AUC=0.4010 benR@.99=0.0003 benR mixed/pure=0.0194/0.0003 2s
+    rf-row     [none] F1=0.4285 benR=0.0122 attR=0.8932 AUC=0.4086 benR@.99=0.0010 benR mixed/pure=0.0142/0.0121 3s
+    rf-vote    [none] F1=0.4262 benR=0.0016 attR=0.9133 AUC=0.4412 benR@.99=0.0003 benR mixed/pure=0.0194/0.0003 3s
+    ctx-src10  [none] F1=0.3584 benR=0.0009 attR=0.6889 AUC=0.4236 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 1s
+    ctx-all10  [none] F1=0.3350 benR=0.0008 attR=0.6215 AUC=0.3946 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 1s
+    ctx-all60  [none] F1=0.3174 benR=0.0008 attR=0.5738 AUC=0.3224 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 1s
+    ens        [none] F1=0.3285 benR=0.0009 attR=0.6033 AUC=0.3520 benR@.99=0.0003 benR mixed/pure=0.0022/0.0009 3s
+    xgb-row    [sqrt] F1=0.4220 benR=0.0009 attR=0.8996 AUC=0.4989 benR@.99=0.0008 benR mixed/pure=0.0007/0.0010 2s
+    xgb-vote   [sqrt] F1=0.4226 benR=0.0016 attR=0.9000 AUC=0.4040 benR@.99=0.0003 benR mixed/pure=0.0194/0.0003 2s
+    rf-row     [sqrt] F1=0.4283 benR=0.0120 attR=0.8931 AUC=0.4098 benR@.99=0.0009 benR mixed/pure=0.0134/0.0119 3s
+    rf-vote    [sqrt] F1=0.4264 benR=0.0015 attR=0.9138 AUC=0.4413 benR@.99=0.0003 benR mixed/pure=0.0187/0.0003 3s
+    ctx-src10  [sqrt] F1=0.3583 benR=0.0009 attR=0.6886 AUC=0.4105 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 1s
+    ctx-all10  [sqrt] F1=0.3362 benR=0.0008 attR=0.6249 AUC=0.3364 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 2s
+    ctx-all60  [sqrt] F1=0.3215 benR=0.0008 attR=0.5845 AUC=0.3634 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 2s
+    ens        [sqrt] F1=0.3372 benR=0.0008 attR=0.6275 AUC=0.3517 benR@.99=0.0003 benR mixed/pure=0.0007/0.0009 3s
+    xgb-row    [bal ] F1=0.4221 benR=0.0009 attR=0.8998 AUC=0.5011 benR@.99=0.0008 benR mixed/pure=0.0007/0.0010 2s
+    xgb-vote   [bal ] F1=0.4242 benR=0.0016 attR=0.9058 AUC=0.4116 benR@.99=0.0003 benR mixed/pure=0.0194/0.0003 2s
+    rf-row     [bal ] F1=0.4278 benR=0.0118 attR=0.8921 AUC=0.4083 benR@.99=0.0010 benR mixed/pure=0.0134/0.0116 3s
+    rf-vote    [bal ] F1=0.4271 benR=0.0015 attR=0.9165 AUC=0.4415 benR@.99=0.0003 benR mixed/pure=0.0187/0.0003 3s
+    ctx-src10  [bal ] F1=0.3603 benR=0.0009 attR=0.6946 AUC=0.4041 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 1s
+    ctx-all10  [bal ] F1=0.3432 benR=0.0008 attR=0.6446 AUC=0.4017 benR@.99=0.0008 benR mixed/pure=0.0007/0.0009 2s
+    ctx-all60  [bal ] F1=0.3287 benR=0.0008 attR=0.6041 AUC=0.2906 benR@.99=0.0004 benR mixed/pure=0.0007/0.0009 2s
+    ens        [bal ] F1=0.3552 benR=0.0008 attR=0.6796 AUC=0.3609 benR@.99=0.0003 benR mixed/pure=0.0007/0.0009 3s
+
+  fold CTU-IoT-Malware-Capture-7-1: train 289,612 (163,361 benign, 126,251 attack), test 104,881 (20,000 benign; 0.041 of them in src windows with attack flows)
+    top features src60_n=0.175, src60_mean_bytes=0.141, proto=0.122, history=0.117, resp_ip_bytes=0.099, src60_nu_resp_p=0.048, src60_std_rate=0.047, dst60_share_tcp=0.046, orig_ip_bytes=0.040, orig_bytes=0.034
+    xgb-row    [none] F1=0.8552 benR=1.0000 attR=0.8680 AUC=0.9992 benR@.99=0.9984 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [none] F1=0.7115 benR=0.9590 attR=0.7072 AUC=0.9861 benR@.99=0.9589 benR mixed/pure=0.0073/1.0000 1s
+    rf-row     [none] F1=0.8582 benR=1.0000 attR=0.8712 AUC=0.9972 benR@.99=0.9999 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.7772 benR=0.9590 attR=0.7922 AUC=0.9889 benR@.99=0.9589 benR mixed/pure=0.0073/1.0000 3s
+    ctx-src10  [none] F1=0.6793 benR=1.0000 attR=0.6478 AUC=1.0000 benR@.99=0.9984 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [none] F1=0.6370 benR=1.0000 attR=0.5879 AUC=1.0000 benR@.99=0.9988 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [none] F1=0.6422 benR=1.0000 attR=0.5954 AUC=0.9999 benR@.99=0.9999 benR mixed/pure=1.0000/1.0000 1s
+    ens        [none] F1=0.6433 benR=1.0000 attR=0.5970 AUC=0.9903 benR@.99=0.9589 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.8659 benR=1.0000 attR=0.8793 AUC=0.9995 benR@.99=0.9984 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.7267 benR=0.9590 attR=0.7277 AUC=0.9870 benR@.99=0.9589 benR mixed/pure=0.0073/1.0000 1s
+    rf-row     [sqrt] F1=0.8586 benR=1.0000 attR=0.8716 AUC=0.9948 benR@.99=0.9999 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.7896 benR=0.9590 attR=0.8073 AUC=0.9875 benR@.99=0.9589 benR mixed/pure=0.0073/1.0000 3s
+    ctx-src10  [sqrt] F1=0.6828 benR=1.0000 attR=0.6527 AUC=0.9995 benR@.99=0.9984 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.6607 benR=1.0000 attR=0.6217 AUC=0.9999 benR@.99=0.9988 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [sqrt] F1=0.6593 benR=1.0000 attR=0.6197 AUC=0.9999 benR@.99=0.9995 benR mixed/pure=1.0000/1.0000 1s
+    ens        [sqrt] F1=0.6729 benR=1.0000 attR=0.6388 AUC=0.9928 benR@.99=0.9589 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.8774 benR=1.0000 attR=0.8911 AUC=0.9976 benR@.99=0.9984 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [bal ] F1=0.7512 benR=0.9590 attR=0.7596 AUC=0.9859 benR@.99=0.9589 benR mixed/pure=0.0073/1.0000 1s
+    rf-row     [bal ] F1=0.8596 benR=1.0000 attR=0.8726 AUC=0.9973 benR@.99=0.9999 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [bal ] F1=0.8019 benR=0.9590 attR=0.8218 AUC=0.9887 benR@.99=0.9589 benR mixed/pure=0.0073/1.0000 3s
+    ctx-src10  [bal ] F1=0.6945 benR=1.0000 attR=0.6689 AUC=0.9999 benR@.99=0.9984 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.6570 benR=1.0000 attR=0.6164 AUC=0.9999 benR@.99=0.9988 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [bal ] F1=0.6589 benR=1.0000 attR=0.6192 AUC=1.0000 benR@.99=0.9996 benR mixed/pure=1.0000/1.0000 2s
+    ens        [bal ] F1=0.6942 benR=1.0000 attR=0.6686 AUC=0.9922 benR@.99=0.9589 benR mixed/pure=1.0000/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-36-1: train 285,849 (180,698 benign, 105,151 attack), test 87,544 (2,663 benign; 0.860 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.471, orig_ip_bytes=0.144, resp_ip_bytes=0.099, src60_nu_resp_p=0.042, dst60_share_SF=0.032, duration=0.031, slice60_mean_rate=0.030, src60_n=0.028, src60_std_rate=0.027, src60_share_tcp=0.011
+    xgb-row    [none] F1=0.5208 benR=1.0000 attR=0.7373 AUC=0.9996 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [none] F1=0.4145 benR=0.1468 attR=0.6881 AUC=0.7293 benR@.99=0.1393 benR mixed/pure=0.0079/1.0000 1s
+    rf-row     [none] F1=0.5318 benR=1.0000 attR=0.7545 AUC=0.9932 benR@.99=0.0000 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.4377 benR=0.1465 attR=0.7487 AUC=0.7766 benR@.99=0.1393 benR mixed/pure=0.0074/1.0000 3s
+    ctx-src10  [none] F1=0.4329 benR=1.0000 attR=0.5816 AUC=0.9988 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [none] F1=0.4382 benR=1.0000 attR=0.5914 AUC=0.9966 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all60  [none] F1=0.4141 benR=1.0000 attR=0.5463 AUC=0.9840 benR@.99=0.2711 benR mixed/pure=1.0000/1.0000 1s
+    ens        [none] F1=0.4107 benR=1.0000 attR=0.5401 AUC=0.7912 benR@.99=0.1393 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.5271 benR=1.0000 attR=0.7472 AUC=0.9979 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.4146 benR=0.1401 attR=0.6902 AUC=0.7286 benR@.99=0.1393 benR mixed/pure=0.0000/1.0000 1s
+    rf-row     [sqrt] F1=0.5320 benR=1.0000 attR=0.7547 AUC=0.9932 benR@.99=0.0000 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.4388 benR=0.1401 attR=0.7536 AUC=0.7589 benR@.99=0.1393 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4524 benR=1.0000 attR=0.6179 AUC=0.9992 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4586 benR=1.0000 attR=0.6292 AUC=0.9937 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all60  [sqrt] F1=0.4307 benR=1.0000 attR=0.5774 AUC=0.9844 benR@.99=0.1848 benR mixed/pure=1.0000/1.0000 1s
+    ens        [sqrt] F1=0.4490 benR=1.0000 attR=0.6116 AUC=0.7665 benR@.99=0.1393 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.5390 benR=0.9996 attR=0.7654 AUC=0.9985 benR@.99=0.9992 benR mixed/pure=1.0000/0.9973 1s
+    xgb-vote   [bal ] F1=0.4172 benR=0.1397 attR=0.6970 AUC=0.7264 benR@.99=0.1393 benR mixed/pure=0.0000/0.9973 1s
+    rf-row     [bal ] F1=0.5334 benR=0.9996 attR=0.7570 AUC=0.9931 benR@.99=0.0000 benR mixed/pure=1.0000/0.9973 3s
+    rf-vote    [bal ] F1=0.4410 benR=0.1397 attR=0.7595 AUC=0.7476 benR@.99=0.1393 benR mixed/pure=0.0000/0.9973 3s
+    ctx-src10  [bal ] F1=0.4891 benR=1.0000 attR=0.6841 AUC=0.9985 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.4684 benR=1.0000 attR=0.6472 AUC=0.9949 benR@.99=0.9992 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all60  [bal ] F1=0.4514 benR=1.0000 attR=0.6161 AUC=0.9798 benR@.99=0.1344 benR mixed/pure=1.0000/1.0000 1s
+    ens        [bal ] F1=0.4838 benR=1.0000 attR=0.6749 AUC=0.7826 benR@.99=0.1393 benR mixed/pure=1.0000/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-52-1: train 308,966 (181,567 benign, 127,399 attack), test 86,675 (1,794 benign; 0.220 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.433, orig_ip_bytes=0.150, resp_ip_bytes=0.119, history=0.049, src60_nu_resp_p=0.027, src60_n=0.026, slice60_mean_rate=0.024, dst60_share_SF=0.024, slice60_std_rate=0.019, duration=0.016
+    xgb-row    [none] F1=0.6028 benR=0.9994 attR=0.8841 AUC=0.9995 benR@.99=0.9983 benR mixed/pure=1.0000/0.9993 1s
+    xgb-vote   [none] F1=0.4748 benR=0.7798 attR=0.7308 AUC=0.8452 benR@.99=0.7798 benR mixed/pure=0.0000/0.9993 1s
+    rf-row     [none] F1=0.5921 benR=1.0000 attR=0.8741 AUC=0.9972 benR@.99=0.9994 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [none] F1=0.5167 benR=0.7804 attR=0.8066 AUC=0.8684 benR@.99=0.7798 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [none] F1=0.4278 benR=0.9994 attR=0.6100 AUC=0.9993 benR@.99=0.9994 benR mixed/pure=1.0000/0.9993 1s
+    ctx-all10  [none] F1=0.4276 benR=1.0000 attR=0.6097 AUC=0.9935 benR@.99=0.9643 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [none] F1=0.4058 benR=1.0000 attR=0.5660 AUC=0.9975 benR@.99=0.9220 benR mixed/pure=1.0000/1.0000 2s
+    ens        [none] F1=0.4133 benR=1.0000 attR=0.5811 AUC=0.9103 benR@.99=0.7798 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.6335 benR=1.0000 attR=0.9082 AUC=0.9995 benR@.99=0.9989 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [sqrt] F1=0.5076 benR=0.7804 attR=0.7913 AUC=0.8451 benR@.99=0.7798 benR mixed/pure=0.0000/1.0000 1s
+    rf-row     [sqrt] F1=0.5929 benR=1.0000 attR=0.8749 AUC=0.9973 benR@.99=0.9994 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [sqrt] F1=0.5276 benR=0.7804 attR=0.8237 AUC=0.8679 benR@.99=0.7798 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [sqrt] F1=0.4522 benR=1.0000 attR=0.6587 AUC=0.9993 benR@.99=0.9994 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [sqrt] F1=0.4320 benR=1.0000 attR=0.6185 AUC=0.9979 benR@.99=0.9643 benR mixed/pure=1.0000/1.0000 2s
+    ctx-all60  [sqrt] F1=0.4153 benR=1.0000 attR=0.5850 AUC=0.9946 benR@.99=0.7910 benR mixed/pure=1.0000/1.0000 2s
+    ens        [sqrt] F1=0.4365 benR=1.0000 attR=0.6275 AUC=0.9232 benR@.99=0.7798 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.6221 benR=1.0000 attR=0.8999 AUC=0.9997 benR@.99=0.9989 benR mixed/pure=1.0000/1.0000 1s
+    xgb-vote   [bal ] F1=0.5130 benR=0.7804 attR=0.8006 AUC=0.8456 benR@.99=0.7798 benR mixed/pure=0.0000/1.0000 1s
+    rf-row     [bal ] F1=0.5941 benR=1.0000 attR=0.8760 AUC=0.9976 benR@.99=0.9994 benR mixed/pure=1.0000/1.0000 3s
+    rf-vote    [bal ] F1=0.5407 benR=0.7804 attR=0.8426 AUC=0.8689 benR@.99=0.7798 benR mixed/pure=0.0000/1.0000 3s
+    ctx-src10  [bal ] F1=0.4639 benR=1.0000 attR=0.6814 AUC=0.9990 benR@.99=0.9994 benR mixed/pure=1.0000/1.0000 1s
+    ctx-all10  [bal ] F1=0.4407 benR=0.9994 attR=0.6359 AUC=0.9962 benR@.99=0.9649 benR mixed/pure=1.0000/0.9993 2s
+    ctx-all60  [bal ] F1=0.4269 benR=1.0000 attR=0.6082 AUC=0.9809 benR@.99=0.1042 benR mixed/pure=1.0000/1.0000 2s
+    ens        [bal ] F1=0.4622 benR=1.0000 attR=0.6782 AUC=0.9309 benR@.99=0.7798 benR mixed/pure=1.0000/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-33-1: train 278,830 (163,361 benign, 115,469 attack), test 104,881 (20,000 benign; 0.992 of them in src windows with attack flows)
+    top features history=0.293, dst60_share_tcp=0.284, dst60_share_REJ=0.135, src60_mean_rate=0.084, src60_n=0.041, src60_std_rate=0.026, dst60_mean_dur=0.022, dst60_n=0.015, slice60_n=0.014, conn_state=0.012
+    xgb-row    [none] F1=0.3920 benR=0.0160 attR=0.7677 AUC=0.6238 benR@.99=0.0154 benR mixed/pure=0.0085/1.0000 1s
+    xgb-vote   [none] F1=0.3655 benR=0.0076 attR=0.7006 AUC=0.5668 benR@.99=0.0076 benR mixed/pure=0.0000/1.0000 1s
+    rf-row     [none] F1=0.3923 benR=0.0160 attR=0.7689 AUC=0.5837 benR@.99=0.0158 benR mixed/pure=0.0085/1.0000 4s
+    rf-vote    [none] F1=0.3901 benR=0.0076 attR=0.7763 AUC=0.5641 benR@.99=0.0076 benR mixed/pure=0.0000/1.0000 4s
+    ctx-src10  [none] F1=0.3694 benR=0.0159 attR=0.7004 AUC=0.5459 benR@.99=0.0158 benR mixed/pure=0.0084/1.0000 1s
+    ctx-all10  [none] F1=0.3903 benR=0.0158 attR=0.7628 AUC=0.4647 benR@.99=0.0088 benR mixed/pure=0.0083/1.0000 1s
+    ctx-all60  [none] F1=0.3722 benR=0.0244 attR=0.6969 AUC=0.3605 benR@.99=0.0075 benR mixed/pure=0.0169/1.0000 1s
+    ens        [none] F1=0.3586 benR=0.0165 attR=0.6685 AUC=0.4986 benR@.99=0.0076 benR mixed/pure=0.0090/1.0000 3s
+    xgb-row    [sqrt] F1=0.4311 benR=0.0160 attR=0.8930 AUC=0.6231 benR@.99=0.0153 benR mixed/pure=0.0085/1.0000 1s
+    xgb-vote   [sqrt] F1=0.3718 benR=0.0076 attR=0.7194 AUC=0.5642 benR@.99=0.0076 benR mixed/pure=0.0000/1.0000 1s
+    rf-row     [sqrt] F1=0.4252 benR=0.0160 attR=0.8736 AUC=0.5785 benR@.99=0.0158 benR mixed/pure=0.0085/1.0000 4s
+    rf-vote    [sqrt] F1=0.3955 benR=0.0076 attR=0.7937 AUC=0.5636 benR@.99=0.0076 benR mixed/pure=0.0000/1.0000 4s
+    ctx-src10  [sqrt] F1=0.3699 benR=0.0159 attR=0.7018 AUC=0.5031 benR@.99=0.0158 benR mixed/pure=0.0084/1.0000 1s
+    ctx-all10  [sqrt] F1=0.3837 benR=0.0158 attR=0.7430 AUC=0.5034 benR@.99=0.0088 benR mixed/pure=0.0083/1.0000 1s
+    ctx-all60  [sqrt] F1=0.3640 benR=0.0171 attR=0.6831 AUC=0.4167 benR@.99=0.0077 benR mixed/pure=0.0096/1.0000 1s
+    ens        [sqrt] F1=0.3586 benR=0.0158 attR=0.6693 AUC=0.5449 benR@.99=0.0076 benR mixed/pure=0.0083/1.0000 3s
+    xgb-row    [bal ] F1=0.4330 benR=0.0160 attR=0.8990 AUC=0.6259 benR@.99=0.0149 benR mixed/pure=0.0085/1.0000 1s
+    xgb-vote   [bal ] F1=0.3809 benR=0.0076 attR=0.7475 AUC=0.5655 benR@.99=0.0076 benR mixed/pure=0.0000/1.0000 1s
+    rf-row     [bal ] F1=0.4252 benR=0.0160 attR=0.8735 AUC=0.5950 benR@.99=0.0158 benR mixed/pure=0.0085/1.0000 4s
+    rf-vote    [bal ] F1=0.4010 benR=0.0076 attR=0.8117 AUC=0.5636 benR@.99=0.0076 benR mixed/pure=0.0000/1.0000 4s
+    ctx-src10  [bal ] F1=0.3907 benR=0.0158 attR=0.7641 AUC=0.5718 benR@.99=0.0158 benR mixed/pure=0.0083/1.0000 1s
+    ctx-all10  [bal ] F1=0.3966 benR=0.0158 attR=0.7823 AUC=0.4245 benR@.99=0.0088 benR mixed/pure=0.0083/1.0000 1s
+    ctx-all60  [bal ] F1=0.3579 benR=0.0159 attR=0.6674 AUC=0.4242 benR@.99=0.0076 benR mixed/pure=0.0084/1.0000 1s
+    ens        [bal ] F1=0.3602 benR=0.0158 attR=0.6738 AUC=0.5430 benR@.99=0.0076 benR mixed/pure=0.0083/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-17-1: train 260,376 (163,361 benign, 97,015 attack), test 104,881 (20,000 benign; 0.563 of them in src windows with attack flows)
+    top features proto=0.468, dst60_share_tcp=0.124, src60_n=0.061, src60_mean_bytes=0.048, orig_ip_bytes=0.042, src60_std_rate=0.034, dst60_std_dur=0.028, dst60_n=0.028, duration=0.026, slice60_nu_resp_p=0.018
+    xgb-row    [none] F1=0.8724 benR=0.9990 attR=0.8864 AUC=0.9972 benR@.99=0.9750 benR mixed/pure=0.9998/0.9981 1s
+    xgb-vote   [none] F1=0.5605 benR=0.4365 attR=0.7293 AUC=0.6216 benR@.99=0.4348 benR mixed/pure=0.0001/0.9981 1s
+    rf-row     [none] F1=0.8605 benR=0.9977 attR=0.8743 AUC=0.9936 benR@.99=0.9652 benR mixed/pure=0.9997/0.9950 3s
+    rf-vote    [none] F1=0.6068 benR=0.4351 attR=0.8038 AUC=0.6629 benR@.99=0.4331 benR mixed/pure=0.0001/0.9950 3s
+    ctx-src10  [none] F1=0.6319 benR=0.9984 attR=0.5812 AUC=0.9801 benR@.99=0.8869 benR mixed/pure=0.9978/0.9993 1s
+    ctx-all10  [none] F1=0.6310 benR=0.9999 attR=0.5793 AUC=0.9799 benR@.99=0.8066 benR mixed/pure=0.9997/1.0000 1s
+    ctx-all60  [none] F1=0.6215 benR=0.9696 attR=0.5766 AUC=0.9677 benR@.99=0.8922 benR mixed/pure=0.9460/1.0000 1s
+    ens        [none] F1=0.6192 benR=0.9046 attR=0.5974 AUC=0.7760 benR@.99=0.4343 benR mixed/pure=0.8306/1.0000 3s
+    xgb-row    [sqrt] F1=0.8972 benR=0.9987 attR=0.9113 AUC=0.9972 benR@.99=0.9676 benR mixed/pure=0.9999/0.9971 1s
+    xgb-vote   [sqrt] F1=0.6152 benR=0.4360 attR=0.8157 AUC=0.6216 benR@.99=0.4336 benR mixed/pure=0.0001/0.9971 1s
+    rf-row     [sqrt] F1=0.8614 benR=0.9976 attR=0.8753 AUC=0.9941 benR@.99=0.9662 benR mixed/pure=0.9998/0.9946 3s
+    rf-vote    [sqrt] F1=0.6272 benR=0.4350 attR=0.8339 AUC=0.6627 benR@.99=0.4331 benR mixed/pure=0.0001/0.9946 3s
+    ctx-src10  [sqrt] F1=0.6437 benR=0.9963 attR=0.5988 AUC=0.9789 benR@.99=0.6981 benR mixed/pure=0.9988/0.9933 1s
+    ctx-all10  [sqrt] F1=0.6475 benR=0.9990 attR=0.6033 AUC=0.9778 benR@.99=0.8066 benR mixed/pure=0.9993/0.9986 1s
+    ctx-all60  [sqrt] F1=0.6441 benR=0.9989 attR=0.5984 AUC=0.9726 benR@.99=0.8854 benR mixed/pure=0.9980/1.0000 1s
+    ens        [sqrt] F1=0.6675 benR=0.9010 attR=0.6685 AUC=0.8123 benR@.99=0.4337 benR mixed/pure=0.8240/1.0000 3s
+    xgb-row    [bal ] F1=0.8978 benR=0.9983 attR=0.9119 AUC=0.9962 benR@.99=0.9741 benR mixed/pure=0.9998/0.9965 1s
+    xgb-vote   [bal ] F1=0.6327 benR=0.4358 attR=0.8412 AUC=0.6215 benR@.99=0.4348 benR mixed/pure=0.0001/0.9965 1s
+    rf-row     [bal ] F1=0.8621 benR=0.9977 attR=0.8760 AUC=0.9939 benR@.99=0.9658 benR mixed/pure=0.9998/0.9950 3s
+    rf-vote    [bal ] F1=0.6400 benR=0.4351 attR=0.8518 AUC=0.6639 benR@.99=0.4331 benR mixed/pure=0.0001/0.9950 3s
+    ctx-src10  [bal ] F1=0.6659 benR=0.9585 attR=0.6443 AUC=0.9731 benR@.99=0.8869 benR mixed/pure=0.9295/0.9957 1s
+    ctx-all10  [bal ] F1=0.6710 benR=0.9987 attR=0.6366 AUC=0.9835 benR@.99=0.8066 benR mixed/pure=0.9995/0.9977 1s
+    ctx-all60  [bal ] F1=0.6578 benR=0.9962 attR=0.6190 AUC=0.9672 benR@.99=0.7561 benR mixed/pure=0.9932/1.0000 1s
+    ens        [bal ] F1=0.6778 benR=0.8954 attR=0.6851 AUC=0.8207 benR@.99=0.4347 benR mixed/pure=0.8142/1.0000 3s
+
+  fold CTU-IoT-Malware-Capture-43-1: train 276,018 (163,361 benign, 112,657 attack), test 104,881 (20,000 benign; 1.000 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.305, history=0.218, src60_std_pkts=0.109, resp_ip_bytes=0.080, src60_mean_bytes=0.054, src60_nu_resp_p=0.035, src60_std_rate=0.027, src60_n=0.026, dst60_n=0.020, orig_ip_bytes=0.015
+    xgb-row    [none] F1=0.4144 benR=0.0001 attR=0.8741 AUC=0.6186 benR@.99=0.0001 benR mixed/pure=0.0001/- 1s
+    xgb-vote   [none] F1=0.3664 benR=0.0003 attR=0.7141 AUC=0.5629 benR@.99=0.0000 benR mixed/pure=0.0003/- 1s
+    rf-row     [none] F1=0.4136 benR=0.0001 attR=0.8715 AUC=0.6066 benR@.99=0.0001 benR mixed/pure=0.0001/- 4s
+    rf-vote    [none] F1=0.3898 benR=0.0003 attR=0.7888 AUC=0.5720 benR@.99=0.0001 benR mixed/pure=0.0003/- 4s
+    ctx-src10  [none] F1=0.3517 benR=0.0001 attR=0.6703 AUC=0.2058 benR@.99=0.0001 benR mixed/pure=0.0001/- 1s
+    ctx-all10  [none] F1=0.3320 benR=0.0001 attR=0.6141 AUC=0.2498 benR@.99=0.0000 benR mixed/pure=0.0001/- 1s
+    ctx-all60  [none] F1=0.3274 benR=0.0010 attR=0.6004 AUC=0.2703 benR@.99=0.0000 benR mixed/pure=0.0010/- 1s
+    ens        [none] F1=0.3377 benR=0.0009 attR=0.6290 AUC=0.4177 benR@.99=0.0000 benR mixed/pure=0.0009/- 3s
+    xgb-row    [sqrt] F1=0.4196 benR=0.0001 attR=0.8933 AUC=0.6186 benR@.99=0.0001 benR mixed/pure=0.0001/- 1s
+    xgb-vote   [sqrt] F1=0.3707 benR=0.0003 attR=0.7276 AUC=0.5613 benR@.99=0.0000 benR mixed/pure=0.0003/- 1s
+    rf-row     [sqrt] F1=0.4127 benR=0.0001 attR=0.8683 AUC=0.5697 benR@.99=0.0001 benR mixed/pure=0.0001/- 4s
+    rf-vote    [sqrt] F1=0.3955 benR=0.0003 attR=0.8080 AUC=0.5590 benR@.99=0.0001 benR mixed/pure=0.0003/- 4s
+    ctx-src10  [sqrt] F1=0.3558 benR=0.0001 attR=0.6824 AUC=0.3207 benR@.99=0.0001 benR mixed/pure=0.0001/- 1s
+    ctx-all10  [sqrt] F1=0.3418 benR=0.0001 attR=0.6417 AUC=0.2449 benR@.99=0.0000 benR mixed/pure=0.0001/- 1s
+    ctx-all60  [sqrt] F1=0.3371 benR=0.0154 attR=0.6106 AUC=0.2806 benR@.99=0.0000 benR mixed/pure=0.0154/- 1s
+    ens        [sqrt] F1=0.3511 benR=0.0011 attR=0.6671 AUC=0.4184 benR@.99=0.0000 benR mixed/pure=0.0011/- 3s
+    xgb-row    [bal ] F1=0.4212 benR=0.0001 attR=0.8992 AUC=0.6183 benR@.99=0.0001 benR mixed/pure=0.0001/- 1s
+    xgb-vote   [bal ] F1=0.3910 benR=0.0003 attR=0.7929 AUC=0.5582 benR@.99=0.0000 benR mixed/pure=0.0003/- 1s
+    rf-row     [bal ] F1=0.4139 benR=0.0001 attR=0.8726 AUC=0.5678 benR@.99=0.0001 benR mixed/pure=0.0001/- 4s
+    rf-vote    [bal ] F1=0.4010 benR=0.0003 attR=0.8266 AUC=0.5585 benR@.99=0.0001 benR mixed/pure=0.0003/- 4s
+    ctx-src10  [bal ] F1=0.3636 benR=0.0025 attR=0.7023 AUC=0.1993 benR@.99=0.0001 benR mixed/pure=0.0025/- 1s
+    ctx-all10  [bal ] F1=0.3442 benR=0.0001 attR=0.6485 AUC=0.2490 benR@.99=0.0000 benR mixed/pure=0.0001/- 1s
+    ctx-all60  [bal ] F1=0.3349 benR=0.0149 attR=0.6052 AUC=0.2742 benR@.99=0.0000 benR mixed/pure=0.0149/- 1s
+    ens        [bal ] F1=0.3605 benR=0.0010 attR=0.6949 AUC=0.4205 benR@.99=0.0000 benR mixed/pure=0.0010/- 3s
+
+  fold CTU-IoT-Malware-Capture-39-1: train 288,610 (176,024 benign, 112,586 attack), test 92,218 (7,337 benign; 0.790 of them in src windows with attack flows)
+    top features dst60_share_tcp=0.454, orig_ip_bytes=0.271, resp_ip_bytes=0.104, src60_std_rate=0.026, src60_n=0.026, slice60_mean_rate=0.018, duration=0.017, dst60_n=0.010, src60_mean_rate=0.010, slice60_n=0.008
+    xgb-row    [none] F1=0.5081 benR=0.9996 attR=0.5726 AUC=0.9904 benR@.99=0.6552 benR mixed/pure=0.9997/0.9994 1s
+    xgb-vote   [none] F1=0.4401 benR=1.0000 attR=0.4659 AUC=0.7837 benR@.99=0.2137 benR mixed/pure=1.0000/1.0000 1s
+    rf-row     [none] F1=0.5045 benR=0.9992 attR=0.5672 AUC=0.9915 benR@.99=0.9643 benR mixed/pure=0.9993/0.9987 3s
+    rf-vote    [none] F1=0.4916 benR=1.0000 attR=0.5468 AUC=0.8454 benR@.99=0.2136 benR mixed/pure=1.0000/1.0000 3s
+    ctx-src10  [none] F1=0.5137 benR=0.9486 attR=0.5931 AUC=0.9450 benR@.99=0.6335 benR mixed/pure=0.9353/0.9987 1s
+    ctx-all10  [none] F1=0.5133 benR=0.9963 attR=0.5814 AUC=0.9601 benR@.99=0.6199 benR mixed/pure=0.9959/0.9981 1s
+    ctx-all60  [none] F1=0.5161 benR=0.9995 attR=0.5851 AUC=0.9428 benR@.99=0.4251 benR mixed/pure=1.0000/0.9974 1s
+    ens        [none] F1=0.5061 benR=1.0000 attR=0.5695 AUC=0.8466 benR@.99=0.2130 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [sqrt] F1=0.7055 benR=0.9997 attR=0.8299 AUC=0.9922 benR@.99=0.8828 benR mixed/pure=0.9998/0.9994 1s
+    xgb-vote   [sqrt] F1=0.4972 benR=0.3259 attR=0.7595 AUC=0.7785 benR@.99=0.2140 benR mixed/pure=0.1464/1.0000 1s
+    rf-row     [sqrt] F1=0.6820 benR=0.9992 attR=0.8063 AUC=0.9922 benR@.99=0.9677 benR mixed/pure=0.9993/0.9987 3s
+    rf-vote    [sqrt] F1=0.5260 benR=0.3270 attR=0.8094 AUC=0.8312 benR@.99=0.2138 benR mixed/pure=0.1477/1.0000 3s
+    ctx-src10  [sqrt] F1=0.5193 benR=0.9646 attR=0.5981 AUC=0.9416 benR@.99=0.6305 benR mixed/pure=0.9555/0.9987 1s
+    ctx-all10  [sqrt] F1=0.5307 benR=0.9947 attR=0.6085 AUC=0.9583 benR@.99=0.6147 benR mixed/pure=0.9938/0.9981 1s
+    ctx-all60  [sqrt] F1=0.5082 benR=0.9995 attR=0.5728 AUC=0.9351 benR@.99=0.3486 benR mixed/pure=1.0000/0.9974 1s
+    ens        [sqrt] F1=0.5153 benR=1.0000 attR=0.5837 AUC=0.8261 benR@.99=0.2133 benR mixed/pure=1.0000/1.0000 3s
+    xgb-row    [bal ] F1=0.7095 benR=0.9996 attR=0.8338 AUC=0.9897 benR@.99=0.6448 benR mixed/pure=0.9997/0.9994 1s
+    xgb-vote   [bal ] F1=0.4879 benR=0.2396 attR=0.7838 AUC=0.7744 benR@.99=0.2140 benR mixed/pure=0.0371/1.0000 1s
+    rf-row     [bal ] F1=0.6828 benR=0.9990 attR=0.8072 AUC=0.9920 benR@.99=0.9339 benR mixed/pure=0.9991/0.9987 3s
+    rf-vote    [bal ] F1=0.5149 benR=0.2418 attR=0.8328 AUC=0.8161 benR@.99=0.2138 benR mixed/pure=0.0399/1.0000 3s
+    ctx-src10  [bal ] F1=0.5440 benR=0.9577 attR=0.6374 AUC=0.9418 benR@.99=0.6166 benR mixed/pure=0.9468/0.9987 1s
+    ctx-all10  [bal ] F1=0.5443 benR=0.9937 attR=0.6293 AUC=0.9523 benR@.99=0.6148 benR mixed/pure=0.9926/0.9981 1s
+    ctx-all60  [bal ] F1=0.5370 benR=0.9992 attR=0.6170 AUC=0.9283 benR@.99=0.1078 benR mixed/pure=0.9997/0.9974 1s
+    ens        [bal ] F1=0.5836 benR=0.9997 attR=0.6849 AUC=0.8496 benR@.99=0.2132 benR mixed/pure=0.9997/1.0000 3s
+
+iot23_window.json in ~/ciciot2023/results/iot23win_s4  (1575s)

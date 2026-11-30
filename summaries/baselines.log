@@ -1,0 +1,24 @@
+Loaded 2,000,000 of 46,776,697 rows x 39 features in 6s
+
+=== task=binary: 2 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.9925  macroF1=0.9195  weightedF1=0.9926  fit=12s
+  XGBoost      acc=0.9926  macroF1=0.9208  weightedF1=0.9926  fit=3s
+
+=== task=category: 8 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.8453  macroF1=0.6661  weightedF1=0.8395  fit=22s
+  XGBoost      acc=0.8574  macroF1=0.6765  weightedF1=0.8358  fit=16s
+
+=== task=label: 34 classes, train 1,600,000, test 400,000
+  RandomForest acc=0.7858  macroF1=0.6016  weightedF1=0.7829  fit=25s
+  XGBoost      acc=0.7881  macroF1=0.6018  weightedF1=0.7740  fit=70s
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.9925   0.9195   0.9926     12
+binary    XGBoost            2    0.9926   0.9208   0.9926      3
+category  RandomForest       8    0.8453   0.6661   0.8395     22
+category  XGBoost            8    0.8574   0.6765   0.8358     16
+label     RandomForest      34    0.7858   0.6016   0.7829     25
+label     XGBoost           34    0.7881   0.6018   0.7740     70
+
+Per-class reports and baselines.json in ~/ciciot2023/results

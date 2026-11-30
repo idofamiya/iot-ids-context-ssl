@@ -1,0 +1,87 @@
+UNSW-NB15: 205,802 rows (train 144,118: benign 34,643; test 61,684: benign 15,357) 1s
+BoT-IoT: 360,536 rows (train 284,901: benign 8,758; test 75,635: benign 714) 10s
+IoT-23: 266,910 rows (train 141,723: benign 16,629; test 125,187: benign 33,371) 51s
+MQTT-IoT-IDS2020_biflow: 121,001 rows (train 86,293: benign 29,490; test 34,708: benign 20,510) 0s
+SCARF[pool] on 657,035 rows: loss 6.441 -> 6.270 (400s)
+
+=== target UNSW-NB15 (sources: BoT-IoT, IoT-23, MQTT-IoT-IDS2020_biflow)
+  UNSW-NB15                xgb_src           0%  macroF1=0.4130  benignR=0.3284  attackR=0.5130
+  UNSW-NB15                mlp_src           0%  macroF1=0.3664  benignR=0.2852  attackR=0.4553
+SCARF[UNSW-NB15] on 144,118 rows: loss 6.498 -> 6.344 (87s)
+  UNSW-NB15                xgb_T             1%  macroF1=0.9747  benignR=0.9620  attackR=0.9874
+  UNSW-NB15                mlp_scratch       1%  macroF1=0.9698  benignR=0.9728  attackR=0.9785
+  UNSW-NB15                ft_scarf_T        1%  macroF1=0.9717  benignR=0.9743  attackR=0.9800
+  UNSW-NB15                ft_scarf_pool     1%  macroF1=0.9704  benignR=0.9736  attackR=0.9789
+  UNSW-NB15                ft_sup_src        1%  macroF1=0.9703  benignR=0.9722  attackR=0.9793
+  UNSW-NB15                xgb_T            10%  macroF1=0.9909  benignR=0.9811  attackR=0.9972
+  UNSW-NB15                mlp_scratch      10%  macroF1=0.9903  benignR=0.9859  attackR=0.9950
+  UNSW-NB15                ft_scarf_T       10%  macroF1=0.9903  benignR=0.9864  attackR=0.9948
+  UNSW-NB15                ft_scarf_pool    10%  macroF1=0.9892  benignR=0.9850  attackR=0.9942
+  UNSW-NB15                ft_sup_src       10%  macroF1=0.9894  benignR=0.9844  attackR=0.9946
+  UNSW-NB15                xgb_T           100%  macroF1=0.9958  benignR=0.9893  attackR=0.9994
+  UNSW-NB15                mlp_scratch     100%  macroF1=0.9950  benignR=0.9898  attackR=0.9984
+  UNSW-NB15                ft_scarf_T      100%  macroF1=0.9952  benignR=0.9893  attackR=0.9988
+  UNSW-NB15                ft_scarf_pool   100%  macroF1=0.9952  benignR=0.9900  attackR=0.9986
+  UNSW-NB15                ft_sup_src      100%  macroF1=0.9953  benignR=0.9901  attackR=0.9986
+
+=== target BoT-IoT (sources: UNSW-NB15, IoT-23, MQTT-IoT-IDS2020_biflow)
+  BoT-IoT                  xgb_src           0%  macroF1=0.3019  benignR=0.9552  attackR=0.4029
+  BoT-IoT                  mlp_src           0%  macroF1=0.3962  benignR=0.3039  attackR=0.6395
+SCARF[BoT-IoT] on 284,901 rows: loss 6.460 -> 6.331 (174s)
+  BoT-IoT                  xgb_T             1%  macroF1=0.9581  benignR=0.8739  attackR=0.9997
+  BoT-IoT                  mlp_scratch       1%  macroF1=0.9594  benignR=0.8894  attackR=0.9996
+  BoT-IoT                  ft_scarf_T        1%  macroF1=0.9655  benignR=0.8964  attackR=0.9997
+  BoT-IoT                  ft_scarf_pool     1%  macroF1=0.9607  benignR=0.8782  attackR=0.9997
+  BoT-IoT                  ft_sup_src        1%  macroF1=0.9612  benignR=0.8922  attackR=0.9996
+  BoT-IoT                  xgb_T            10%  macroF1=0.9817  benignR=0.9664  attackR=0.9996
+  BoT-IoT                  mlp_scratch      10%  macroF1=0.9805  benignR=0.9608  attackR=0.9996
+  BoT-IoT                  ft_scarf_T       10%  macroF1=0.9838  benignR=0.9692  attackR=0.9997
+  BoT-IoT                  ft_scarf_pool    10%  macroF1=0.9824  benignR=0.9678  attackR=0.9996
+  BoT-IoT                  ft_sup_src       10%  macroF1=0.9815  benignR=0.9594  attackR=0.9997
+  BoT-IoT                  xgb_T           100%  macroF1=0.9860  benignR=0.9790  attackR=0.9997
+  BoT-IoT                  mlp_scratch     100%  macroF1=0.9822  benignR=0.9790  attackR=0.9995
+  BoT-IoT                  ft_scarf_T      100%  macroF1=0.9812  benignR=0.9790  attackR=0.9995
+  BoT-IoT                  ft_scarf_pool   100%  macroF1=0.9619  benignR=0.9776  attackR=0.9987
+  BoT-IoT                  ft_sup_src      100%  macroF1=0.9832  benignR=0.9790  attackR=0.9996
+
+=== target IoT-23 (sources: UNSW-NB15, BoT-IoT, MQTT-IoT-IDS2020_biflow)
+  IoT-23                   xgb_src           0%  macroF1=0.2704  benignR=0.0033  attackR=0.5013
+  IoT-23                   mlp_src           0%  macroF1=0.3059  benignR=0.0034  attackR=0.5958
+SCARF[IoT-23] on 141,723 rows: loss 6.495 -> 6.385 (82s)
+  IoT-23                   xgb_T             1%  macroF1=0.4121  benignR=0.0006  attackR=0.9533
+  IoT-23                   mlp_scratch       1%  macroF1=0.4089  benignR=0.0007  attackR=0.9408
+  IoT-23                   ft_scarf_T        1%  macroF1=0.4090  benignR=0.0008  attackR=0.9408
+  IoT-23                   ft_scarf_pool     1%  macroF1=0.4090  benignR=0.0008  attackR=0.9407
+  IoT-23                   ft_sup_src        1%  macroF1=0.4090  benignR=0.0008  attackR=0.9408
+  IoT-23                   xgb_T            10%  macroF1=0.4206  benignR=0.0008  attackR=0.9865
+  IoT-23                   mlp_scratch      10%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   ft_scarf_T       10%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   ft_scarf_pool    10%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   ft_sup_src       10%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   xgb_T           100%  macroF1=0.4190  benignR=0.0008  attackR=0.9802
+  IoT-23                   mlp_scratch     100%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   ft_scarf_T      100%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   ft_scarf_pool   100%  macroF1=0.4179  benignR=0.0008  attackR=0.9755
+  IoT-23                   ft_sup_src      100%  macroF1=0.4178  benignR=0.0008  attackR=0.9754
+
+=== target MQTT-IoT-IDS2020_biflow (sources: UNSW-NB15, BoT-IoT, IoT-23)
+  MQTT-IoT-IDS2020_biflow  xgb_src           0%  macroF1=0.2697  benignR=0.0671  attackR=0.6554
+  MQTT-IoT-IDS2020_biflow  mlp_src           0%  macroF1=0.2961  benignR=0.0550  attackR=0.7895
+SCARF[MQTT-IoT-IDS2020_biflow] on 86,293 rows: loss 6.468 -> 6.325 (50s)
+  MQTT-IoT-IDS2020_biflow  xgb_T             1%  macroF1=0.9863  benignR=1.0000  attackR=0.9679
+  MQTT-IoT-IDS2020_biflow  mlp_scratch       1%  macroF1=0.9852  benignR=0.9988  attackR=0.9670
+  MQTT-IoT-IDS2020_biflow  ft_scarf_T        1%  macroF1=0.9825  benignR=0.9967  attackR=0.9635
+  MQTT-IoT-IDS2020_biflow  ft_scarf_pool     1%  macroF1=0.9843  benignR=0.9971  attackR=0.9672
+  MQTT-IoT-IDS2020_biflow  ft_sup_src        1%  macroF1=0.9834  benignR=0.9983  attackR=0.9633
+  MQTT-IoT-IDS2020_biflow  xgb_T            10%  macroF1=0.9861  benignR=0.9999  attackR=0.9675
+  MQTT-IoT-IDS2020_biflow  mlp_scratch      10%  macroF1=0.9848  benignR=1.0000  attackR=0.9643
+  MQTT-IoT-IDS2020_biflow  ft_scarf_T       10%  macroF1=0.9848  benignR=1.0000  attackR=0.9643
+  MQTT-IoT-IDS2020_biflow  ft_scarf_pool    10%  macroF1=0.9848  benignR=1.0000  attackR=0.9643
+  MQTT-IoT-IDS2020_biflow  ft_sup_src       10%  macroF1=0.9862  benignR=0.9997  attackR=0.9679
+  MQTT-IoT-IDS2020_biflow  xgb_T           100%  macroF1=0.9857  benignR=0.9999  attackR=0.9666
+  MQTT-IoT-IDS2020_biflow  mlp_scratch     100%  macroF1=0.9843  benignR=1.0000  attackR=0.9631
+  MQTT-IoT-IDS2020_biflow  ft_scarf_T      100%  macroF1=0.9842  benignR=0.9993  attackR=0.9640
+  MQTT-IoT-IDS2020_biflow  ft_scarf_pool   100%  macroF1=0.9842  benignR=0.9993  attackR=0.9640
+  MQTT-IoT-IDS2020_biflow  ft_sup_src      100%  macroF1=0.9843  benignR=1.0000  attackR=0.9631
+
+transfer.json in ~/ciciot2023/results/transfer_s42

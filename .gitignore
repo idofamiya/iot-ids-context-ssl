@@ -1,0 +1,28 @@
+# data and large artefacts (not redistributed)
+*.parquet
+*.csv
+!checksums/*.csv
+*.pcap
+*.pt
+*.pth
+datasets/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# LaTeX build output
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.synctex.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

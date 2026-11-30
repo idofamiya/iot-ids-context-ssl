@@ -1,0 +1,66 @@
+seed=4 device=cuda delta=10.0s set_size=128; numeric ['pkts', 'bytes', 'dur', 'mean', 'stddev', 'sum', 'min', 'max', 'spkts', 'dpkts', 'sbytes', 'dbytes', 'rate', 'srate', 'drate']; cats ['flgs', 'proto', 'state']
+sampled 360,536 of 71,370,443 flows
+categorical vocab: {'flgs': ['e', 'e s', 'e g', 'eU', 'e *', 'e d', 'e   t', 'e &'], 'proto': ['udp', 'tcp', 'icmp', 'arp', 'ipv6-icmp', 'igmp', 'rarp'], 'state': ['INT', 'REQ', 'RST', 'FIN', 'URP', 'ACC', 'CON', 'ECO']}
+hand context 86 features (227s); sets (360536, 128, 45) (70s); set size median 128, share full 0.89; total 334s
+train 285,011 / test 75,525 flows; block-split labels ['DDoS_HTTP', 'DoS_HTTP', 'Reconnaissance_OS_Fingerprint', 'Reconnaissance_Service_Scan', 'Theft_Data_Exfiltration', 'Theft_Keylogging']
+    pretrain epoch 1/10 loss 3.7029 (mask 0.8008, contrast 2.9021) 88s
+    pretrain epoch 2/10 loss 2.4440 (mask 0.6554, contrast 1.7886) 177s
+    pretrain epoch 3/10 loss 2.2541 (mask 0.6424, contrast 1.6117) 267s
+    pretrain epoch 4/10 loss 2.1610 (mask 0.6335, contrast 1.5275) 357s
+    pretrain epoch 5/10 loss 2.1011 (mask 0.6265, contrast 1.4746) 447s
+    pretrain epoch 6/10 loss 2.0599 (mask 0.6213, contrast 1.4386) 537s
+    pretrain epoch 7/10 loss 2.0318 (mask 0.6178, contrast 1.4139) 627s
+    pretrain epoch 8/10 loss 2.0142 (mask 0.6160, contrast 1.3982) 717s
+    pretrain epoch 9/10 loss 2.0027 (mask 0.6150, contrast 1.3877) 807s
+    pretrain epoch 10/10 loss 1.9993 (mask 0.6147, contrast 1.3846) 897s
+  pretrain 897s; embedding PCA-32 explains 0.939
+
+  category frac=0.01: 2,851 labelled flows, 5 classes
+    xgb:row            macroF1=0.7473 file-split=0.7919 benignR=0.9659 DoS->DDoS=0.2011 DDoS->DoS=0.2660  0s
+    xgb:row+dst        macroF1=0.9113 file-split=0.8741 benignR=0.7662 DoS->DDoS=0.0575 DDoS->DoS=0.1181  0s
+    xgb:row+all1       macroF1=0.9298 file-split=0.9265 benignR=0.9590 DoS->DDoS=0.0750 DDoS->DoS=0.0593  0s
+    xgb:row+all1+emb   macroF1=0.9348 file-split=0.9293 benignR=0.9556 DoS->DDoS=0.0607 DDoS->DoS=0.0697  1s
+    scratch            macroF1=0.8925 file-split=0.8355 benignR=0.8345 DoS->DDoS=0.0537 DDoS->DoS=0.3208  61s
+    ft                 macroF1=0.8538 file-split=0.7985 benignR=0.9249 DoS->DDoS=0.1292 DDoS->DoS=0.1734  61s
+
+  category frac=0.1: 28,501 labelled flows, 5 classes
+    xgb:row            macroF1=0.8727 file-split=0.8480 benignR=0.9829 DoS->DDoS=0.1778 DDoS->DoS=0.2265  1s
+    xgb:row+dst        macroF1=0.9579 file-split=0.9445 benignR=0.9932 DoS->DDoS=0.0307 DDoS->DoS=0.1118  1s
+    xgb:row+all1       macroF1=0.9500 file-split=0.9327 benignR=0.9983 DoS->DDoS=0.0756 DDoS->DoS=0.0790  1s
+    xgb:row+all1+emb   macroF1=0.9495 file-split=0.9323 benignR=1.0000 DoS->DDoS=0.0714 DDoS->DoS=0.0885  2s
+    scratch            macroF1=0.9080 file-split=0.8692 benignR=0.9932 DoS->DDoS=0.0459 DDoS->DoS=0.3192  67s
+    ft                 macroF1=0.8458 file-split=0.7636 benignR=0.9983 DoS->DDoS=0.0818 DDoS->DoS=0.2214  68s
+
+  category frac=1.0: 285,011 labelled flows, 5 classes
+    xgb:row            macroF1=0.8894 file-split=0.8610 benignR=0.9983 DoS->DDoS=0.1806 DDoS->DoS=0.2016  2s
+    xgb:row+dst        macroF1=0.9604 file-split=0.9497 benignR=1.0000 DoS->DDoS=0.0380 DDoS->DoS=0.1049  2s
+    xgb:row+all1       macroF1=0.9560 file-split=0.9378 benignR=1.0000 DoS->DDoS=0.0745 DDoS->DoS=0.0787  3s
+    xgb:row+all1+emb   macroF1=0.9557 file-split=0.9382 benignR=1.0000 DoS->DDoS=0.0634 DDoS->DoS=0.0876  5s
+    scratch            macroF1=0.9126 file-split=0.8788 benignR=0.9983 DoS->DDoS=0.0522 DDoS->DoS=0.2844  236s
+    ft                 macroF1=0.9036 file-split=0.8535 benignR=1.0000 DoS->DDoS=0.1000 DDoS->DoS=0.1960  237s
+
+  label frac=0.01: 2,861 labelled flows, 11 classes
+    xgb:row            macroF1=0.7008 file-split=0.8649 benignR=0.9454  1s
+    xgb:row+dst        macroF1=0.8085 file-split=0.9681 benignR=0.9437  1s
+    xgb:row+all1       macroF1=0.8213 file-split=0.9628 benignR=0.9403  1s
+    xgb:row+all1+emb   macroF1=0.8127 file-split=0.9694 benignR=0.9659  1s
+    scratch            macroF1=0.7421 file-split=0.8655 benignR=0.8003  61s
+    ft                 macroF1=0.7498 file-split=0.8867 benignR=0.8874  61s
+
+  label frac=0.1: 28,502 labelled flows, 11 classes
+    xgb:row            macroF1=0.7404 file-split=0.8699 benignR=0.9846  1s
+    xgb:row+dst        macroF1=0.8570 file-split=0.9889 benignR=0.9949  1s
+    xgb:row+all1       macroF1=0.8625 file-split=0.9902 benignR=1.0000  2s
+    xgb:row+all1+emb   macroF1=0.8768 file-split=0.9903 benignR=1.0000  3s
+    scratch            macroF1=0.7942 file-split=0.8921 benignR=0.9829  67s
+    ft                 macroF1=0.7490 file-split=0.9145 benignR=0.9932  68s
+
+  label frac=1.0: 285,011 labelled flows, 11 classes
+    xgb:row            macroF1=0.7445 file-split=0.8766 benignR=1.0000  4s
+    xgb:row+dst        macroF1=0.8775 file-split=0.9927 benignR=1.0000  5s
+    xgb:row+all1       macroF1=0.8869 file-split=0.9922 benignR=1.0000  6s
+    xgb:row+all1+emb   macroF1=0.8923 file-split=0.9935 benignR=1.0000  9s
+    scratch            macroF1=0.8315 file-split=0.9098 benignR=0.9983  236s
+    ft                 macroF1=0.7436 file-split=0.9127 benignR=1.0000  237s
+
+dstctx.json in ~/ciciot2023/results/dstctx_s4  (2776s total)

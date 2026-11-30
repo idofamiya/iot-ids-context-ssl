@@ -1,0 +1,45 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 8 numeric + 7 categorical features in 15s
+data=~/datasets/IoT-23.parquet  meta=~/datasets/IoT-23.meta.json  split=file  dropped=none
+numeric: ['duration', 'orig_bytes', 'resp_bytes', 'missed_bytes', 'orig_pkts', 'orig_ip_bytes', 'resp_pkts', 'resp_ip_bytes']
+categorical: ['proto', 'service', 'conn_state', 'history', 'local_orig', 'local_resp', 'tunnel_parents']
+File split: 980,302 test rows (49.0%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 1/23 files in test
+  C&C                        file holdout: 1/7 files in test
+  C&C-FileDownload           block split inside 1 file(s): last 20% of rows in test
+  C&C-HeartBeat              file holdout: 2/4 files in test
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 1/6 files in test
+  Okiru                      file holdout: 1/5 files in test
+  PartOfAHorizontalPortScan  file holdout: 3/11 files in test
+  PartOfAHorizontalPortScan-Attack block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 5/5/0.00%, conn_state 12/12/0.00%, history 49/49/0.00%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=binary: 2 classes, train 1,019,698, test 980,302
+  RandomForest acc=0.8705  macroF1=0.4654  weightedF1=0.8108  fit=3s  top=[('orig_ip_bytes', 0.6298), ('orig_pkts', 0.1522), ('duration', 0.1233)]
+  XGBoost      acc=0.8705  macroF1=0.4654  weightedF1=0.8108  fit=1s  top=[('orig_ip_bytes', 0.7587), ('orig_pkts', 0.0925), ('orig_bytes', 0.062)]
+[category] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 5/5/0.00%, conn_state 12/12/0.00%, history 49/49/0.00%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=category: 6 classes, train 1,019,698, test 980,302
+  RandomForest acc=0.6996  macroF1=0.2890  weightedF1=0.5764  fit=3s  top=[('orig_ip_bytes', 0.3409), ('orig_pkts', 0.1678), ('duration', 0.1497)]
+  XGBoost      acc=0.6995  macroF1=0.2801  weightedF1=0.5764  fit=5s  top=[('conn_state', 0.4128), ('orig_ip_bytes', 0.2692), ('history', 0.1578)]
+[label] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 5/5/0.00%, conn_state 12/12/0.00%, history 49/49/0.00%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=label: 11 classes, train 1,019,698, test 980,302
+  RandomForest acc=0.6996  macroF1=0.3026  weightedF1=0.5764  fit=4s  top=[('orig_ip_bytes', 0.3464), ('orig_pkts', 0.1718), ('duration', 0.1485)]
+  XGBoost      acc=0.6995  macroF1=0.1867  weightedF1=0.5764  fit=9s  top=[('conn_state', 0.3221), ('orig_ip_bytes', 0.2769), ('history', 0.2345)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.8705   0.4654   0.8108      3
+binary    XGBoost            2    0.8705   0.4654   0.8108      1
+category  RandomForest       6    0.6996   0.2890   0.5764      3
+category  XGBoost            6    0.6995   0.2801   0.5764      5
+label     RandomForest      11    0.6996   0.3026   0.5764      4
+label     XGBoost           11    0.6995   0.1867   0.5764      9
+
+Per-class reports and baselines.json in ~/ciciot2023/results/meta_IoT-23_file_s2

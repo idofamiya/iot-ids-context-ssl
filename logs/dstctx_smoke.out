@@ -1,0 +1,45 @@
+~/miniconda3/envs/torch/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+seed=42 device=cuda delta=10.0s set_size=64; numeric ['pkts', 'bytes', 'dur', 'mean', 'stddev', 'sum', 'min', 'max', 'spkts', 'dpkts', 'sbytes', 'dbytes', 'rate', 'srate', 'drate']; cats ['flgs', 'proto', 'state']
+sampled 20,000 of 71,370,443 flows
+categorical vocab: {'flgs': ['e', 'e s', 'e g', 'eU', 'e *', 'e d', 'e   t', 'e &'], 'proto': ['udp', 'tcp', 'icmp', 'arp', 'ipv6-icmp', 'igmp', 'rarp'], 'state': ['INT', 'REQ', 'RST', 'FIN', 'URP', 'ACC', 'CON', 'ECO']}
+hand context 86 features (73s); sets (20000, 64, 45) (44s); set size median 64, share full 0.92; total 160s
+train 15,715 / test 4,285 flows; block-split labels ['DDoS_HTTP', 'DoS_HTTP', 'Reconnaissance_OS_Fingerprint', 'Reconnaissance_Service_Scan', 'Theft_Data_Exfiltration', 'Theft_Keylogging']
+    pretrain epoch 1/2 loss 5.6646 (mask 1.0238, contrast 4.6409) 3s
+    pretrain epoch 2/2 loss 4.3861 (mask 0.8004, contrast 3.5857) 6s
+  pretrain 6s; embedding PCA-32 explains 0.842
+
+  category frac=0.1: 1,574 labelled flows, 5 classes
+    xgb:row            macroF1=0.7484 file-split=0.8369 benignR=0.8125 DoS->DDoS=0.1333 DDoS->DoS=0.2071  0s
+    xgb:row+dst        macroF1=0.9410 file-split=0.9321 benignR=0.9688 DoS->DDoS=0.0321 DDoS->DoS=0.1409  0s
+    xgb:row+all1       macroF1=0.8922 file-split=0.8992 benignR=0.8438 DoS->DDoS=0.0635 DDoS->DoS=0.1132  0s
+    xgb:row+all1+emb   macroF1=0.8967 file-split=0.8971 benignR=0.8438 DoS->DDoS=0.0667 DDoS->DoS=0.1139  0s
+    scratch            macroF1=0.6097 file-split=0.6951 benignR=0.7937 DoS->DDoS=0.3107 DDoS->DoS=0.4242  2s
+    ft                 macroF1=0.5675 file-split=0.6374 benignR=0.8063 DoS->DDoS=0.3830 DDoS->DoS=0.3587  2s
+
+  category frac=1.0: 15,715 labelled flows, 5 classes
+    xgb:row            macroF1=0.8732 file-split=0.8639 benignR=0.9062 DoS->DDoS=0.1535 DDoS->DoS=0.1722  0s
+    xgb:row+dst        macroF1=0.9570 file-split=0.9416 benignR=0.9688 DoS->DDoS=0.0371 DDoS->DoS=0.1160  1s
+    xgb:row+all1       macroF1=0.9419 file-split=0.9381 benignR=0.9625 DoS->DDoS=0.0711 DDoS->DoS=0.0769  1s
+    xgb:row+all1+emb   macroF1=0.9369 file-split=0.9387 benignR=0.9688 DoS->DDoS=0.0686 DDoS->DoS=0.0826  1s
+    scratch            macroF1=0.8210 file-split=0.7833 benignR=0.9313 DoS->DDoS=0.1742 DDoS->DoS=0.4171  7s
+    ft                 macroF1=0.7195 file-split=0.7699 benignR=0.9187 DoS->DDoS=0.1252 DDoS->DoS=0.4811  7s
+
+  label frac=0.1: 1,577 labelled flows, 11 classes
+    xgb:row            macroF1=0.6736 file-split=0.8578 benignR=0.7250  0s
+    xgb:row+dst        macroF1=0.7698 file-split=0.9712 benignR=0.8438  0s
+    xgb:row+all1       macroF1=0.7814 file-split=0.9716 benignR=0.8000  1s
+    xgb:row+all1+emb   macroF1=0.7894 file-split=0.9743 benignR=0.8250  1s
+    scratch            macroF1=0.5010 file-split=0.6416 benignR=0.7875  2s
+    ft                 macroF1=0.5089 file-split=0.6389 benignR=0.7500  2s
+
+  label frac=1.0: 15,715 labelled flows, 11 classes
+    xgb:row            macroF1=0.7015 file-split=0.9045 benignR=0.8750  1s
+    xgb:row+dst        macroF1=0.8069 file-split=0.9920 benignR=0.9563  1s
+    xgb:row+all1       macroF1=0.8148 file-split=0.9895 benignR=0.9437  1s
+    xgb:row+all1+emb   macroF1=0.8168 file-split=0.9921 benignR=0.9688  2s
+    scratch            macroF1=0.5681 file-split=0.7166 benignR=0.9313  7s
+    ft                 macroF1=0.5658 file-split=0.7115 benignR=0.9187  7s
+
+dstctx.json in ~/ciciot2023/results/dstctx_smoke  (217s total)

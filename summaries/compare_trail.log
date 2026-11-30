@@ -1,0 +1,76 @@
+trail_bot: seeds ['1', '2', '3', '4', '42']
+
+## Mixing: share of test flows whose group holds > 1 label (mean over seeds)
+  slice1   all 0.356  benign 0.896  attack 0.352
+  slice10  all 0.716  benign 0.933  attack 0.714
+  dst1     all 0.105  benign 0.325  attack 0.103
+  dst10    all 0.252  benign 0.334  attack 0.251
+  src1     all 0.116  benign 0.049  attack 0.117
+  src10    all 0.217  benign 0.186  attack 0.217
+
+## class weighting none: macro-F1 mean±std [benign recall]
+| features | binary | category | label | DoS→DDoS | DDoS→DoS |
+|---|---|---|---|---|---|
+| row | 0.989±0.003 [0.994] | 0.860±0.036 [0.995] | 0.764±0.009 [0.996] | 0.164 | 0.195 |
+| slice1 | 0.991±0.002 [0.992] | 0.945±0.003 [0.985] | 0.857±0.009 [0.991] | 0.092 | 0.115 |
+| host1 | 0.989±0.002 [0.992] | 0.956±0.002 [0.993] | 0.834±0.011 [0.993] | 0.057 | 0.087 |
+| all1 | 0.992±0.002 [0.993] | 0.958±0.001 [0.995] | 0.885±0.003 [0.995] | 0.068 | 0.077 |
+| slice10 | 0.991±0.003 [0.988] | 0.935±0.017 [0.984] | 0.870±0.008 [0.988] | 0.135 | 0.072 |
+| host10 | 0.992±0.001 [0.995] | 0.956±0.002 [0.995] | 0.867±0.009 [0.996] | 0.057 | 0.119 |
+| all10 | 0.994±0.002 [0.997] | 0.965±0.001 [0.998] | 0.912±0.007 [0.997] | 0.090 | 0.031 |
+
+Paired Δ macro-F1 vs row [seeds > 0]
+  slice1  binary +0.002 [4]  category +0.085 [5]  label +0.093 [5]
+  host1   binary +0.000 [3]  category +0.095 [5]  label +0.070 [5]
+  all1    binary +0.003 [5]  category +0.098 [5]  label +0.121 [5]
+  slice10 binary +0.002 [4]  category +0.075 [5]  label +0.106 [5]
+  host10  binary +0.003 [5]  category +0.096 [5]  label +0.103 [5]
+  all10   binary +0.005 [5]  category +0.105 [5]  label +0.149 [5]
+
+## class weighting sqrt: macro-F1 mean±std [benign recall]
+| features | binary | category | label | DoS→DDoS | DDoS→DoS |
+|---|---|---|---|---|---|
+| row | 0.988±0.002 [0.997] | 0.880±0.020 [0.997] | 0.747±0.009 [0.997] | 0.173 | 0.179 |
+| slice1 | 0.991±0.002 [0.995] | 0.945±0.003 [0.990] | 0.859±0.009 [0.992] | 0.093 | 0.112 |
+| host1 | 0.988±0.002 [0.996] | 0.953±0.002 [0.994] | 0.859±0.005 [0.993] | 0.054 | 0.090 |
+| all1 | 0.990±0.003 [0.996] | 0.953±0.002 [0.996] | 0.887±0.003 [0.995] | 0.070 | 0.082 |
+| slice10 | 0.991±0.002 [0.995] | 0.933±0.006 [0.986] | 0.864±0.016 [0.989] | 0.132 | 0.072 |
+| host10 | 0.991±0.002 [0.996] | 0.953±0.003 [0.996] | 0.863±0.010 [0.996] | 0.054 | 0.122 |
+| all10 | 0.994±0.001 [0.998] | 0.936±0.004 [0.999] | 0.906±0.003 [0.998] | 0.085 | 0.030 |
+
+Paired Δ macro-F1 vs row [seeds > 0]
+  slice1  binary +0.003 [5]  category +0.065 [5]  label +0.112 [5]
+  host1   binary -0.000 [1]  category +0.073 [5]  label +0.111 [5]
+  all1    binary +0.002 [4]  category +0.073 [5]  label +0.139 [5]
+  slice10 binary +0.003 [5]  category +0.054 [5]  label +0.116 [5]
+  host10  binary +0.004 [5]  category +0.073 [5]  label +0.116 [5]
+  all10   binary +0.006 [5]  category +0.056 [5]  label +0.158 [5]
+
+## category, sqrt: per-class F1 (mean over seeds)
+| features | DDoS | DoS | Normal | Reconnaissance | Theft |
+|---|---|---|---|---|---|
+| row | 0.812 | 0.817 | 0.978 | 0.966 | 0.826 |
+| slice1 | 0.885 | 0.898 | 0.979 | 0.982 | 0.979 |
+| host1 | 0.916 | 0.926 | 0.971 | 0.977 | 0.974 |
+| all1 | 0.911 | 0.922 | 0.975 | 0.979 | 0.977 |
+| slice10 | 0.891 | 0.895 | 0.977 | 0.994 | 0.910 |
+| host10 | 0.905 | 0.917 | 0.984 | 0.993 | 0.965 |
+| all10 | 0.938 | 0.934 | 0.988 | 0.989 | 0.829 |
+
+## trail_bot − mixed_bot: paired Δ macro-F1 per feature set [seeds > 0]; DoS→DDoS trail_bot / mixed_bot
+class weighting none
+  slice1  binary +0.000 [2]  category -0.008 [0]  label +0.002 [3]  DoS→DDoS 0.092 / 0.084
+  host1   binary -0.002 [0]  category +0.005 [5]  label -0.024 [0]  DoS→DDoS 0.057 / 0.055
+  all1    binary -0.001 [0]  category -0.001 [1]  label +0.025 [5]  DoS→DDoS 0.068 / 0.057
+  slice10 binary -0.002 [1]  category -0.007 [2]  label +0.002 [4]  DoS→DDoS 0.135 / 0.143
+  host10  binary +0.000 [3]  category -0.017 [0]  label -0.041 [0]  DoS→DDoS 0.057 / 0.024
+  all10   binary +0.001 [3]  category -0.001 [2]  label +0.012 [5]  DoS→DDoS 0.090 / 0.072
+class weighting sqrt
+  slice1  binary +0.002 [5]  category -0.003 [1]  label +0.001 [2]  DoS→DDoS 0.093 / 0.100
+  host1   binary -0.001 [0]  category +0.007 [4]  label +0.011 [5]  DoS→DDoS 0.054 / 0.056
+  all1    binary -0.001 [1]  category -0.005 [0]  label +0.027 [5]  DoS→DDoS 0.070 / 0.050
+  slice10 binary +0.000 [2]  category -0.009 [1]  label +0.004 [2]  DoS→DDoS 0.132 / 0.147
+  host10  binary -0.000 [1]  category -0.015 [0]  label -0.052 [0]  DoS→DDoS 0.054 / 0.018
+  all10   binary +0.002 [5]  category -0.031 [0]  label +0.017 [4]  DoS→DDoS 0.085 / 0.073
+top features all1 (seed 1): dst1_nu_sport 0.277, dst1_nu_dport 0.225, dst1_nu_saddr 0.108, src1_n 0.072, src1_mean_rate 0.023, state 0.022, slice1_nu_daddr 0.021, dst1_n 0.019, slice1_n 0.018, dst1_mean_pkts 0.017
+top features all10 (seed 1): dst10_nu_dport 0.219, dst10_nu_sport 0.169, dst10_nu_saddr 0.119, dst10_n 0.055, dst10_mean_pkts 0.048, spkts 0.045, flgs 0.044, slice10_mean_rate 0.036, dbytes 0.025, slice10_n 0.021

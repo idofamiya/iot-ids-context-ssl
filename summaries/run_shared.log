@@ -1,0 +1,42 @@
+build ok 10:12:17
+=== UNSW-NB15 seed 42 10:12:17
+ok
+=== UNSW-NB15 seed 1 10:13:42
+ok
+=== UNSW-NB15 seed 2 10:14:52
+ok
+=== UNSW-NB15 seed 3 10:16:16
+ok
+=== UNSW-NB15 seed 4 10:17:50
+ok
+=== BoT-IoT seed 42 10:19:10
+ok
+=== BoT-IoT seed 1 10:20:22
+ok
+=== BoT-IoT seed 2 10:21:33
+ok
+=== BoT-IoT seed 3 10:22:43
+ok
+=== BoT-IoT seed 4 10:23:54
+ok
+=== IoT-23 seed 42 10:25:04
+ok
+=== IoT-23 seed 1 10:26:03
+ok
+=== IoT-23 seed 2 10:27:00
+ok
+=== IoT-23 seed 3 10:27:57
+ok
+=== IoT-23 seed 4 10:28:59
+ok
+=== MQTT-IoT-IDS2020_biflow seed 42 10:29:52
+ok
+=== MQTT-IoT-IDS2020_biflow seed 1 10:29:59
+ok
+=== MQTT-IoT-IDS2020_biflow seed 2 10:30:05
+ok
+=== MQTT-IoT-IDS2020_biflow seed 3 10:30:11
+ok
+=== MQTT-IoT-IDS2020_biflow seed 4 10:30:18
+ok
+ALLDONE

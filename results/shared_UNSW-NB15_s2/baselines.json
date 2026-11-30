@@ -1,0 +1,305 @@
+{
+  "args": {
+    "data": "~/datasets/shared/UNSW-NB15.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "test_cap": null,
+    "loo_min_rows": 1000,
+    "drop": "",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 2,
+    "out": "results/shared_UNSW-NB15_s2"
+  },
+  "meta_file": "~/datasets/shared/UNSW-NB15.meta.json",
+  "numeric_features": [
+    "dur",
+    "src_pkts",
+    "dst_pkts",
+    "src_bytes",
+    "dst_bytes",
+    "tot_pkts",
+    "tot_bytes",
+    "src_mean_pkt_len",
+    "dst_mean_pkt_len",
+    "pkt_rate",
+    "byte_rate",
+    "dst_pkt_share"
+  ],
+  "categorical_features": [
+    "proto"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "proto": {
+        "train_levels": 4,
+        "kept": 4,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "proto": {
+        "train_levels": 4,
+        "kept": 4,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "proto": {
+        "train_levels": 4,
+        "kept": 4,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "Analysis": "file holdout: 1/4 files in test (25% of rows)",
+    "Backdoor": "file holdout: 1/4 files in test (23% of rows)",
+    "DoS": "file holdout: 2/4 files in test (42% of rows)",
+    "Exploits": "file holdout: 2/4 files in test (49% of rows)",
+    "Fuzzers": "file holdout: 1/4 files in test (38% of rows)",
+    "Generic": "file holdout: 1/4 files in test (55% of rows)",
+    "Normal": "file holdout: 1/4 files in test (31% of rows)",
+    "Reconnaissance": "file holdout: 2/4 files in test (38% of rows)",
+    "Shellcode": "file holdout: 1/4 files in test (25% of rows)",
+    "Worms": "file holdout: 1/4 files in test (38% of rows)"
+  },
+  "loo_folds": {},
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1338326,
+      "test_rows": 661674,
+      "accuracy": 0.9911391410271524,
+      "macro_f1": 0.9856905760472907,
+      "weighted_f1": 0.991093995984164,
+      "benign_recall": 0.997674824158577,
+      "attack_recall": 0.9639899985200302,
+      "fit_seconds": 14.6,
+      "top_features": [
+        [
+          "tot_bytes",
+          0.2564
+        ],
+        [
+          "src_bytes",
+          0.2522
+        ],
+        [
+          "src_mean_pkt_len",
+          0.1318
+        ],
+        [
+          "byte_rate",
+          0.0871
+        ],
+        [
+          "dst_mean_pkt_len",
+          0.0592
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1338326,
+      "test_rows": 661674,
+      "accuracy": 0.9905028760386535,
+      "macro_f1": 0.9846357928146461,
+      "weighted_f1": 0.9904458817454903,
+      "benign_recall": 0.9978323360704153,
+      "attack_recall": 0.9600563946378358,
+      "fit_seconds": 1.2,
+      "top_features": [
+        [
+          "tot_bytes",
+          0.7682
+        ],
+        [
+          "byte_rate",
+          0.0628
+        ],
+        [
+          "dst_pkt_share",
+          0.0386
+        ],
+        [
+          "tot_pkts",
+          0.0253
+        ],
+        [
+          "src_mean_pkt_len",
+          0.0246
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 10,
+      "train_rows": 1338326,
+      "test_rows": 661674,
+      "accuracy": 0.9754818838279878,
+      "macro_f1": 0.4928071444296621,
+      "weighted_f1": 0.9722916550518462,
+      "benign_recall": 0.9980592282291348,
+      "attack_recall": 0.9603445992787095,
+      "fit_seconds": 15.6,
+      "top_features": [
+        [
+          "src_bytes",
+          0.2603
+        ],
+        [
+          "tot_bytes",
+          0.2484
+        ],
+        [
+          "src_mean_pkt_len",
+          0.1513
+        ],
+        [
+          "byte_rate",
+          0.0781
+        ],
+        [
+          "dst_mean_pkt_len",
+          0.045
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 10,
+      "train_rows": 1338326,
+      "test_rows": 661674,
+      "accuracy": 0.9740869370717302,
+      "macro_f1": 0.47475344756115384,
+      "weighted_f1": 0.9693691057851118,
+      "benign_recall": 0.9984192554561939,
+      "attack_recall": 0.9436443087372742,
+      "fit_seconds": 10.8,
+      "top_features": [
+        [
+          "tot_bytes",
+          0.5499
+        ],
+        [
+          "proto",
+          0.1264
+        ],
+        [
+          "src_bytes",
+          0.0895
+        ],
+        [
+          "dst_pkt_share",
+          0.06
+        ],
+        [
+          "src_mean_pkt_len",
+          0.0372
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 10,
+      "train_rows": 1338326,
+      "test_rows": 661674,
+      "accuracy": 0.9754818838279878,
+      "macro_f1": 0.4928071444296621,
+      "weighted_f1": 0.9722916550518462,
+      "benign_recall": 0.9980592282291348,
+      "attack_recall": 0.9603445992787095,
+      "fit_seconds": 15.4,
+      "top_features": [
+        [
+          "src_bytes",
+          0.2603
+        ],
+        [
+          "tot_bytes",
+          0.2484
+        ],
+        [
+          "src_mean_pkt_len",
+          0.1513
+        ],
+        [
+          "byte_rate",
+          0.0781
+        ],
+        [
+          "dst_mean_pkt_len",
+          0.045
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 10,
+      "train_rows": 1338326,
+      "test_rows": 661674,
+      "accuracy": 0.9740869370717302,
+      "macro_f1": 0.47475344756115384,
+      "weighted_f1": 0.9693691057851118,
+      "benign_recall": 0.9984192554561939,
+      "attack_recall": 0.9436443087372742,
+      "fit_seconds": 12.0,
+      "top_features": [
+        [
+          "tot_bytes",
+          0.5499
+        ],
+        [
+          "proto",
+          0.1264
+        ],
+        [
+          "src_bytes",
+          0.0895
+        ],
+        [
+          "dst_pkt_share",
+          0.06
+        ],
+        [
+          "src_mean_pkt_len",
+          0.0372
+        ]
+      ]
+    }
+  ]
+}

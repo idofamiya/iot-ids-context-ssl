@@ -1,0 +1,375 @@
+seed=42 device=cuda W=100: 159,903 windows (10,000 benign); read 17s; scorers=iforest,knn-agg,flow-knn,ssl-recon,ssl-knn parts=A,B
+
+  [A] fold BenignTraffic.pcap.csv: train 122,302 (6,692 benign), test 37,601 (3,308 benign)
+      ssl pretrain 3,999 benign windows, 50 ep (750 steps): loss 4.2712 (mask 0.9253, contrast 3.3459) 24s
+      scorers on 3,999 benign ref windows, targets held=2,693: 28s
+      ssl pretrain 3,881 benign windows, 50 ep (750 steps): loss 4.2191 (mask 0.9138, contrast 3.3052) 24s
+      scorers on 3,881 benign ref windows, targets held=2,811: 26s
+      ssl pretrain 5,504 benign windows, 50 ep (1050 steps): loss 4.1042 (mask 0.9016, contrast 3.2026) 34s
+      scorers on 5,504 benign ref windows, targets held=1,188: 36s
+      ssl pretrain 6,692 benign windows, 50 ep (1300 steps): loss 4.0947 (mask 0.8979, contrast 3.1968) 42s
+      scorers on 6,692 benign ref windows, targets test=37,601: 57s
+    BenignTraffic.pcap.csv     xgb[sqrt]              AUC=0.9911 benR@.99=0.7636 benR=0.3570 attR=0.9991
+    BenignTraffic.pcap.csv     vote[sqrt]             AUC=0.9950 benR@.99=0.8386 benR=0.8244 attR=0.9928
+    BenignTraffic.pcap.csv     xgb[bal]               AUC=0.9911 benR@.99=0.7724 benR=0.3857 attR=0.9988
+    BenignTraffic.pcap.csv     vote[bal]              AUC=0.9951 benR@.99=0.8395 benR=0.9008 attR=0.9825
+    BenignTraffic.pcap.csv     iforest                AUC=0.9865 benR@.99=0.7216 benR=0.9069 attR=0.9445
+    BenignTraffic.pcap.csv     knn-agg                AUC=0.9912 benR@.99=0.8168 benR=0.9840 attR=0.9442
+    BenignTraffic.pcap.csv     flow-knn               AUC=0.9838 benR@.99=0.5248 benR=0.8422 attR=0.9668
+    BenignTraffic.pcap.csv     ssl-recon              AUC=0.9817 benR@.99=0.4232 benR=0.8851 attR=0.9588
+    BenignTraffic.pcap.csv     ssl-knn                AUC=0.9753 benR@.99=0.4377 benR=0.9114 attR=0.9367
+    BenignTraffic.pcap.csv     and:vote[sqrt]+iforest AUC=- benR@.99=- benR=0.9323 attR=0.9435
+    BenignTraffic.pcap.csv     or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.7990 attR=0.9938
+    BenignTraffic.pcap.csv     rank:vote[sqrt]+iforest AUC=0.9926 benR@.99=0.8132
+    BenignTraffic.pcap.csv     and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=0.9843 attR=0.9437
+    BenignTraffic.pcap.csv     or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.8241 attR=0.9932
+    BenignTraffic.pcap.csv     rank:vote[sqrt]+knn-agg AUC=0.9936 benR@.99=0.8434
+    BenignTraffic.pcap.csv     and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=0.8510 attR=0.9656
+    BenignTraffic.pcap.csv     or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=0.8156 attR=0.9940
+    BenignTraffic.pcap.csv     rank:vote[sqrt]+flow-knn AUC=0.9913 benR@.99=0.7984
+    BenignTraffic.pcap.csv     and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.8915 attR=0.9574
+    BenignTraffic.pcap.csv     or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.8180 attR=0.9942
+    BenignTraffic.pcap.csv     rank:vote[sqrt]+ssl-recon AUC=0.9910 benR@.99=0.7651
+    BenignTraffic.pcap.csv     and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=0.9344 attR=0.9363
+    BenignTraffic.pcap.csv     or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.8014 attR=0.9932
+    BenignTraffic.pcap.csv     rank:vote[sqrt]+ssl-knn AUC=0.9892 benR@.99=0.7391
+    BenignTraffic.pcap.csv     and:vote[bal]+iforest  AUC=- benR@.99=- benR=0.9435 attR=0.9411
+    BenignTraffic.pcap.csv     or:vote[bal]+iforest   AUC=- benR@.99=- benR=0.8643 attR=0.9859
+    BenignTraffic.pcap.csv     rank:vote[bal]+iforest AUC=0.9929 benR@.99=0.8289
+    BenignTraffic.pcap.csv     and:vote[bal]+knn-agg  AUC=- benR@.99=- benR=0.9852 attR=0.9431
+    BenignTraffic.pcap.csv     or:vote[bal]+knn-agg   AUC=- benR@.99=- benR=0.8996 attR=0.9836
+    BenignTraffic.pcap.csv     rank:vote[bal]+knn-agg AUC=0.9936 benR@.99=0.8437
+    BenignTraffic.pcap.csv     and:vote[bal]+flow-knn AUC=- benR@.99=- benR=0.9027 attR=0.9596
+    BenignTraffic.pcap.csv     or:vote[bal]+flow-knn  AUC=- benR@.99=- benR=0.8404 attR=0.9896
+    BenignTraffic.pcap.csv     rank:vote[bal]+flow-knn AUC=0.9913 benR@.99=0.7996
+    BenignTraffic.pcap.csv     and:vote[bal]+ssl-recon AUC=- benR@.99=- benR=0.9220 attR=0.9528
+    BenignTraffic.pcap.csv     or:vote[bal]+ssl-recon AUC=- benR@.99=- benR=0.8640 attR=0.9885
+    BenignTraffic.pcap.csv     rank:vote[bal]+ssl-recon AUC=0.9910 benR@.99=0.7621
+    BenignTraffic.pcap.csv     and:vote[bal]+ssl-knn  AUC=- benR@.99=- benR=0.9537 attR=0.9348
+    BenignTraffic.pcap.csv     or:vote[bal]+ssl-knn   AUC=- benR@.99=- benR=0.8585 attR=0.9844
+    BenignTraffic.pcap.csv     rank:vote[bal]+ssl-knn AUC=0.9891 benR@.99=0.7388
+  [A] fold BenignTraffic.pcap.csv done in 166s
+
+  [A] fold BenignTraffic1.pcap.csv: train 122,917 (7,307 benign), test 36,986 (2,693 benign)
+      ssl pretrain 3,999 benign windows, 50 ep (750 steps): loss 4.2712 (mask 0.9253, contrast 3.3459) 25s
+      scorers on 3,999 benign ref windows, targets held=3,308: 27s
+      ssl pretrain 4,496 benign windows, 50 ep (850 steps): loss 3.7741 (mask 0.9032, contrast 2.8709) 27s
+      scorers on 4,496 benign ref windows, targets held=2,811: 30s
+      ssl pretrain 6,119 benign windows, 50 ep (1150 steps): loss 3.7446 (mask 0.8943, contrast 2.8503) 37s
+      scorers on 6,119 benign ref windows, targets held=1,188: 39s
+      ssl pretrain 7,307 benign windows, 50 ep (1400 steps): loss 3.7767 (mask 0.8912, contrast 2.8854) 45s
+      scorers on 7,307 benign ref windows, targets test=36,986: 60s
+    BenignTraffic1.pcap.csv    xgb[sqrt]              AUC=0.9999 benR@.99=0.9996 benR=0.9892 attR=0.9968
+    BenignTraffic1.pcap.csv    vote[sqrt]             AUC=0.9994 benR@.99=0.9892 benR=0.9978 attR=0.9743
+    BenignTraffic1.pcap.csv    xgb[bal]               AUC=0.9999 benR@.99=0.9996 benR=0.9937 attR=0.9957
+    BenignTraffic1.pcap.csv    vote[bal]              AUC=0.9993 benR@.99=0.9866 benR=1.0000 attR=0.9674
+    BenignTraffic1.pcap.csv    iforest                AUC=0.9938 benR@.99=0.8908 benR=0.9566 attR=0.9405
+    BenignTraffic1.pcap.csv    knn-agg                AUC=0.9943 benR@.99=0.7906 benR=0.9989 attR=0.9414
+    BenignTraffic1.pcap.csv    flow-knn               AUC=0.9945 benR@.99=0.8897 benR=1.0000 attR=0.9433
+    BenignTraffic1.pcap.csv    ssl-recon              AUC=0.9906 benR@.99=0.7360 benR=0.9981 attR=0.9412
+    BenignTraffic1.pcap.csv    ssl-knn                AUC=0.9809 benR@.99=0.1199 benR=0.9974 attR=0.8697
+    BenignTraffic1.pcap.csv    and:vote[sqrt]+iforest AUC=- benR@.99=- benR=0.9996 attR=0.9390
+    BenignTraffic1.pcap.csv    or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9547 attR=0.9759
+    BenignTraffic1.pcap.csv    rank:vote[sqrt]+iforest AUC=0.9970 benR@.99=0.9224
+    BenignTraffic1.pcap.csv    and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9409
+    BenignTraffic1.pcap.csv    or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9967 attR=0.9747
+    BenignTraffic1.pcap.csv    rank:vote[sqrt]+knn-agg AUC=0.9980 benR@.99=0.9413
+    BenignTraffic1.pcap.csv    and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9424
+    BenignTraffic1.pcap.csv    or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=0.9978 attR=0.9752
+    BenignTraffic1.pcap.csv    rank:vote[sqrt]+flow-knn AUC=0.9984 benR@.99=0.9840
+    BenignTraffic1.pcap.csv    and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9403
+    BenignTraffic1.pcap.csv    or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9959 attR=0.9752
+    BenignTraffic1.pcap.csv    rank:vote[sqrt]+ssl-recon AUC=0.9975 benR@.99=0.9562
+    BenignTraffic1.pcap.csv    and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.8693
+    BenignTraffic1.pcap.csv    or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9952 attR=0.9747
+    BenignTraffic1.pcap.csv    rank:vote[sqrt]+ssl-knn AUC=0.9936 benR@.99=0.7174
+    BenignTraffic1.pcap.csv    and:vote[bal]+iforest  AUC=- benR@.99=- benR=1.0000 attR=0.9385
+    BenignTraffic1.pcap.csv    or:vote[bal]+iforest   AUC=- benR@.99=- benR=0.9566 attR=0.9694
+    BenignTraffic1.pcap.csv    rank:vote[bal]+iforest AUC=0.9970 benR@.99=0.9228
+    BenignTraffic1.pcap.csv    and:vote[bal]+knn-agg  AUC=- benR@.99=- benR=1.0000 attR=0.9405
+    BenignTraffic1.pcap.csv    or:vote[bal]+knn-agg   AUC=- benR@.99=- benR=0.9989 attR=0.9682
+    BenignTraffic1.pcap.csv    rank:vote[bal]+knn-agg AUC=0.9979 benR@.99=0.9354
+    BenignTraffic1.pcap.csv    and:vote[bal]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9409
+    BenignTraffic1.pcap.csv    or:vote[bal]+flow-knn  AUC=- benR@.99=- benR=1.0000 attR=0.9697
+    BenignTraffic1.pcap.csv    rank:vote[bal]+flow-knn AUC=0.9984 benR@.99=0.9844
+    BenignTraffic1.pcap.csv    and:vote[bal]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9391
+    BenignTraffic1.pcap.csv    or:vote[bal]+ssl-recon AUC=- benR@.99=- benR=0.9981 attR=0.9695
+    BenignTraffic1.pcap.csv    rank:vote[bal]+ssl-recon AUC=0.9975 benR@.99=0.9554
+    BenignTraffic1.pcap.csv    and:vote[bal]+ssl-knn  AUC=- benR@.99=- benR=1.0000 attR=0.8687
+    BenignTraffic1.pcap.csv    or:vote[bal]+ssl-knn   AUC=- benR@.99=- benR=0.9974 attR=0.9684
+    BenignTraffic1.pcap.csv    rank:vote[bal]+ssl-knn AUC=0.9933 benR@.99=0.7052
+  [A] fold BenignTraffic1.pcap.csv done in 176s
+
+  [A] fold BenignTraffic2.pcap.csv: train 122,799 (7,189 benign), test 37,104 (2,811 benign)
+      ssl pretrain 3,881 benign windows, 50 ep (750 steps): loss 4.2191 (mask 0.9138, contrast 3.3052) 24s
+      scorers on 3,881 benign ref windows, targets held=3,308: 27s
+      ssl pretrain 4,496 benign windows, 50 ep (850 steps): loss 3.7741 (mask 0.9032, contrast 2.8709) 28s
+      scorers on 4,496 benign ref windows, targets held=2,693: 31s
+      ssl pretrain 6,001 benign windows, 50 ep (1150 steps): loss 3.7060 (mask 0.8908, contrast 2.8152) 37s
+      scorers on 6,001 benign ref windows, targets held=1,188: 40s
+      ssl pretrain 7,189 benign windows, 50 ep (1400 steps): loss 3.7466 (mask 0.8878, contrast 2.8588) 45s
+      scorers on 7,189 benign ref windows, targets test=37,104: 60s
+    BenignTraffic2.pcap.csv    xgb[sqrt]              AUC=0.9999 benR@.99=0.9996 benR=0.9961 attR=0.9967
+    BenignTraffic2.pcap.csv    vote[sqrt]             AUC=0.9994 benR@.99=0.9936 benR=1.0000 attR=0.9745
+    BenignTraffic2.pcap.csv    xgb[bal]               AUC=0.9999 benR@.99=0.9989 benR=0.9961 attR=0.9955
+    BenignTraffic2.pcap.csv    vote[bal]              AUC=0.9993 benR@.99=0.9925 benR=1.0000 attR=0.9671
+    BenignTraffic2.pcap.csv    iforest                AUC=0.9975 benR@.99=0.9459 benR=0.9986 attR=0.9325
+    BenignTraffic2.pcap.csv    knn-agg                AUC=0.9950 benR@.99=0.8339 benR=0.9979 attR=0.9513
+    BenignTraffic2.pcap.csv    flow-knn               AUC=0.9939 benR@.99=0.8776 benR=0.9982 attR=0.9440
+    BenignTraffic2.pcap.csv    ssl-recon              AUC=0.9900 benR@.99=0.6955 benR=0.9972 attR=0.9422
+    BenignTraffic2.pcap.csv    ssl-knn                AUC=0.9815 benR@.99=0.0882 benR=0.9982 attR=0.9336
+    BenignTraffic2.pcap.csv    and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9323
+    BenignTraffic2.pcap.csv    or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9986 attR=0.9747
+    BenignTraffic2.pcap.csv    rank:vote[sqrt]+iforest AUC=0.9990 benR@.99=0.9740
+    BenignTraffic2.pcap.csv    and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9498
+    BenignTraffic2.pcap.csv    or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9979 attR=0.9760
+    BenignTraffic2.pcap.csv    rank:vote[sqrt]+knn-agg AUC=0.9981 benR@.99=0.9513
+    BenignTraffic2.pcap.csv    and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9428
+    BenignTraffic2.pcap.csv    or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=0.9982 attR=0.9757
+    BenignTraffic2.pcap.csv    rank:vote[sqrt]+flow-knn AUC=0.9980 benR@.99=0.9843
+    BenignTraffic2.pcap.csv    and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9410
+    BenignTraffic2.pcap.csv    or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9972 attR=0.9757
+    BenignTraffic2.pcap.csv    rank:vote[sqrt]+ssl-recon AUC=0.9971 benR@.99=0.9424
+    BenignTraffic2.pcap.csv    and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9333
+    BenignTraffic2.pcap.csv    or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9982 attR=0.9748
+    BenignTraffic2.pcap.csv    rank:vote[sqrt]+ssl-knn AUC=0.9932 benR@.99=0.6795
+    BenignTraffic2.pcap.csv    and:vote[bal]+iforest  AUC=- benR@.99=- benR=1.0000 attR=0.9321
+    BenignTraffic2.pcap.csv    or:vote[bal]+iforest   AUC=- benR@.99=- benR=0.9986 attR=0.9676
+    BenignTraffic2.pcap.csv    rank:vote[bal]+iforest AUC=0.9990 benR@.99=0.9737
+    BenignTraffic2.pcap.csv    and:vote[bal]+knn-agg  AUC=- benR@.99=- benR=1.0000 attR=0.9486
+    BenignTraffic2.pcap.csv    or:vote[bal]+knn-agg   AUC=- benR@.99=- benR=0.9979 attR=0.9698
+    BenignTraffic2.pcap.csv    rank:vote[bal]+knn-agg AUC=0.9980 benR@.99=0.9477
+    BenignTraffic2.pcap.csv    and:vote[bal]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9411
+    BenignTraffic2.pcap.csv    or:vote[bal]+flow-knn  AUC=- benR@.99=- benR=0.9982 attR=0.9700
+    BenignTraffic2.pcap.csv    rank:vote[bal]+flow-knn AUC=0.9979 benR@.99=0.9840
+    BenignTraffic2.pcap.csv    and:vote[bal]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9398
+    BenignTraffic2.pcap.csv    or:vote[bal]+ssl-recon AUC=- benR@.99=- benR=0.9972 attR=0.9696
+    BenignTraffic2.pcap.csv    rank:vote[bal]+ssl-recon AUC=0.9971 benR@.99=0.9441
+    BenignTraffic2.pcap.csv    and:vote[bal]+ssl-knn  AUC=- benR@.99=- benR=1.0000 attR=0.9328
+    BenignTraffic2.pcap.csv    or:vote[bal]+ssl-knn   AUC=- benR@.99=- benR=0.9982 attR=0.9679
+    BenignTraffic2.pcap.csv    rank:vote[bal]+ssl-knn AUC=0.9928 benR@.99=0.6688
+  [A] fold BenignTraffic2.pcap.csv done in 176s
+
+  [A] fold BenignTraffic3.pcap.csv: train 124,422 (8,812 benign), test 35,481 (1,188 benign)
+      ssl pretrain 5,504 benign windows, 50 ep (1050 steps): loss 4.1042 (mask 0.9016, contrast 3.2026) 34s
+      scorers on 5,504 benign ref windows, targets held=3,308: 37s
+      ssl pretrain 6,119 benign windows, 50 ep (1150 steps): loss 3.7446 (mask 0.8943, contrast 2.8503) 39s
+      scorers on 6,119 benign ref windows, targets held=2,693: 41s
+      ssl pretrain 6,001 benign windows, 50 ep (1150 steps): loss 3.7060 (mask 0.8908, contrast 2.8152) 37s
+      scorers on 6,001 benign ref windows, targets held=2,811: 40s
+      ssl pretrain 8,812 benign windows, 50 ep (1700 steps): loss 3.7368 (mask 0.8835, contrast 2.8533) 55s
+      scorers on 8,812 benign ref windows, targets test=35,481: 71s
+    BenignTraffic3.pcap.csv    xgb[sqrt]              AUC=1.0000 benR@.99=1.0000 benR=0.9992 attR=0.9965
+    BenignTraffic3.pcap.csv    vote[sqrt]             AUC=0.9996 benR@.99=0.9975 benR=1.0000 attR=0.9738
+    BenignTraffic3.pcap.csv    xgb[bal]               AUC=1.0000 benR@.99=1.0000 benR=0.9992 attR=0.9955
+    BenignTraffic3.pcap.csv    vote[bal]              AUC=0.9995 benR@.99=0.9966 benR=1.0000 attR=0.9669
+    BenignTraffic3.pcap.csv    iforest                AUC=0.9981 benR@.99=0.9630 benR=0.9975 attR=0.9309
+    BenignTraffic3.pcap.csv    knn-agg                AUC=0.9948 benR@.99=0.8140 benR=0.9975 attR=0.9533
+    BenignTraffic3.pcap.csv    flow-knn               AUC=0.9944 benR@.99=0.8931 benR=1.0000 attR=0.9443
+    BenignTraffic3.pcap.csv    ssl-recon              AUC=0.9893 benR@.99=0.6574 benR=0.9992 attR=0.9411
+    BenignTraffic3.pcap.csv    ssl-knn                AUC=0.9811 benR@.99=0.0690 benR=0.9992 attR=0.9343
+    BenignTraffic3.pcap.csv    and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9306
+    BenignTraffic3.pcap.csv    or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.9740
+    BenignTraffic3.pcap.csv    rank:vote[sqrt]+iforest AUC=0.9992 benR@.99=0.9857
+    BenignTraffic3.pcap.csv    and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9514
+    BenignTraffic3.pcap.csv    or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9757
+    BenignTraffic3.pcap.csv    rank:vote[sqrt]+knn-agg AUC=0.9984 benR@.99=0.9630
+    BenignTraffic3.pcap.csv    and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9427
+    BenignTraffic3.pcap.csv    or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9753
+    BenignTraffic3.pcap.csv    rank:vote[sqrt]+flow-knn AUC=0.9986 benR@.99=0.9941
+    BenignTraffic3.pcap.csv    and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9398
+    BenignTraffic3.pcap.csv    or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9992 attR=0.9751
+    BenignTraffic3.pcap.csv    rank:vote[sqrt]+ssl-recon AUC=0.9976 benR@.99=0.9579
+    BenignTraffic3.pcap.csv    and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9336
+    BenignTraffic3.pcap.csv    or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.9744
+    BenignTraffic3.pcap.csv    rank:vote[sqrt]+ssl-knn AUC=0.9942 benR@.99=0.7626
+    BenignTraffic3.pcap.csv    and:vote[bal]+iforest  AUC=- benR@.99=- benR=1.0000 attR=0.9304
+    BenignTraffic3.pcap.csv    or:vote[bal]+iforest   AUC=- benR@.99=- benR=0.9975 attR=0.9674
+    BenignTraffic3.pcap.csv    rank:vote[bal]+iforest AUC=0.9993 benR@.99=0.9865
+    BenignTraffic3.pcap.csv    and:vote[bal]+knn-agg  AUC=- benR@.99=- benR=1.0000 attR=0.9502
+    BenignTraffic3.pcap.csv    or:vote[bal]+knn-agg   AUC=- benR@.99=- benR=0.9975 attR=0.9700
+    BenignTraffic3.pcap.csv    rank:vote[bal]+knn-agg AUC=0.9983 benR@.99=0.9613
+    BenignTraffic3.pcap.csv    and:vote[bal]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9408
+    BenignTraffic3.pcap.csv    or:vote[bal]+flow-knn  AUC=- benR@.99=- benR=1.0000 attR=0.9703
+    BenignTraffic3.pcap.csv    rank:vote[bal]+flow-knn AUC=0.9985 benR@.99=0.9933
+    BenignTraffic3.pcap.csv    and:vote[bal]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9384
+    BenignTraffic3.pcap.csv    or:vote[bal]+ssl-recon AUC=- benR@.99=- benR=0.9992 attR=0.9696
+    BenignTraffic3.pcap.csv    rank:vote[bal]+ssl-recon AUC=0.9976 benR@.99=0.9571
+    BenignTraffic3.pcap.csv    and:vote[bal]+ssl-knn  AUC=- benR@.99=- benR=1.0000 attR=0.9326
+    BenignTraffic3.pcap.csv    or:vote[bal]+ssl-knn   AUC=- benR@.99=- benR=0.9992 attR=0.9687
+    BenignTraffic3.pcap.csv    rank:vote[bal]+ssl-knn AUC=0.9937 benR@.99=0.7247
+  [A] fold BenignTraffic3.pcap.csv done in 208s
+
+  [B] benign ref 8,812 windows in captures [1, 2, 3]; benign test 1,188; categories ['BruteForce', 'DDoS', 'DoS', 'Mirai', 'Recon', 'Spoofing', 'Web']
+      ssl pretrain 5,504 benign windows, 50 ep (1050 steps): loss 4.1042 (mask 0.9016, contrast 3.2026) 34s
+      scorers on 5,504 benign ref windows, targets held=3,308: 37s
+      ssl pretrain 6,119 benign windows, 50 ep (1150 steps): loss 3.7446 (mask 0.8943, contrast 2.8503) 37s
+      scorers on 6,119 benign ref windows, targets held=2,693: 40s
+      ssl pretrain 6,001 benign windows, 50 ep (1150 steps): loss 3.7060 (mask 0.8908, contrast 2.8152) 37s
+      scorers on 6,001 benign ref windows, targets held=2,811: 40s
+      ssl pretrain 8,812 benign windows, 50 ep (1700 steps): loss 3.7368 (mask 0.8835, contrast 2.8533) 55s
+      scorers on 8,812 benign ref windows, targets union=151,091: 117s
+  [B] benign-only scorers 234s
+    no-BruteForce              xgb[sqrt]              AUC=1.0000 benR@.99=1.0000 benR=0.9992 attR=0.9954 heldR=0.6154 heldR@b.99=0.9154
+    no-BruteForce              vote[sqrt]             AUC=0.9996 benR@.99=0.9966 benR=1.0000 attR=0.9714 heldR=0.2923 heldR@b.99=0.6308
+    no-BruteForce              iforest                AUC=0.9980 benR@.99=0.9604 benR=0.9975 attR=0.9282 heldR=0.0462 heldR@b.99=0.5462
+    no-BruteForce              knn-agg                AUC=0.9948 benR@.99=0.8131 benR=0.9975 attR=0.9521 heldR=0.6000 heldR@b.99=0.9154
+    no-BruteForce              flow-knn               AUC=0.9942 benR@.99=0.8914 benR=1.0000 attR=0.9426 heldR=0.5538 heldR@b.99=0.8385
+    no-BruteForce              ssl-recon              AUC=0.9894 benR@.99=0.6566 benR=0.9983 attR=0.9402 heldR=0.6615 heldR@b.99=0.8308
+    no-BruteForce              ssl-knn                AUC=0.9810 benR@.99=0.0699 benR=0.9992 attR=0.9327 heldR=0.4000 heldR@b.99=0.7462
+    no-BruteForce              and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9279 heldR=0.0385 heldR@b.99=-
+    no-BruteForce              or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.9717 heldR=0.3000 heldR@b.99=-
+    no-BruteForce              rank:vote[sqrt]+iforest AUC=0.9992 benR@.99=0.9857 heldR=- heldR@b.99=0.6000
+    no-BruteForce              and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9491 heldR=0.2231 heldR@b.99=-
+    no-BruteForce              or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9744 heldR=0.6692 heldR@b.99=-
+    no-BruteForce              rank:vote[sqrt]+knn-agg AUC=0.9985 benR@.99=0.9680 heldR=- heldR@b.99=0.9231
+    no-BruteForce              and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9401 heldR=0.2692 heldR@b.99=-
+    no-BruteForce              or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9738 heldR=0.5769 heldR@b.99=-
+    no-BruteForce              rank:vote[sqrt]+flow-knn AUC=0.9985 benR@.99=0.9916 heldR=- heldR@b.99=0.8462
+    no-BruteForce              and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9376 heldR=0.2769 heldR@b.99=-
+    no-BruteForce              or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.9740 heldR=0.6769 heldR@b.99=-
+    no-BruteForce              rank:vote[sqrt]+ssl-recon AUC=0.9976 benR@.99=0.9579 heldR=- heldR@b.99=0.8385
+    no-BruteForce              and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9312 heldR=0.1692 heldR@b.99=-
+    no-BruteForce              or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.9728 heldR=0.5231 heldR@b.99=-
+    no-BruteForce              rank:vote[sqrt]+ssl-knn AUC=0.9945 benR@.99=0.7753 heldR=- heldR@b.99=0.8846
+  [B] no-BruteForce done in 10s
+    no-DDoS                    xgb[sqrt]              AUC=1.0000 benR@.99=1.0000 benR=0.9975 attR=0.9988 heldR=1.0000 heldR@b.99=1.0000
+    no-DDoS                    vote[sqrt]             AUC=0.9999 benR@.99=1.0000 benR=1.0000 attR=0.9943 heldR=1.0000 heldR@b.99=1.0000
+    no-DDoS                    iforest                AUC=0.9993 benR@.99=0.9848 benR=0.9975 attR=0.9696 heldR=0.9916 heldR@b.99=0.9994
+    no-DDoS                    knn-agg                AUC=0.9981 benR@.99=0.9949 benR=0.9975 attR=0.9833 heldR=1.0000 heldR@b.99=1.0000
+    no-DDoS                    flow-knn               AUC=0.9979 benR@.99=0.9924 benR=1.0000 attR=0.9798 heldR=1.0000 heldR@b.99=1.0000
+    no-DDoS                    ssl-recon              AUC=0.9961 benR@.99=0.9394 benR=0.9983 attR=0.9787 heldR=0.9998 heldR@b.99=1.0000
+    no-DDoS                    ssl-knn                AUC=0.9932 benR@.99=0.9402 benR=0.9992 attR=0.9712 heldR=0.9933 heldR@b.99=1.0000
+    no-DDoS                    and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9695 heldR=0.9916 heldR@b.99=-
+    no-DDoS                    or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.9944 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    rank:vote[sqrt]+iforest AUC=0.9997 benR@.99=0.9924 heldR=- heldR@b.99=1.0000
+    no-DDoS                    and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9827 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9949 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    rank:vote[sqrt]+knn-agg AUC=0.9994 benR@.99=0.9966 heldR=- heldR@b.99=1.0000
+    no-DDoS                    and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9797 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9945 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    rank:vote[sqrt]+flow-knn AUC=0.9995 benR@.99=0.9983 heldR=- heldR@b.99=1.0000
+    no-DDoS                    and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9784 heldR=0.9998 heldR@b.99=-
+    no-DDoS                    or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.9947 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    rank:vote[sqrt]+ssl-recon AUC=0.9992 benR@.99=0.9924 heldR=- heldR@b.99=1.0000
+    no-DDoS                    and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9711 heldR=0.9933 heldR@b.99=-
+    no-DDoS                    or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.9945 heldR=1.0000 heldR@b.99=-
+    no-DDoS                    rank:vote[sqrt]+ssl-knn AUC=0.9980 benR@.99=0.9983 heldR=- heldR@b.99=1.0000
+  [B] no-DDoS done in 10s
+    no-DoS                     xgb[sqrt]              AUC=1.0000 benR@.99=1.0000 benR=0.9992 attR=0.9980 heldR=1.0000 heldR@b.99=1.0000
+    no-DoS                     vote[sqrt]             AUC=0.9998 benR@.99=1.0000 benR=1.0000 attR=0.9856 heldR=1.0000 heldR@b.99=1.0000
+    no-DoS                     iforest                AUC=0.9988 benR@.99=0.9773 benR=0.9975 attR=0.9549 heldR=0.9905 heldR@b.99=0.9999
+    no-DoS                     knn-agg                AUC=0.9969 benR@.99=0.9318 benR=0.9975 attR=0.9725 heldR=1.0000 heldR@b.99=1.0000
+    no-DoS                     flow-knn               AUC=0.9966 benR@.99=0.9764 benR=1.0000 attR=0.9668 heldR=1.0000 heldR@b.99=1.0000
+    no-DoS                     ssl-recon              AUC=0.9935 benR@.99=0.8577 benR=0.9983 attR=0.9626 heldR=0.9935 heldR@b.99=1.0000
+    no-DoS                     ssl-knn                AUC=0.9887 benR@.99=0.3721 benR=0.9992 attR=0.9300 heldR=0.9345 heldR@b.99=1.0000
+    no-DoS                     and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9547 heldR=0.9905 heldR@b.99=-
+    no-DoS                     or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.9858 heldR=1.0000 heldR@b.99=-
+    no-DoS                     rank:vote[sqrt]+iforest AUC=0.9995 benR@.99=0.9891 heldR=- heldR@b.99=1.0000
+    no-DoS                     and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9714 heldR=1.0000 heldR@b.99=-
+    no-DoS                     or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9867 heldR=1.0000 heldR@b.99=-
+    no-DoS                     rank:vote[sqrt]+knn-agg AUC=0.9991 benR@.99=0.9924 heldR=- heldR@b.99=1.0000
+    no-DoS                     and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9662 heldR=1.0000 heldR@b.99=-
+    no-DoS                     or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9863 heldR=1.0000 heldR@b.99=-
+    no-DoS                     rank:vote[sqrt]+flow-knn AUC=0.9991 benR@.99=0.9949 heldR=- heldR@b.99=1.0000
+    no-DoS                     and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9619 heldR=0.9935 heldR@b.99=-
+    no-DoS                     or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.9863 heldR=1.0000 heldR@b.99=-
+    no-DoS                     rank:vote[sqrt]+ssl-recon AUC=0.9985 benR@.99=0.9790 heldR=- heldR@b.99=1.0000
+    no-DoS                     and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9297 heldR=0.9345 heldR@b.99=-
+    no-DoS                     or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.9860 heldR=1.0000 heldR@b.99=-
+    no-DoS                     rank:vote[sqrt]+ssl-knn AUC=0.9965 benR@.99=0.9301 heldR=- heldR@b.99=1.0000
+  [B] no-DoS done in 10s
+    no-Mirai                   xgb[sqrt]              AUC=1.0000 benR@.99=1.0000 benR=0.9992 attR=0.9979 heldR=1.0000 heldR@b.99=1.0000
+    no-Mirai                   vote[sqrt]             AUC=0.9997 benR@.99=1.0000 benR=1.0000 attR=0.9848 heldR=1.0000 heldR@b.99=1.0000
+    no-Mirai                   iforest                AUC=0.9987 benR@.99=0.9747 benR=0.9975 attR=0.9491 heldR=0.9802 heldR@b.99=0.9994
+    no-Mirai                   knn-agg                AUC=0.9968 benR@.99=0.9141 benR=0.9975 attR=0.9709 heldR=1.0000 heldR@b.99=1.0000
+    no-Mirai                   flow-knn               AUC=0.9964 benR@.99=0.9739 benR=1.0000 attR=0.9649 heldR=1.0000 heldR@b.99=1.0000
+    no-Mirai                   ssl-recon              AUC=0.9933 benR@.99=0.8409 benR=0.9983 attR=0.9633 heldR=1.0000 heldR@b.99=1.0000
+    no-Mirai                   ssl-knn                AUC=0.9881 benR@.99=0.2761 benR=0.9992 attR=0.9483 heldR=0.9706 heldR@b.99=1.0000
+    no-Mirai                   and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9490 heldR=0.9802 heldR@b.99=-
+    no-Mirai                   or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.9850 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   rank:vote[sqrt]+iforest AUC=0.9995 benR@.99=0.9891 heldR=- heldR@b.99=1.0000
+    no-Mirai                   and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9697 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9860 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   rank:vote[sqrt]+knn-agg AUC=0.9990 benR@.99=0.9891 heldR=- heldR@b.99=1.0000
+    no-Mirai                   and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9642 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9855 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   rank:vote[sqrt]+flow-knn AUC=0.9991 benR@.99=0.9949 heldR=- heldR@b.99=1.0000
+    no-Mirai                   and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9625 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.9856 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   rank:vote[sqrt]+ssl-recon AUC=0.9985 benR@.99=0.9773 heldR=- heldR@b.99=1.0000
+    no-Mirai                   and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9480 heldR=0.9706 heldR@b.99=-
+    no-Mirai                   or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.9852 heldR=1.0000 heldR@b.99=-
+    no-Mirai                   rank:vote[sqrt]+ssl-knn AUC=0.9964 benR@.99=0.9099 heldR=- heldR@b.99=1.0000
+  [B] no-Mirai done in 10s
+    no-Recon                   xgb[sqrt]              AUC=0.9945 benR@.99=0.8359 benR=1.0000 attR=0.8910 heldR=0.3745 heldR@b.99=0.7378
+    no-Recon                   vote[sqrt]             AUC=0.9929 benR@.99=0.8367 benR=1.0000 attR=0.8473 heldR=0.1331 heldR@b.99=0.4467
+    no-Recon                   iforest                AUC=0.9947 benR@.99=0.9242 benR=0.9975 attR=0.8246 heldR=0.1649 heldR@b.99=0.4318
+    no-Recon                   knn-agg                AUC=0.9808 benR@.99=0.5850 benR=0.9975 attR=0.8629 heldR=0.2954 heldR@b.99=0.4667
+    no-Recon                   flow-knn               AUC=0.9895 benR@.99=0.6524 benR=1.0000 attR=0.8573 heldR=0.3111 heldR@b.99=0.7872
+    no-Recon                   ssl-recon              AUC=0.9825 benR@.99=0.4874 benR=0.9983 attR=0.8520 heldR=0.2908 heldR@b.99=0.4552
+    no-Recon                   ssl-knn                AUC=0.9359 benR@.99=0.0185 benR=0.9992 attR=0.8461 heldR=0.2976 heldR@b.99=0.3948
+    no-Recon                   and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.8170 heldR=0.1208 heldR@b.99=-
+    no-Recon                   or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.8549 heldR=0.1772 heldR@b.99=-
+    no-Recon                   rank:vote[sqrt]+iforest AUC=0.9958 benR@.99=0.9529 heldR=- heldR@b.99=0.4074
+    no-Recon                   and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.8343 heldR=0.1326 heldR@b.99=-
+    no-Recon                   or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.8759 heldR=0.2960 heldR@b.99=-
+    no-Recon                   rank:vote[sqrt]+knn-agg AUC=0.9912 benR@.99=0.7946 heldR=- heldR@b.99=0.4894
+    no-Recon                   and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.8260 heldR=0.1326 heldR@b.99=-
+    no-Recon                   or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.8786 heldR=0.3116 heldR@b.99=-
+    no-Recon                   rank:vote[sqrt]+flow-knn AUC=0.9946 benR@.99=0.9032 heldR=- heldR@b.99=0.7118
+    no-Recon                   and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.8241 heldR=0.1326 heldR@b.99=-
+    no-Recon                   or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.8751 heldR=0.2914 heldR@b.99=-
+    no-Recon                   rank:vote[sqrt]+ssl-recon AUC=0.9927 benR@.99=0.8603 heldR=- heldR@b.99=0.4954
+    no-Recon                   and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.8173 heldR=0.1326 heldR@b.99=-
+    no-Recon                   or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.8760 heldR=0.2982 heldR@b.99=-
+    no-Recon                   rank:vote[sqrt]+ssl-knn AUC=0.9742 benR@.99=0.2652 heldR=- heldR@b.99=0.4965
+  [B] no-Recon done in 9s
+    no-Spoofing                xgb[sqrt]              AUC=0.9996 benR@.99=0.9975 benR=0.9992 attR=0.9657 heldR=0.7512 heldR@b.99=0.9622
+    no-Spoofing                vote[sqrt]             AUC=0.9973 benR@.99=0.9242 benR=1.0000 attR=0.8720 heldR=0.1715 heldR@b.99=0.5599
+    no-Spoofing                iforest                AUC=0.9957 benR@.99=0.9242 benR=0.9975 attR=0.8438 heldR=0.0802 heldR@b.99=0.4896
+    no-Spoofing                knn-agg                AUC=0.9946 benR@.99=0.8232 benR=0.9975 attR=0.9012 heldR=0.4411 heldR@b.99=0.9307
+    no-Spoofing                flow-knn               AUC=0.9840 benR@.99=0.4116 benR=1.0000 attR=0.8570 heldR=0.0942 heldR@b.99=0.4267
+    no-Spoofing                ssl-recon              AUC=0.9677 benR@.99=0.1380 benR=0.9983 attR=0.8519 heldR=0.0666 heldR@b.99=0.1771
+    no-Spoofing                ssl-knn                AUC=0.9652 benR@.99=0.0008 benR=0.9992 attR=0.8550 heldR=0.1610 heldR@b.99=0.5690
+    no-Spoofing                and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.8384 heldR=0.0397 heldR@b.99=-
+    no-Spoofing                or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.8775 heldR=0.2120 heldR@b.99=-
+    no-Spoofing                rank:vote[sqrt]+iforest AUC=0.9974 benR@.99=0.9495 heldR=- heldR@b.99=0.5887
+    no-Spoofing                and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.8646 heldR=0.1672 heldR@b.99=-
+    no-Spoofing                or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9087 heldR=0.4454 heldR@b.99=-
+    no-Spoofing                rank:vote[sqrt]+knn-agg AUC=0.9982 benR@.99=0.9823 heldR=- heldR@b.99=0.8347
+    no-Spoofing                and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.8522 heldR=0.0666 heldR@b.99=-
+    no-Spoofing                or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.8768 heldR=0.1991 heldR@b.99=-
+    no-Spoofing                rank:vote[sqrt]+flow-knn AUC=0.9938 benR@.99=0.8106 heldR=- heldR@b.99=0.5326
+    no-Spoofing                and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.8466 heldR=0.0343 heldR@b.99=-
+    no-Spoofing                or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.8774 heldR=0.2038 heldR@b.99=-
+    no-Spoofing                rank:vote[sqrt]+ssl-recon AUC=0.9874 benR@.99=0.5985 heldR=- heldR@b.99=0.3827
+    no-Spoofing                and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.8384 heldR=0.0358 heldR@b.99=-
+    no-Spoofing                or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.8886 heldR=0.2967 heldR@b.99=-
+    no-Spoofing                rank:vote[sqrt]+ssl-knn AUC=0.9952 benR@.99=0.9377 heldR=- heldR@b.99=0.7275
+  [B] no-Spoofing done in 9s
+    no-Web                     xgb[sqrt]              AUC=1.0000 benR@.99=1.0000 benR=0.9992 attR=0.9947 heldR=0.7154 heldR@b.99=0.9959
+    no-Web                     vote[sqrt]             AUC=0.9996 benR@.99=0.9966 benR=1.0000 attR=0.9682 heldR=0.1220 heldR@b.99=0.8943
+    no-Web                     iforest                AUC=0.9980 benR@.99=0.9588 benR=0.9975 attR=0.9255 heldR=0.0041 heldR@b.99=0.3008
+    no-Web                     knn-agg                AUC=0.9946 benR@.99=0.8030 benR=0.9975 attR=0.9479 heldR=0.0203 heldR@b.99=0.5244
+    no-Web                     flow-knn               AUC=0.9942 benR@.99=0.8914 benR=1.0000 attR=0.9388 heldR=0.0813 heldR@b.99=0.7033
+    no-Web                     ssl-recon              AUC=0.9894 benR@.99=0.6599 benR=0.9983 attR=0.9361 heldR=0.0650 heldR@b.99=0.3943
+    no-Web                     ssl-knn                AUC=0.9803 benR@.99=0.0682 benR=0.9992 attR=0.9295 heldR=0.0935 heldR@b.99=0.3455
+    no-Web                     and:vote[sqrt]+iforest AUC=- benR@.99=- benR=1.0000 attR=0.9251 heldR=0.0000 heldR@b.99=-
+    no-Web                     or:vote[sqrt]+iforest  AUC=- benR@.99=- benR=0.9975 attR=0.9685 heldR=0.1260 heldR@b.99=-
+    no-Web                     rank:vote[sqrt]+iforest AUC=0.9992 benR@.99=0.9857 heldR=- heldR@b.99=0.5488
+    no-Web                     and:vote[sqrt]+knn-agg AUC=- benR@.99=- benR=1.0000 attR=0.9459 heldR=0.0041 heldR@b.99=-
+    no-Web                     or:vote[sqrt]+knn-agg  AUC=- benR@.99=- benR=0.9975 attR=0.9702 heldR=0.1382 heldR@b.99=-
+    no-Web                     rank:vote[sqrt]+knn-agg AUC=0.9985 benR@.99=0.9705 heldR=- heldR@b.99=0.8049
+    no-Web                     and:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9371 heldR=0.0447 heldR@b.99=-
+    no-Web                     or:vote[sqrt]+flow-knn AUC=- benR@.99=- benR=1.0000 attR=0.9699 heldR=0.1585 heldR@b.99=-
+    no-Web                     rank:vote[sqrt]+flow-knn AUC=0.9986 benR@.99=0.9916 heldR=- heldR@b.99=0.8374
+    no-Web                     and:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=1.0000 attR=0.9345 heldR=0.0244 heldR@b.99=-
+    no-Web                     or:vote[sqrt]+ssl-recon AUC=- benR@.99=- benR=0.9983 attR=0.9698 heldR=0.1626 heldR@b.99=-
+    no-Web                     rank:vote[sqrt]+ssl-recon AUC=0.9977 benR@.99=0.9596 heldR=- heldR@b.99=0.6423
+    no-Web                     and:vote[sqrt]+ssl-knn AUC=- benR@.99=- benR=1.0000 attR=0.9285 heldR=0.0488 heldR@b.99=-
+    no-Web                     or:vote[sqrt]+ssl-knn  AUC=- benR@.99=- benR=0.9992 attR=0.9692 heldR=0.1667 heldR@b.99=-
+    no-Web                     rank:vote[sqrt]+ssl-knn AUC=0.9946 benR@.99=0.7912 heldR=- heldR@b.99=0.6667
+  [B] no-Web done in 10s
+
+anomaly_window.json in ~/ciciot2023/results/anomwin_s42 (1044s total)

@@ -1,0 +1,101 @@
+data=~/datasets/CICIoT2023.parquet meta=None dropped=['IAT', 'Number'] seed=1
+rows 2,000,000: train 1,517,825, test 482,175; numeric 37, categorical []
+preprocessed input dim 37 (37 feature groups)
+SCARF pretraining on 1,517,825 training rows (labels unused)
+  pretrain epoch 1/20  loss 6.4319  (46s)
+  pretrain epoch 2/20  loss 6.4063  (91s)
+  pretrain epoch 3/20  loss 6.3982  (136s)
+  pretrain epoch 4/20  loss 6.3926  (181s)
+  pretrain epoch 5/20  loss 6.3864  (227s)
+  pretrain epoch 6/20  loss 6.3825  (273s)
+  pretrain epoch 7/20  loss 6.3800  (319s)
+  pretrain epoch 8/20  loss 6.3777  (365s)
+  pretrain epoch 9/20  loss 6.3753  (411s)
+  pretrain epoch 10/20  loss 6.3736  (457s)
+  pretrain epoch 11/20  loss 6.3720  (503s)
+  pretrain epoch 12/20  loss 6.3704  (550s)
+  pretrain epoch 13/20  loss 6.3683  (595s)
+  pretrain epoch 14/20  loss 6.3680  (639s)
+  pretrain epoch 15/20  loss 6.3672  (682s)
+  pretrain epoch 16/20  loss 6.3658  (726s)
+  pretrain epoch 17/20  loss 6.3649  (770s)
+  pretrain epoch 18/20  loss 6.3641  (814s)
+  pretrain epoch 19/20  loss 6.3629  (858s)
+  pretrain epoch 20/20  loss 6.3624  (902s)
+
+=== task=binary (2 classes)  labels=1%: 15,178 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.8412  acc=0.9821  benignR=0.6297  attackR=0.9937  3s
+  raw_linear    macroF1=0.8056  acc=0.9797  benignR=0.5223  attackR=0.9948  2s
+  scarf_ft      macroF1=0.8360  acc=0.9825  benignR=0.5855  attackR=0.9956  5s
+  mlp_scratch   macroF1=0.8093  acc=0.9804  benignR=0.5214  attackR=0.9955  5s
+  xgb           macroF1=0.8458  acc=0.9839  benignR=0.5891  attackR=0.9969  0s
+
+=== task=binary (2 classes)  labels=10%: 151,782 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.8176  acc=0.9814  benignR=0.5291  attackR=0.9963  4s
+  raw_linear    macroF1=0.7904  acc=0.9791  benignR=0.4754  attackR=0.9957  2s
+  scarf_ft      macroF1=0.8390  acc=0.9833  benignR=0.5730  attackR=0.9968  48s
+  mlp_scratch   macroF1=0.8375  acc=0.9832  benignR=0.5707  attackR=0.9967  51s
+  xgb           macroF1=0.8547  acc=0.9846  benignR=0.6143  attackR=0.9968  0s
+
+=== task=binary (2 classes)  labels=100%: 1,517,825 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.7684  acc=0.9790  benignR=0.3991  attackR=0.9981  8s
+  raw_linear    macroF1=0.8179  acc=0.9806  benignR=0.5565  attackR=0.9945  3s
+  scarf_ft      macroF1=0.8687  acc=0.9853  benignR=0.6745  attackR=0.9955  52s
+  mlp_scratch   macroF1=0.8611  acc=0.9846  benignR=0.6543  attackR=0.9955  47s
+  xgb           macroF1=0.8603  acc=0.9851  benignR=0.6267  attackR=0.9969  3s
+
+=== task=category (8 classes)  labels=1%: 15,185 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.4672  acc=0.7882  benignR=0.4883  attackR=0.9962  3s
+  raw_linear    macroF1=0.5050  acc=0.8158  benignR=0.6235  attackR=0.9929  2s
+  scarf_ft      macroF1=0.5187  acc=0.8173  benignR=0.6174  attackR=0.9945  5s
+  mlp_scratch   macroF1=0.5140  acc=0.8182  benignR=0.5892  attackR=0.9945  4s
+  xgb           macroF1=0.5621  acc=0.8272  benignR=0.6234  attackR=0.9962  1s
+
+=== task=category (8 classes)  labels=10%: 151,782 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.5292  acc=0.8068  benignR=0.5164  attackR=0.9962  4s
+  raw_linear    macroF1=0.4957  acc=0.8187  benignR=0.5947  attackR=0.9937  2s
+  scarf_ft      macroF1=0.5852  acc=0.8286  benignR=0.6016  attackR=0.9963  44s
+  mlp_scratch   macroF1=0.6007  acc=0.8298  benignR=0.6161  attackR=0.9961  38s
+  xgb           macroF1=0.6196  acc=0.8347  benignR=0.6508  attackR=0.9962  3s
+
+=== task=category (8 classes)  labels=100%: 1,517,825 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.5555  acc=0.8059  benignR=0.5654  attackR=0.9960  8s
+  raw_linear    macroF1=0.4817  acc=0.8177  benignR=0.5919  attackR=0.9940  3s
+  scarf_ft      macroF1=0.5807  acc=0.8369  benignR=0.7048  attackR=0.9948  38s
+  mlp_scratch   macroF1=0.5671  acc=0.8356  benignR=0.6940  attackR=0.9948  38s
+  xgb           macroF1=0.6472  acc=0.8369  benignR=0.6623  attackR=0.9963  16s
+
+=== task=label (34 classes)  labels=1%: 15,249 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.4812  acc=0.7206  benignR=0.5535  attackR=0.9952  4s
+  raw_linear    macroF1=0.4636  acc=0.7232  benignR=0.6254  attackR=0.9925  3s
+  scarf_ft      macroF1=0.4793  acc=0.7286  benignR=0.6060  attackR=0.9947  5s
+  mlp_scratch   macroF1=0.4509  acc=0.7245  benignR=0.5475  attackR=0.9952  4s
+  xgb           macroF1=0.5198  acc=0.7485  benignR=0.6736  attackR=0.9954  4s
+
+=== task=label (34 classes)  labels=10%: 151,788 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.4726  acc=0.6896  benignR=0.5334  attackR=0.9962  4s
+  raw_linear    macroF1=0.4497  acc=0.7307  benignR=0.6252  attackR=0.9929  3s
+  scarf_ft      macroF1=0.5257  acc=0.7491  benignR=0.6345  attackR=0.9956  40s
+  mlp_scratch   macroF1=0.4953  acc=0.7397  benignR=0.6351  attackR=0.9956  38s
+  xgb           macroF1=0.5374  acc=0.7608  benignR=0.6953  attackR=0.9955  10s
+
+=== task=label (34 classes)  labels=100%: 1,517,825 train rows, 482,175 test rows
+  scarf_linear  macroF1=0.5051  acc=0.7181  benignR=0.7468  attackR=0.9921  8s
+  raw_linear    macroF1=0.4551  acc=0.7292  benignR=0.6822  attackR=0.9922  4s
+  scarf_ft      macroF1=0.5298  acc=0.7436  benignR=0.7075  attackR=0.9947  38s
+  mlp_scratch   macroF1=0.5430  acc=0.7557  benignR=0.7201  attackR=0.9944  38s
+  xgb           macroF1=0.5841  acc=0.7637  benignR=0.6998  attackR=0.9957  63s
+
+Summary (macro-F1)
+task      labels  scarf_linear    raw_linear      scarf_ft   mlp_scratch           xgb
+binary        1%        0.8412        0.8056        0.8360        0.8093        0.8458
+binary       10%        0.8176        0.7904        0.8390        0.8375        0.8547
+binary      100%        0.7684        0.8179        0.8687        0.8611        0.8603
+category      1%        0.4672        0.5050        0.5187        0.5140        0.5621
+category     10%        0.5292        0.4957        0.5852        0.6007        0.6196
+category    100%        0.5555        0.4817        0.5807        0.5671        0.6472
+label         1%        0.4812        0.4636        0.4793        0.4509        0.5198
+label        10%        0.4726        0.4497        0.5257        0.4953        0.5374
+label       100%        0.5051        0.4551        0.5298        0.5430        0.5841
+
+scarf.json in ~/ciciot2023/results/scarf_cic_s1

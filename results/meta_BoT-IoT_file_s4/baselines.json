@@ -1,0 +1,320 @@
+{
+  "args": {
+    "data": "~/datasets/BoT-IoT.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "drop": "",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 4,
+    "out": "results/meta_BoT-IoT_file_s4"
+  },
+  "meta_file": "~/datasets/BoT-IoT.meta.json",
+  "numeric_features": [
+    "pkts",
+    "bytes",
+    "dur",
+    "mean",
+    "stddev",
+    "sum",
+    "min",
+    "max",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "srate",
+    "drate"
+  ],
+  "categorical_features": [
+    "flgs",
+    "proto",
+    "state"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "flgs": {
+        "train_levels": 7,
+        "kept": 7,
+        "other_share": 0.0
+      },
+      "proto": {
+        "train_levels": 5,
+        "kept": 5,
+        "other_share": 0.0
+      },
+      "state": {
+        "train_levels": 11,
+        "kept": 11,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "flgs": {
+        "train_levels": 7,
+        "kept": 7,
+        "other_share": 0.0
+      },
+      "proto": {
+        "train_levels": 5,
+        "kept": 5,
+        "other_share": 0.0
+      },
+      "state": {
+        "train_levels": 11,
+        "kept": 11,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "flgs": {
+        "train_levels": 7,
+        "kept": 7,
+        "other_share": 0.0
+      },
+      "proto": {
+        "train_levels": 5,
+        "kept": 5,
+        "other_share": 0.0
+      },
+      "state": {
+        "train_levels": 11,
+        "kept": 11,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "DDoS_HTTP": "block split inside 1 file(s): last 20% of rows in test",
+    "DDoS_TCP": "file holdout: 5/21 files in test",
+    "DDoS_UDP": "file holdout: 4/20 files in test",
+    "DoS_HTTP": "block split inside 1 file(s): last 20% of rows in test",
+    "DoS_TCP": "file holdout: 4/14 files in test",
+    "DoS_UDP": "file holdout: 4/19 files in test",
+    "Normal": "file holdout: 27/43 files in test",
+    "Reconnaissance_OS_Fingerprint": "block split inside 1 file(s): last 20% of rows in test",
+    "Reconnaissance_Service_Scan": "block split inside 2 file(s): last 20% of rows in test",
+    "Theft_Data_Exfiltration": "block split inside 1 file(s): last 20% of rows in test",
+    "Theft_Keylogging": "block split inside 1 file(s): last 20% of rows in test"
+  },
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1560503,
+      "test_rows": 439497,
+      "accuracy": 0.9999635947458116,
+      "macro_f1": 0.9493579856577841,
+      "weighted_f1": 0.9999617517731973,
+      "fit_seconds": 12.4,
+      "top_features": [
+        [
+          "sbytes",
+          0.2096
+        ],
+        [
+          "bytes",
+          0.1363
+        ],
+        [
+          "state",
+          0.1359
+        ],
+        [
+          "proto",
+          0.1009
+        ],
+        [
+          "dur",
+          0.0651
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1560503,
+      "test_rows": 439497,
+      "accuracy": 0.9999567687606514,
+      "macro_f1": 0.9386988677033545,
+      "weighted_f1": 0.9999541195713637,
+      "fit_seconds": 1.0,
+      "top_features": [
+        [
+          "min",
+          0.2756
+        ],
+        [
+          "state",
+          0.2026
+        ],
+        [
+          "bytes",
+          0.1412
+        ],
+        [
+          "srate",
+          0.1228
+        ],
+        [
+          "pkts",
+          0.0686
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 1560503,
+      "test_rows": 439497,
+      "accuracy": 0.8447179389165341,
+      "macro_f1": 0.7579994230024238,
+      "weighted_f1": 0.8447766778451018,
+      "fit_seconds": 20.2,
+      "top_features": [
+        [
+          "dur",
+          0.2199
+        ],
+        [
+          "rate",
+          0.142
+        ],
+        [
+          "srate",
+          0.117
+        ],
+        [
+          "sbytes",
+          0.0834
+        ],
+        [
+          "bytes",
+          0.0633
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 1560503,
+      "test_rows": 439497,
+      "accuracy": 0.8482105679902252,
+      "macro_f1": 0.739229726396938,
+      "weighted_f1": 0.8484757842168881,
+      "fit_seconds": 5.5,
+      "top_features": [
+        [
+          "sbytes",
+          0.2515
+        ],
+        [
+          "dur",
+          0.1284
+        ],
+        [
+          "bytes",
+          0.1261
+        ],
+        [
+          "rate",
+          0.0833
+        ],
+        [
+          "spkts",
+          0.0779
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 11,
+      "train_rows": 1560503,
+      "test_rows": 439497,
+      "accuracy": 0.8399215466772242,
+      "macro_f1": 0.6282669303405981,
+      "weighted_f1": 0.8396014134079756,
+      "fit_seconds": 18.8,
+      "top_features": [
+        [
+          "dur",
+          0.1269
+        ],
+        [
+          "srate",
+          0.1259
+        ],
+        [
+          "state",
+          0.1225
+        ],
+        [
+          "proto",
+          0.111
+        ],
+        [
+          "rate",
+          0.0794
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 11,
+      "train_rows": 1560503,
+      "test_rows": 439497,
+      "accuracy": 0.8440353404005033,
+      "macro_f1": 0.6398438745367567,
+      "weighted_f1": 0.8421692012361982,
+      "fit_seconds": 11.6,
+      "top_features": [
+        [
+          "state",
+          0.2984
+        ],
+        [
+          "proto",
+          0.2744
+        ],
+        [
+          "flgs",
+          0.1103
+        ],
+        [
+          "srate",
+          0.1002
+        ],
+        [
+          "dur",
+          0.0431
+        ]
+      ]
+    }
+  ]
+}

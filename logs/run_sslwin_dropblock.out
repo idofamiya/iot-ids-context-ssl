@@ -1,0 +1,7 @@
+start 16:54:58 mode main seeds 42 1 2 3 4 on cores 14-27 extra: --tasks label --drop-block 1
+seed 42 ok 17:32:44
+seed 1 ok 18:10:03
+seed 2 ok 18:47:35
+seed 3 ok 19:27:02
+seed 4 ok 20:04:43
+ALLDONE

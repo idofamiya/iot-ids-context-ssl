@@ -1,0 +1,14 @@
+waiter start 18:48:13, waiting for seed 2 (pid 54297)
+seed 2 exited 19:05:14; windows in JSON: [10, 100]
+start 19:05:14 mode main seeds 3 4 on cores 14-27 extra: 
+seed 3 ok 20:41:43
+seed 4 ok 22:16:56
+ALLDONE
+start 22:16:56 mode loo seeds 42 1 2 3 4 on cores 14-27 extra: --windows 100 --loo-pretrain fold,trans
+seed 42 ok 00:36:04
+seed 1 ok 02:53:29
+seed 2 ok 05:11:19
+seed 3 ok 07:28:27
+seed 4 ok 09:46:02
+ALLDONE
+CHAIN_DONE 09:46:02

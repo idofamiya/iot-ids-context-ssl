@@ -1,0 +1,374 @@
+{
+  "args": {
+    "data": "~/datasets/UNSW-NB15.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "test_cap": null,
+    "loo_min_rows": 1000,
+    "drop": "ct_state_ttl",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 4,
+    "out": "results/unsw_noCtStateTtl_s4"
+  },
+  "meta_file": "~/datasets/UNSW-NB15.meta.json",
+  "numeric_features": [
+    "dur",
+    "sbytes",
+    "dbytes",
+    "sttl",
+    "dttl",
+    "sloss",
+    "dloss",
+    "Sload",
+    "Dload",
+    "Spkts",
+    "Dpkts",
+    "swin",
+    "dwin",
+    "stcpb",
+    "dtcpb",
+    "smeansz",
+    "dmeansz",
+    "trans_depth",
+    "res_bdy_len",
+    "Sjit",
+    "Djit",
+    "Sintpkt",
+    "Dintpkt",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "is_sm_ips_ports",
+    "ct_flw_http_mthd",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_srv_src",
+    "ct_srv_dst",
+    "ct_dst_ltm",
+    "ct_src_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm"
+  ],
+  "categorical_features": [
+    "proto",
+    "state",
+    "service"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "proto": {
+        "train_levels": 135,
+        "kept": 64,
+        "other_share": 0.0036
+      },
+      "state": {
+        "train_levels": 16,
+        "kept": 16,
+        "other_share": 0.0
+      },
+      "service": {
+        "train_levels": 13,
+        "kept": 13,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "proto": {
+        "train_levels": 135,
+        "kept": 64,
+        "other_share": 0.0036
+      },
+      "state": {
+        "train_levels": 16,
+        "kept": 16,
+        "other_share": 0.0
+      },
+      "service": {
+        "train_levels": 13,
+        "kept": 13,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "proto": {
+        "train_levels": 135,
+        "kept": 64,
+        "other_share": 0.0036
+      },
+      "state": {
+        "train_levels": 16,
+        "kept": 16,
+        "other_share": 0.0
+      },
+      "service": {
+        "train_levels": 13,
+        "kept": 13,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "Analysis": "file holdout: 1/4 files in test (25% of rows)",
+    "Backdoor": "file holdout: 2/4 files in test (48% of rows)",
+    "DoS": "file holdout: 2/4 files in test (35% of rows)",
+    "Exploits": "file holdout: 1/4 files in test (25% of rows)",
+    "Fuzzers": "file holdout: 1/4 files in test (22% of rows)",
+    "Generic": "file holdout: 1/4 files in test (29% of rows)",
+    "Normal": "file holdout: 2/4 files in test (40% of rows)",
+    "Reconnaissance": "file holdout: 2/4 files in test (37% of rows)",
+    "Shellcode": "file holdout: 1/4 files in test (24% of rows)",
+    "Worms": "file holdout: 2/4 files in test (50% of rows)"
+  },
+  "loo_folds": {},
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [
+        "ct_state_ttl"
+      ],
+      "n_classes": 2,
+      "train_rows": 1223848,
+      "test_rows": 776152,
+      "accuracy": 0.9843986744864408,
+      "macro_f1": 0.9567502844218403,
+      "weighted_f1": 0.9848848845304085,
+      "benign_recall": 0.9836448963295856,
+      "attack_recall": 0.9917329093799682,
+      "fit_seconds": 11.0,
+      "top_features": [
+        [
+          "sttl",
+          0.2284
+        ],
+        [
+          "dmeansz",
+          0.1036
+        ],
+        [
+          "Sload",
+          0.0787
+        ],
+        [
+          "Dintpkt",
+          0.0663
+        ],
+        [
+          "Dload",
+          0.0646
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [
+        "ct_state_ttl"
+      ],
+      "n_classes": 2,
+      "train_rows": 1223848,
+      "test_rows": 776152,
+      "accuracy": 0.9832635875447078,
+      "macro_f1": 0.9539152251613338,
+      "weighted_f1": 0.9838368288426973,
+      "benign_recall": 0.9821771852626464,
+      "attack_recall": 0.9938342434506118,
+      "fit_seconds": 2.4,
+      "top_features": [
+        [
+          "sttl",
+          0.9369
+        ],
+        [
+          "ct_dst_sport_ltm",
+          0.0103
+        ],
+        [
+          "ct_srv_dst",
+          0.0087
+        ],
+        [
+          "service",
+          0.0064
+        ],
+        [
+          "proto",
+          0.006
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [
+        "ct_state_ttl"
+      ],
+      "n_classes": 10,
+      "train_rows": 1223848,
+      "test_rows": 776152,
+      "accuracy": 0.9705070656263206,
+      "macro_f1": 0.45868176810108957,
+      "weighted_f1": 0.973665219649211,
+      "benign_recall": 0.9850117289011207,
+      "attack_recall": 0.9894795050805281,
+      "fit_seconds": 12.2,
+      "top_features": [
+        [
+          "sttl",
+          0.1857
+        ],
+        [
+          "sbytes",
+          0.1489
+        ],
+        [
+          "Sload",
+          0.0773
+        ],
+        [
+          "dmeansz",
+          0.0595
+        ],
+        [
+          "Dintpkt",
+          0.0538
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [
+        "ct_state_ttl"
+      ],
+      "n_classes": 10,
+      "train_rows": 1223848,
+      "test_rows": 776152,
+      "accuracy": 0.9712363042290685,
+      "macro_f1": 0.4767253156809195,
+      "weighted_f1": 0.9746106813418465,
+      "benign_recall": 0.9837670871831741,
+      "attack_recall": 0.9876546623349692,
+      "fit_seconds": 14.5,
+      "top_features": [
+        [
+          "sttl",
+          0.418
+        ],
+        [
+          "dttl",
+          0.2061
+        ],
+        [
+          "sbytes",
+          0.1748
+        ],
+        [
+          "synack",
+          0.0292
+        ],
+        [
+          "proto",
+          0.0284
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [
+        "ct_state_ttl"
+      ],
+      "n_classes": 10,
+      "train_rows": 1223848,
+      "test_rows": 776152,
+      "accuracy": 0.9705070656263206,
+      "macro_f1": 0.45868176810108957,
+      "weighted_f1": 0.973665219649211,
+      "benign_recall": 0.9850117289011207,
+      "attack_recall": 0.9894795050805281,
+      "fit_seconds": 12.0,
+      "top_features": [
+        [
+          "sttl",
+          0.1857
+        ],
+        [
+          "sbytes",
+          0.1489
+        ],
+        [
+          "Sload",
+          0.0773
+        ],
+        [
+          "dmeansz",
+          0.0595
+        ],
+        [
+          "Dintpkt",
+          0.0538
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [
+        "ct_state_ttl"
+      ],
+      "n_classes": 10,
+      "train_rows": 1223848,
+      "test_rows": 776152,
+      "accuracy": 0.9712363042290685,
+      "macro_f1": 0.4767253156809195,
+      "weighted_f1": 0.9746106813418465,
+      "benign_recall": 0.9837670871831741,
+      "attack_recall": 0.9876546623349692,
+      "fit_seconds": 14.6,
+      "top_features": [
+        [
+          "sttl",
+          0.418
+        ],
+        [
+          "dttl",
+          0.2061
+        ],
+        [
+          "sbytes",
+          0.1748
+        ],
+        [
+          "synack",
+          0.0292
+        ],
+        [
+          "proto",
+          0.0284
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 8 numeric + 7 categorical features in 15s
+data=~/datasets/IoT-23.parquet  meta=~/datasets/IoT-23.meta.json  split=file  dropped=none
+numeric: ['duration', 'orig_bytes', 'resp_bytes', 'missed_bytes', 'orig_pkts', 'orig_ip_bytes', 'resp_pkts', 'resp_ip_bytes']
+categorical: ['proto', 'service', 'conn_state', 'history', 'local_orig', 'local_resp', 'tunnel_parents']
+File split: 526,075 test rows (26.3%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 6/23 files in test
+  C&C                        file holdout: 2/5 files in test
+  C&C-HeartBeat              file holdout: 2/4 files in test
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  C&C-Torii                  block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 4/6 files in test
+  Okiru                      file holdout: 1/5 files in test
+  PartOfAHorizontalPortScan  file holdout: 2/11 files in test
+  PartOfAHorizontalPortScan-Attack block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 5/5/0.00%, conn_state 12/12/0.00%, history 39/39/0.67%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=binary: 2 classes, train 1,473,925, test 526,075
+  RandomForest acc=0.8791  macroF1=0.4960  weightedF1=0.8495  fit=5s  top=[('proto', 0.1802), ('orig_pkts', 0.1655), ('orig_bytes', 0.1481)]
+  XGBoost      acc=0.8780  macroF1=0.4765  weightedF1=0.8453  fit=1s  top=[('orig_bytes', 0.8487), ('proto', 0.1153), ('conn_state', 0.0233)]
+[category] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 5/5/0.00%, conn_state 12/12/0.00%, history 39/39/0.67%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=category: 6 classes, train 1,473,925, test 526,075
+  RandomForest acc=0.7192  macroF1=0.4378  weightedF1=0.6396  fit=5s  top=[('duration', 0.2505), ('orig_ip_bytes', 0.2192), ('orig_pkts', 0.1852)]
+  XGBoost      acc=0.7199  macroF1=0.4402  weightedF1=0.6413  fit=7s  top=[('orig_bytes', 0.5891), ('proto', 0.1395), ('duration', 0.1169)]
+[label] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%, service 5/5/0.00%, conn_state 12/12/0.00%, history 39/39/0.67%, local_orig 0/0/0.00%, local_resp 0/0/0.00%, tunnel_parents 2/2/0.00%
+
+=== task=label: 11 classes, train 1,473,925, test 526,075
+  RandomForest acc=0.7192  macroF1=0.2920  weightedF1=0.6396  fit=5s  top=[('duration', 0.2505), ('orig_ip_bytes', 0.2189), ('orig_pkts', 0.1848)]
+  XGBoost      acc=0.7199  macroF1=0.2935  weightedF1=0.6415  fit=12s  top=[('orig_bytes', 0.6567), ('proto', 0.1352), ('duration', 0.0871)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.8791   0.4960   0.8495      5
+binary    XGBoost            2    0.8780   0.4765   0.8453      1
+category  RandomForest       6    0.7192   0.4378   0.6396      5
+category  XGBoost            6    0.7199   0.4402   0.6413      7
+label     RandomForest      11    0.7192   0.2920   0.6396      5
+label     XGBoost           11    0.7199   0.2935   0.6415     12
+
+Per-class reports and baselines.json in ~/ciciot2023/results/meta_IoT-23_file_s3

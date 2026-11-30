@@ -1,0 +1,63 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 495,525 of 495,525 rows x 13 numeric + 1 categorical features in 0s
+data=~/datasets/MQTT-IoT-IDS2020_uniflow.parquet  meta=~/datasets/MQTT-IoT-IDS2020_uniflow.meta.json  split=benign-loo  dropped=none
+numeric: ['num_pkts', 'mean_iat', 'std_iat', 'min_iat', 'max_iat', 'mean_pkt_len', 'num_bytes', 'num_psh_flags', 'num_rst_flags', 'num_urg_flags', 'std_pkt_len', 'min_pkt_len', 'max_pkt_len']
+categorical: ['proto']
+File split (cap=0.3): 39,632 test rows (8.0%)
+  MQTT_BruteForce            block split inside 1 file(s): last 20% of rows in test
+  Normal                     file holdout: 2/5 files in test (4% of rows)
+  Scan_A                     block split inside 1 file(s): last 20% of rows in test
+  Scan_sU                    block split inside 1 file(s): last 20% of rows in test
+  Sparta_SSH_BruteForce      block split inside 1 file(s): last 20% of rows in test
+benign-loo: 5 folds; 0 smaller benign capture(s) always in train
+  fold 0: uniflow_mqtt_bruteforce.csv  (4,205 benign rows, 1.1% of benign)
+  fold 1: uniflow_normal.csv  (171,836 benign rows, 45.7% of benign)
+  fold 2: uniflow_scan_A.csv  (11,561 benign rows, 3.1% of benign)
+  fold 3: uniflow_scan_sU.csv  (34,409 benign rows, 9.2% of benign)
+  fold 4: uniflow_sparta.csv  (154,175 benign rows, 41.0% of benign)
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary fold=0: 2 classes, train 467,454, test 28,071
+  RandomForest acc=0.9738  macroF1=0.9491  weightedF1=0.9739  benignR=0.9234  attackR=0.9827  fit=2s  top=[('min_pkt_len', 0.1853), ('num_bytes', 0.1529), ('mean_pkt_len', 0.1034)]
+  XGBoost      acc=0.9810  macroF1=0.9645  weightedF1=0.9815  benignR=0.9957  attackR=0.9785  fit=0s  top=[('num_psh_flags', 0.7764), ('min_pkt_len', 0.219), ('proto', 0.0013)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary fold=1: 2 classes, train 299,823, test 195,702
+  RandomForest acc=0.9967  macroF1=0.9922  weightedF1=0.9967  benignR=1.0000  attackR=0.9728  fit=1s  top=[('min_pkt_len', 0.1801), ('num_bytes', 0.159), ('mean_pkt_len', 0.099)]
+  XGBoost      acc=0.9963  macroF1=0.9912  weightedF1=0.9962  benignR=1.0000  attackR=0.9694  fit=0s  top=[('num_psh_flags', 0.7926), ('min_pkt_len', 0.2023), ('mean_pkt_len', 0.0014)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary fold=2: 2 classes, train 460,098, test 35,427
+  RandomForest acc=0.9815  macroF1=0.9792  weightedF1=0.9816  benignR=1.0000  attackR=0.9725  fit=2s  top=[('min_pkt_len', 0.1855), ('num_bytes', 0.1608), ('mean_pkt_len', 0.1034)]
+  XGBoost      acc=0.9794  macroF1=0.9769  weightedF1=0.9795  benignR=1.0000  attackR=0.9694  fit=0s  top=[('num_psh_flags', 0.7914), ('min_pkt_len', 0.2051), ('mean_pkt_len', 0.0009)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary fold=3: 2 classes, train 437,250, test 58,275
+  RandomForest acc=0.9887  macroF1=0.9883  weightedF1=0.9887  benignR=1.0000  attackR=0.9725  fit=2s  top=[('min_pkt_len', 0.1845), ('num_bytes', 0.1542), ('mean_pkt_len', 0.1084)]
+  XGBoost      acc=0.9875  macroF1=0.9870  weightedF1=0.9874  benignR=1.0000  attackR=0.9694  fit=0s  top=[('num_psh_flags', 0.7456), ('min_pkt_len', 0.2499), ('num_bytes', 0.0013)]
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary fold=4: 2 classes, train 317,484, test 178,041
+  RandomForest acc=0.9964  macroF1=0.9921  weightedF1=0.9964  benignR=0.9999  attackR=0.9736  fit=1s  top=[('min_pkt_len', 0.1809), ('num_bytes', 0.154), ('std_iat', 0.0978)]
+  XGBoost      acc=0.9958  macroF1=0.9909  weightedF1=0.9958  benignR=0.9998  attackR=0.9700  fit=0s  top=[('num_psh_flags', 0.7959), ('min_pkt_len', 0.1985), ('mean_pkt_len', 0.002)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     0       2    0.9738   0.9491   0.9739   0.9234   0.9827      2
+binary    XGBoost          0       2    0.9810   0.9645   0.9815   0.9957   0.9785      0
+binary    RandomForest     1       2    0.9967   0.9922   0.9967   1.0000   0.9728      1
+binary    XGBoost          1       2    0.9963   0.9912   0.9962   1.0000   0.9694      0
+binary    RandomForest     2       2    0.9815   0.9792   0.9816   1.0000   0.9725      2
+binary    XGBoost          2       2    0.9794   0.9769   0.9795   1.0000   0.9694      0
+binary    RandomForest     3       2    0.9887   0.9883   0.9887   1.0000   0.9725      2
+binary    XGBoost          3       2    0.9875   0.9870   0.9874   1.0000   0.9694      0
+binary    RandomForest     4       2    0.9964   0.9921   0.9964   0.9999   0.9736      1
+binary    XGBoost          4       2    0.9958   0.9909   0.9958   0.9998   0.9700      0
+
+benign-loo over folds (mean / min):
+  binary    RandomForest macroF1 0.9802 / 0.9491   benign recall 0.9847 / 0.9234 (worst: uniflow_mqtt_bruteforce.csv)
+  binary    XGBoost      macroF1 0.9821 / 0.9645   benign recall 0.9991 / 0.9957 (worst: uniflow_mqtt_bruteforce.csv)
+
+Per-class reports and baselines.json in ~/ciciot2023/results/loo_MQTT-IoT-IDS2020_uniflow_s1

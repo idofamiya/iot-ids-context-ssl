@@ -1,0 +1,44 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 325,309,946 rows x 12 numeric + 1 categorical features in 15s
+data=~/datasets/shared/IoT-23.parquet  meta=~/datasets/shared/IoT-23.meta.json  split=file  dropped=none
+numeric: ['dur', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'tot_pkts', 'tot_bytes', 'src_mean_pkt_len', 'dst_mean_pkt_len', 'pkt_rate', 'byte_rate', 'dst_pkt_share']
+categorical: ['proto']
+File split (cap=None): 975,660 test rows (48.8%)
+  Attack                     block split inside 3 file(s): last 20% of rows in test
+  Benign                     file holdout: 4/21 files in test (67% of rows)
+  C&C                        file holdout: 1/6 files in test (37% of rows)
+  C&C-HeartBeat              file holdout: 2/4 files in test (35% of rows)
+  C&C-HeartBeat-Attack       block split inside 1 file(s): last 20% of rows in test
+  C&C-PartOfAHorizontalPortScan block split inside 1 file(s): last 20% of rows in test
+  C&C-Torii                  block split inside 1 file(s): last 20% of rows in test
+  DDoS                       file holdout: 3/6 files in test (30% of rows)
+  Okiru                      file holdout: 2/5 files in test (41% of rows)
+  PartOfAHorizontalPortScan  file holdout: 3/10 files in test (50% of rows)
+[binary] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=binary: 2 classes, train 1,024,340, test 975,660
+  RandomForest acc=0.8680  macroF1=0.4649  weightedF1=0.8090  benignR=0.0002  attackR=0.9971  fit=3s  top=[('src_mean_pkt_len', 0.2748), ('src_bytes', 0.1448), ('tot_bytes', 0.1265)]
+  XGBoost      acc=0.8701  macroF1=0.4655  weightedF1=0.8101  benignR=0.0002  attackR=0.9995  fit=1s  top=[('src_mean_pkt_len', 0.7927), ('byte_rate', 0.0991), ('proto', 0.0859)]
+[category] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=category: 6 classes, train 1,024,340, test 975,660
+  RandomForest acc=0.6717  macroF1=0.3698  weightedF1=0.5620  benignR=0.0002  attackR=0.9980  fit=3s  top=[('src_mean_pkt_len', 0.1804), ('pkt_rate', 0.169), ('byte_rate', 0.1674)]
+  XGBoost      acc=0.6814  macroF1=0.3835  weightedF1=0.5675  benignR=0.0002  attackR=0.9991  fit=3s  top=[('src_mean_pkt_len', 0.3532), ('src_bytes', 0.2695), ('pkt_rate', 0.1531)]
+[label] categorical levels (train / kept / share coded 'other'): proto 3/3/0.00%
+
+=== task=label: 10 classes, train 1,024,340, test 975,660
+  RandomForest acc=0.6717  macroF1=0.3558  weightedF1=0.5617  benignR=0.0002  attackR=0.9988  fit=3s  top=[('src_mean_pkt_len', 0.1806), ('pkt_rate', 0.171), ('byte_rate', 0.1655)]
+  XGBoost      acc=0.6814  macroF1=0.3651  weightedF1=0.5676  benignR=0.0002  attackR=0.9990  fit=6s  top=[('src_mean_pkt_len', 0.3664), ('src_bytes', 0.2625), ('pkt_rate', 0.1501)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.8680   0.4649   0.8090   0.0002   0.9971      3
+binary    XGBoost          -       2    0.8701   0.4655   0.8101   0.0002   0.9995      1
+category  RandomForest     -       6    0.6717   0.3698   0.5620   0.0002   0.9980      3
+category  XGBoost          -       6    0.6814   0.3835   0.5675   0.0002   0.9991      3
+label     RandomForest     -      10    0.6717   0.3558   0.5617   0.0002   0.9988      3
+label     XGBoost          -      10    0.6814   0.3651   0.5676   0.0002   0.9990      6
+
+Per-class reports and baselines.json in ~/ciciot2023/results/shared_IoT-23_s4

@@ -1,0 +1,107 @@
+mode=main seed=3 device=cuda (Quadro GP100) ssl=both methods=xgb,linear,ft,scratch weights=none,sqrt fractions=0.01,0.1,1.0
+
+W=10: --drop-block removes 17 block-split labels (74,470 windows): Backdoor_Malware, BrowserHijacking, CommandInjection, DDoS-HTTP_Flood, DDoS-SlowLoris, DNS_Spoofing, DictionaryBruteForce, DoS-HTTP_Flood, MITM-ArpSpoofing, Recon-HostDiscovery, Recon-OSScan, Recon-PingSweep, Recon-PortScan, SqlInjection, Uploading_Attack, VulnerabilityScan, XSS
+
+W=10: 170,000 windows (42,012 test); read+preprocess 15s
+  pretraining on 127,988 training windows (labels unused)
+    pretrain[both] epoch 1/20 loss 4.1024 (mask 0.9167, contrast 3.1857) 14s
+    pretrain[both] epoch 2/20 loss 3.6784 (mask 0.7289, contrast 2.9495) 28s
+    pretrain[both] epoch 3/20 loss 3.6021 (mask 0.7077, contrast 2.8944) 43s
+    pretrain[both] epoch 4/20 loss 3.5637 (mask 0.6967, contrast 2.8670) 59s
+    pretrain[both] epoch 5/20 loss 3.5293 (mask 0.6896, contrast 2.8397) 74s
+    pretrain[both] epoch 6/20 loss 3.4997 (mask 0.6830, contrast 2.8167) 90s
+    pretrain[both] epoch 7/20 loss 3.4803 (mask 0.6780, contrast 2.8024) 106s
+    pretrain[both] epoch 8/20 loss 3.4607 (mask 0.6729, contrast 2.7878) 122s
+    pretrain[both] epoch 9/20 loss 3.4383 (mask 0.6686, contrast 2.7697) 137s
+    pretrain[both] epoch 10/20 loss 3.4222 (mask 0.6643, contrast 2.7579) 153s
+    pretrain[both] epoch 11/20 loss 3.4049 (mask 0.6601, contrast 2.7448) 169s
+    pretrain[both] epoch 12/20 loss 3.3918 (mask 0.6558, contrast 2.7359) 185s
+    pretrain[both] epoch 13/20 loss 3.3804 (mask 0.6516, contrast 2.7287) 200s
+    pretrain[both] epoch 14/20 loss 3.3705 (mask 0.6477, contrast 2.7228) 216s
+    pretrain[both] epoch 15/20 loss 3.3547 (mask 0.6439, contrast 2.7108) 232s
+    pretrain[both] epoch 16/20 loss 3.3463 (mask 0.6417, contrast 2.7046) 248s
+    pretrain[both] epoch 17/20 loss 3.3404 (mask 0.6395, contrast 2.7009) 263s
+    pretrain[both] epoch 18/20 loss 3.3348 (mask 0.6383, contrast 2.6966) 279s
+    pretrain[both] epoch 19/20 loss 3.3362 (mask 0.6379, contrast 2.6983) 295s
+    pretrain[both] epoch 20/20 loss 3.3348 (mask 0.6378, contrast 2.6969) 310s
+  W=10 label (17 classes) labels=1%: 1,280 training windows, 42,012 test
+    xgb     [none] F1=0.8693 benR=0.9973 attR=0.9981 2s
+    xgb     [sqrt] F1=0.8686 benR=0.9970 attR=0.9981 2s
+    linear  [none] F1=0.8436 benR=0.9978 attR=1.0000 3s
+    linear  [sqrt] F1=0.8436 benR=0.9978 attR=0.9999 3s
+    ft      [none] F1=0.8164 benR=0.9998 attR=0.9993 23s
+    ft      [sqrt] F1=0.8138 benR=0.9998 attR=0.9994 23s
+    scratch [none] F1=0.7990 benR=0.9995 attR=0.9980 23s
+    scratch [sqrt] F1=0.7999 benR=0.9998 attR=0.9980 23s
+  W=10 label (17 classes) labels=10%: 12,799 training windows, 42,012 test
+    xgb     [none] F1=0.9032 benR=0.9998 attR=1.0000 4s
+    xgb     [sqrt] F1=0.9039 benR=0.9998 attR=1.0000 4s
+    linear  [none] F1=0.8732 benR=0.9995 attR=1.0000 3s
+    linear  [sqrt] F1=0.8733 benR=0.9995 attR=1.0000 3s
+    ft      [none] F1=0.8931 benR=0.9995 attR=0.9999 23s
+    ft      [sqrt] F1=0.8930 benR=0.9995 attR=0.9999 23s
+    scratch [none] F1=0.8636 benR=0.9998 attR=0.9997 23s
+    scratch [sqrt] F1=0.8632 benR=0.9998 attR=0.9997 23s
+  W=10 label (17 classes) labels=100%: 127,988 training windows, 42,012 test
+    xgb     [none] F1=0.9126 benR=0.9998 attR=1.0000 20s
+    xgb     [sqrt] F1=0.9111 benR=0.9998 attR=1.0000 21s
+    linear  [none] F1=0.8736 benR=0.9995 attR=0.9999 3s
+    linear  [sqrt] F1=0.8744 benR=0.9995 attR=0.9999 3s
+    ft      [none] F1=0.9082 benR=0.9995 attR=1.0000 91s
+    ft      [sqrt] F1=0.9091 benR=0.9998 attR=1.0000 91s
+    scratch [none] F1=0.9031 benR=0.9998 attR=0.9999 91s
+    scratch [sqrt] F1=0.9041 benR=1.0000 attR=1.0000 91s
+
+W=100: --drop-block removes 17 block-split labels (13,379 windows): Backdoor_Malware, BrowserHijacking, CommandInjection, DDoS-HTTP_Flood, DDoS-SlowLoris, DNS_Spoofing, DictionaryBruteForce, DoS-HTTP_Flood, MITM-ArpSpoofing, Recon-HostDiscovery, Recon-OSScan, Recon-PingSweep, Recon-PortScan, SqlInjection, Uploading_Attack, VulnerabilityScan, XSS
+
+W=100: 146,524 windows (36,489 test); read+preprocess 27s
+  pretraining on 110,035 training windows (labels unused)
+    pretrain[both] epoch 1/20 loss 3.6960 (mask 0.8928, contrast 2.8031) 15s
+    pretrain[both] epoch 2/20 loss 3.1535 (mask 0.7099, contrast 2.4437) 29s
+    pretrain[both] epoch 3/20 loss 3.0363 (mask 0.6957, contrast 2.3406) 44s
+    pretrain[both] epoch 4/20 loss 2.9751 (mask 0.6878, contrast 2.2873) 59s
+    pretrain[both] epoch 5/20 loss 2.9327 (mask 0.6816, contrast 2.2511) 73s
+    pretrain[both] epoch 6/20 loss 2.9058 (mask 0.6777, contrast 2.2281) 88s
+    pretrain[both] epoch 7/20 loss 2.8836 (mask 0.6738, contrast 2.2099) 103s
+    pretrain[both] epoch 8/20 loss 2.8626 (mask 0.6707, contrast 2.1919) 117s
+    pretrain[both] epoch 9/20 loss 2.8485 (mask 0.6680, contrast 2.1805) 132s
+    pretrain[both] epoch 10/20 loss 2.8323 (mask 0.6655, contrast 2.1667) 147s
+    pretrain[both] epoch 11/20 loss 2.8150 (mask 0.6631, contrast 2.1520) 161s
+    pretrain[both] epoch 12/20 loss 2.8059 (mask 0.6615, contrast 2.1444) 176s
+    pretrain[both] epoch 13/20 loss 2.7902 (mask 0.6598, contrast 2.1304) 191s
+    pretrain[both] epoch 14/20 loss 2.7821 (mask 0.6585, contrast 2.1236) 205s
+    pretrain[both] epoch 15/20 loss 2.7713 (mask 0.6573, contrast 2.1140) 220s
+    pretrain[both] epoch 16/20 loss 2.7611 (mask 0.6563, contrast 2.1048) 235s
+    pretrain[both] epoch 17/20 loss 2.7537 (mask 0.6556, contrast 2.0981) 249s
+    pretrain[both] epoch 18/20 loss 2.7544 (mask 0.6551, contrast 2.0994) 264s
+    pretrain[both] epoch 19/20 loss 2.7483 (mask 0.6549, contrast 2.0934) 279s
+    pretrain[both] epoch 20/20 loss 2.7512 (mask 0.6548, contrast 2.0964) 293s
+  W=100 label (17 classes) labels=1%: 1,103 training windows, 36,489 test
+    xgb     [none] F1=0.9422 benR=0.9970 attR=0.9983 2s
+    xgb     [sqrt] F1=0.9404 benR=0.9960 attR=0.9986 2s
+    linear  [none] F1=0.9134 benR=0.9993 attR=0.9998 6s
+    linear  [sqrt] F1=0.9127 benR=0.9993 attR=0.9998 3s
+    ft      [none] F1=0.9118 benR=1.0000 attR=0.9998 43s
+    ft      [sqrt] F1=0.9141 benR=1.0000 attR=0.9998 44s
+    scratch [none] F1=0.8782 benR=1.0000 attR=0.9999 44s
+    scratch [sqrt] F1=0.8707 benR=1.0000 attR=0.9998 44s
+  W=100 label (17 classes) labels=10%: 11,004 training windows, 36,489 test
+    xgb     [none] F1=0.9669 benR=0.9993 attR=0.9999 4s
+    xgb     [sqrt] F1=0.9664 benR=0.9993 attR=0.9999 4s
+    linear  [none] F1=0.9281 benR=0.9985 attR=0.9998 3s
+    linear  [sqrt] F1=0.9289 benR=0.9985 attR=0.9998 3s
+    ft      [none] F1=0.9619 benR=1.0000 attR=1.0000 43s
+    ft      [sqrt] F1=0.9603 benR=1.0000 attR=0.9999 44s
+    scratch [none] F1=0.9663 benR=1.0000 attR=0.9999 44s
+    scratch [sqrt] F1=0.9644 benR=1.0000 attR=0.9999 44s
+  W=100 label (17 classes) labels=100%: 110,035 training windows, 36,489 test
+    xgb     [none] F1=0.9718 benR=1.0000 attR=1.0000 16s
+    xgb     [sqrt] F1=0.9712 benR=1.0000 attR=1.0000 16s
+    linear  [none] F1=0.9330 benR=1.0000 attR=1.0000 3s
+    linear  [sqrt] F1=0.9342 benR=1.0000 attR=1.0000 3s
+    ft      [none] F1=0.9745 benR=1.0000 attR=1.0000 171s
+    ft      [sqrt] F1=0.9749 benR=1.0000 attR=1.0000 172s
+    scratch [none] F1=0.9681 benR=1.0000 attR=1.0000 172s
+    scratch [sqrt] F1=0.9681 benR=1.0000 attR=1.0000 172s
+
+ssl_window.json in ~/ciciot2023/results/sslwin_dropblock_s3

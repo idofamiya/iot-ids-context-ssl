@@ -1,0 +1,62 @@
+
+W=1: 297,091 windows (66,573 test), row model: 230,518 train rows, 66,573 test rows; read 14s
+  W=1    binary   window[none] macroF1=0.6771  benignR=0.2544  attackR=0.9948  3s
+  W=1    binary   vote  [none] macroF1=0.6771  benignR=0.2544  attackR=0.9948  1s
+  W=1    binary   row   [none] macroF1=0.6771  benignR=0.2544  attackR=0.9948  1s
+  W=1    binary   window[sqrt] macroF1=0.7505  benignR=0.5238  attackR=0.9755  4s
+  W=1    binary   vote  [sqrt] macroF1=0.7505  benignR=0.5238  attackR=0.9755  2s
+  W=1    binary   row   [sqrt] macroF1=0.7505  benignR=0.5238  attackR=0.9755  2s
+  W=1    category window[none] macroF1=0.7090  benignR=0.3603  attackR=0.9892  DoS->DDoS=0.4114 DDoS->DoS=0.1089  17s
+  W=1    category vote  [none] macroF1=0.7090  benignR=0.3603  attackR=0.9892  DoS->DDoS=0.4114 DDoS->DoS=0.1089  8s
+  W=1    category row   [none] macroF1=0.7090  benignR=0.3603  attackR=0.9892  DoS->DDoS=0.4114 DDoS->DoS=0.1089  8s
+  W=1    category window[sqrt] macroF1=0.7262  benignR=0.4638  attackR=0.9804  DoS->DDoS=0.2138 DDoS->DoS=0.1788  17s
+  W=1    category vote  [sqrt] macroF1=0.7262  benignR=0.4638  attackR=0.9804  DoS->DDoS=0.2138 DDoS->DoS=0.1788  8s
+  W=1    category row   [sqrt] macroF1=0.7262  benignR=0.4638  attackR=0.9804  DoS->DDoS=0.2138 DDoS->DoS=0.1788  8s
+  W=1    label    window[none] macroF1=0.6099  benignR=0.4810  attackR=0.9765  63s
+  W=1    label    vote  [none] macroF1=0.6099  benignR=0.4810  attackR=0.9765  30s
+  W=1    label    row   [none] macroF1=0.6099  benignR=0.4810  attackR=0.9765  30s
+  W=1    label    window[sqrt] macroF1=0.6189  benignR=0.4900  attackR=0.9761  63s
+  W=1    label    vote  [sqrt] macroF1=0.6189  benignR=0.4900  attackR=0.9761  30s
+  W=1    label    row   [sqrt] macroF1=0.6189  benignR=0.4900  attackR=0.9761  30s
+
+W=10: 244,470 windows (56,213 test), row model: 1,882,570 train rows, 562,130 test rows; read 17s
+  W=10   binary   window[none] macroF1=0.7399  benignR=0.3600  attackR=0.9954  3s
+  W=10   binary   vote  [none] macroF1=0.6940  benignR=0.2721  attackR=0.9969  9s
+  W=10   binary   row   [none] macroF1=0.7211  benignR=0.3517  attackR=0.9904  9s
+  W=10   binary   window[sqrt] macroF1=0.7753  benignR=0.4635  attackR=0.9903  3s
+  W=10   binary   vote  [sqrt] macroF1=0.8154  benignR=0.6176  attackR=0.9828  8s
+  W=10   binary   row   [sqrt] macroF1=0.7758  benignR=0.6232  attackR=0.9676  8s
+  W=10   category window[none] macroF1=0.8351  benignR=0.3778  attackR=0.9948  DoS->DDoS=0.1371 DDoS->DoS=0.0565  15s
+  W=10   category vote  [none] macroF1=0.7224  benignR=0.3486  attackR=0.9945  DoS->DDoS=0.3515 DDoS->DoS=0.0436  55s
+  W=10   category row   [none] macroF1=0.6811  benignR=0.3894  attackR=0.9879  DoS->DDoS=0.4042 DDoS->DoS=0.1053  55s
+  W=10   category window[sqrt] macroF1=0.8372  benignR=0.4291  attackR=0.9917  DoS->DDoS=0.0835 DDoS->DoS=0.0739  16s
+  W=10   category vote  [sqrt] macroF1=0.7933  benignR=0.5178  attackR=0.9869  DoS->DDoS=0.2181 DDoS->DoS=0.1474  57s
+  W=10   category row   [sqrt] macroF1=0.7065  benignR=0.5301  attackR=0.9771  DoS->DDoS=0.2350 DDoS->DoS=0.1770  57s
+  W=10   label    window[none] macroF1=0.7321  benignR=0.4119  attackR=0.9930  54s
+  W=10   label    vote  [none] macroF1=0.6673  benignR=0.5937  attackR=0.9843  230s
+  W=10   label    row   [none] macroF1=0.6077  benignR=0.5224  attackR=0.9771  230s
+  W=10   label    window[sqrt] macroF1=0.7398  benignR=0.4272  attackR=0.9925  53s
+  W=10   label    vote  [sqrt] macroF1=0.6868  benignR=0.6176  attackR=0.9831  228s
+  W=10   label    row   [sqrt] macroF1=0.6122  benignR=0.5310  attackR=0.9763  228s
+
+W=100: 159,903 windows (38,690 test), row model: 1,212,130 train rows, 3,869,000 test rows; read 19s
+  W=100  binary   window[none] macroF1=0.7364  benignR=0.3383  attackR=0.9994  2s
+  W=100  binary   vote  [none] macroF1=0.8980  benignR=0.7019  attackR=0.9973  8s
+  W=100  binary   row   [none] macroF1=0.8504  benignR=0.6118  attackR=0.9923  8s
+  W=100  binary   window[sqrt] macroF1=0.7563  benignR=0.3750  attackR=0.9991  2s
+  W=100  binary   vote  [sqrt] macroF1=0.9286  benignR=0.8287  attackR=0.9926  9s
+  W=100  binary   row   [sqrt] macroF1=0.8827  benignR=0.7593  attackR=0.9835  9s
+  W=100  category window[none] macroF1=0.8367  benignR=0.3374  attackR=0.9994  DoS->DDoS=0.0559 DDoS->DoS=0.0204  10s
+  W=100  category vote  [none] macroF1=0.7259  benignR=0.7602  attackR=0.9951  DoS->DDoS=0.3638 DDoS->DoS=0.0255  50s
+  W=100  category row   [none] macroF1=0.6465  benignR=0.6421  attackR=0.9902  DoS->DDoS=0.4616 DDoS->DoS=0.1301  50s
+  W=100  category window[sqrt] macroF1=0.8394  benignR=0.3456  attackR=0.9993  DoS->DDoS=0.0430 DDoS->DoS=0.0240  10s
+  W=100  category vote  [sqrt] macroF1=0.7637  benignR=0.7413  attackR=0.9954  DoS->DDoS=0.2680 DDoS->DoS=0.1659  50s
+  W=100  category row   [sqrt] macroF1=0.6475  benignR=0.6220  attackR=0.9915  DoS->DDoS=0.2859 DDoS->DoS=0.2102  50s
+  W=100  label    window[none] macroF1=0.7632  benignR=0.3684  attackR=0.9992  35s
+  W=100  label    vote  [none] macroF1=0.6544  benignR=0.8170  attackR=0.9927  202s
+  W=100  label    row   [none] macroF1=0.5830  benignR=0.6770  attackR=0.9884  202s
+  W=100  label    window[sqrt] macroF1=0.7576  benignR=0.3516  attackR=0.9993  38s
+  W=100  label    vote  [sqrt] macroF1=0.6710  benignR=0.7725  attackR=0.9956  193s
+  W=100  label    row   [sqrt] macroF1=0.5789  benignR=0.6079  attackR=0.9917  193s
+
+window.json in ~/ciciot2023/results/window_cic_s1

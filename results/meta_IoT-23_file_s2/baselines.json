@@ -1,0 +1,377 @@
+{
+  "args": {
+    "data": "~/datasets/IoT-23.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "drop": "",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 2,
+    "out": "results/meta_IoT-23_file_s2"
+  },
+  "meta_file": "~/datasets/IoT-23.meta.json",
+  "numeric_features": [
+    "duration",
+    "orig_bytes",
+    "resp_bytes",
+    "missed_bytes",
+    "orig_pkts",
+    "orig_ip_bytes",
+    "resp_pkts",
+    "resp_ip_bytes"
+  ],
+  "categorical_features": [
+    "proto",
+    "service",
+    "conn_state",
+    "history",
+    "local_orig",
+    "local_resp",
+    "tunnel_parents"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "proto": {
+        "train_levels": 3,
+        "kept": 3,
+        "other_share": 0.0
+      },
+      "service": {
+        "train_levels": 5,
+        "kept": 5,
+        "other_share": 0.0
+      },
+      "conn_state": {
+        "train_levels": 12,
+        "kept": 12,
+        "other_share": 0.0
+      },
+      "history": {
+        "train_levels": 49,
+        "kept": 49,
+        "other_share": 0.0
+      },
+      "local_orig": {
+        "train_levels": 0,
+        "kept": 0,
+        "other_share": 0.0
+      },
+      "local_resp": {
+        "train_levels": 0,
+        "kept": 0,
+        "other_share": 0.0
+      },
+      "tunnel_parents": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "proto": {
+        "train_levels": 3,
+        "kept": 3,
+        "other_share": 0.0
+      },
+      "service": {
+        "train_levels": 5,
+        "kept": 5,
+        "other_share": 0.0
+      },
+      "conn_state": {
+        "train_levels": 12,
+        "kept": 12,
+        "other_share": 0.0
+      },
+      "history": {
+        "train_levels": 49,
+        "kept": 49,
+        "other_share": 0.0
+      },
+      "local_orig": {
+        "train_levels": 0,
+        "kept": 0,
+        "other_share": 0.0
+      },
+      "local_resp": {
+        "train_levels": 0,
+        "kept": 0,
+        "other_share": 0.0
+      },
+      "tunnel_parents": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "proto": {
+        "train_levels": 3,
+        "kept": 3,
+        "other_share": 0.0
+      },
+      "service": {
+        "train_levels": 5,
+        "kept": 5,
+        "other_share": 0.0
+      },
+      "conn_state": {
+        "train_levels": 12,
+        "kept": 12,
+        "other_share": 0.0
+      },
+      "history": {
+        "train_levels": 49,
+        "kept": 49,
+        "other_share": 0.0
+      },
+      "local_orig": {
+        "train_levels": 0,
+        "kept": 0,
+        "other_share": 0.0
+      },
+      "local_resp": {
+        "train_levels": 0,
+        "kept": 0,
+        "other_share": 0.0
+      },
+      "tunnel_parents": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "Attack": "block split inside 3 file(s): last 20% of rows in test",
+    "Benign": "file holdout: 1/23 files in test",
+    "C&C": "file holdout: 1/7 files in test",
+    "C&C-FileDownload": "block split inside 1 file(s): last 20% of rows in test",
+    "C&C-HeartBeat": "file holdout: 2/4 files in test",
+    "C&C-HeartBeat-Attack": "block split inside 1 file(s): last 20% of rows in test",
+    "C&C-PartOfAHorizontalPortScan": "block split inside 1 file(s): last 20% of rows in test",
+    "DDoS": "file holdout: 1/6 files in test",
+    "Okiru": "file holdout: 1/5 files in test",
+    "PartOfAHorizontalPortScan": "file holdout: 3/11 files in test",
+    "PartOfAHorizontalPortScan-Attack": "block split inside 1 file(s): last 20% of rows in test"
+  },
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1019698,
+      "test_rows": 980302,
+      "accuracy": 0.8705154125973424,
+      "macro_f1": 0.4654350300667165,
+      "weighted_f1": 0.8108220744547721,
+      "fit_seconds": 3.3,
+      "top_features": [
+        [
+          "orig_ip_bytes",
+          0.6298
+        ],
+        [
+          "orig_pkts",
+          0.1522
+        ],
+        [
+          "duration",
+          0.1233
+        ],
+        [
+          "history",
+          0.0394
+        ],
+        [
+          "proto",
+          0.0287
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 1019698,
+      "test_rows": 980302,
+      "accuracy": 0.8704552270626806,
+      "macro_f1": 0.46540997049550914,
+      "weighted_f1": 0.8107901348450517,
+      "fit_seconds": 0.9,
+      "top_features": [
+        [
+          "orig_ip_bytes",
+          0.7587
+        ],
+        [
+          "orig_pkts",
+          0.0925
+        ],
+        [
+          "orig_bytes",
+          0.062
+        ],
+        [
+          "history",
+          0.039
+        ],
+        [
+          "duration",
+          0.0286
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 6,
+      "train_rows": 1019698,
+      "test_rows": 980302,
+      "accuracy": 0.6996017553774245,
+      "macro_f1": 0.2890419866906541,
+      "weighted_f1": 0.5763938769596972,
+      "fit_seconds": 3.4,
+      "top_features": [
+        [
+          "orig_ip_bytes",
+          0.3409
+        ],
+        [
+          "orig_pkts",
+          0.1678
+        ],
+        [
+          "duration",
+          0.1497
+        ],
+        [
+          "conn_state",
+          0.1445
+        ],
+        [
+          "history",
+          0.1181
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 6,
+      "train_rows": 1019698,
+      "test_rows": 980302,
+      "accuracy": 0.6995497305932253,
+      "macro_f1": 0.2800967914970454,
+      "weighted_f1": 0.5763689296040104,
+      "fit_seconds": 5.0,
+      "top_features": [
+        [
+          "conn_state",
+          0.4128
+        ],
+        [
+          "orig_ip_bytes",
+          0.2692
+        ],
+        [
+          "history",
+          0.1578
+        ],
+        [
+          "orig_pkts",
+          0.0837
+        ],
+        [
+          "duration",
+          0.0404
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 11,
+      "train_rows": 1019698,
+      "test_rows": 980302,
+      "accuracy": 0.6996017553774245,
+      "macro_f1": 0.30260456770367933,
+      "weighted_f1": 0.5763928678939306,
+      "fit_seconds": 3.8,
+      "top_features": [
+        [
+          "orig_ip_bytes",
+          0.3464
+        ],
+        [
+          "orig_pkts",
+          0.1718
+        ],
+        [
+          "duration",
+          0.1485
+        ],
+        [
+          "conn_state",
+          0.1361
+        ],
+        [
+          "history",
+          0.1194
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "dropped": [],
+      "n_classes": 11,
+      "train_rows": 1019698,
+      "test_rows": 980302,
+      "accuracy": 0.6995476904056097,
+      "macro_f1": 0.18673103722519072,
+      "weighted_f1": 0.5763679404703708,
+      "fit_seconds": 8.8,
+      "top_features": [
+        [
+          "conn_state",
+          0.3221
+        ],
+        [
+          "orig_ip_bytes",
+          0.2769
+        ],
+        [
+          "history",
+          0.2345
+        ],
+        [
+          "orig_pkts",
+          0.0777
+        ],
+        [
+          "orig_bytes",
+          0.0362
+        ]
+      ]
+    }
+  ]
+}

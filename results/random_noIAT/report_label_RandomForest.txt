@@ -1,0 +1,40 @@
+                         precision    recall  f1-score   support
+
+       Backdoor_Malware     1.0000    0.0357    0.0690        28
+                 Benign     0.7766    0.9080    0.8372      9410
+       BrowserHijacking     0.8750    0.1458    0.2500        48
+       CommandInjection     0.8333    0.2000    0.3226        50
+ DDoS-ACK_Fragmentation     0.9950    0.9852    0.9901      2426
+        DDoS-HTTP_Flood     0.8621    0.7261    0.7883       241
+        DDoS-ICMP_Flood     0.9987    0.9993    0.9990     61598
+DDoS-ICMP_Fragmentation     0.9880    0.9845    0.9862      3861
+      DDoS-PSHACK_FLOOD     0.9993    0.9992    0.9992     35005
+       DDoS-RSTFINFLOOD     0.9997    0.9992    0.9994     34544
+         DDoS-SYN_Flood     0.4724    0.4441    0.4578     34752
+         DDoS-SlowLoris     0.7178    0.8607    0.7828       201
+DDoS-SynonymousIP_Flood     0.4621    0.5591    0.5060     30881
+         DDoS-TCP_Flood     0.6935    0.7537    0.7223     38478
+         DDoS-UDP_Flood     0.7539    0.8493    0.7987     46302
+ DDoS-UDP_Fragmentation     0.9926    0.9889    0.9907      2436
+           DNS_Spoofing     0.7314    0.5873    0.6515      1507
+   DictionaryBruteForce     0.7027    0.2261    0.3421       115
+         DoS-HTTP_Flood     0.8740    0.9216    0.8972       587
+          DoS-SYN_Flood     0.4175    0.3108    0.3563     17363
+          DoS-TCP_Flood     0.5134    0.4385    0.4730     22791
+          DoS-UDP_Flood     0.6566    0.5098    0.5740     26179
+       MITM-ArpSpoofing     0.7747    0.7305    0.7520      2627
+     Mirai-greeth_flood     0.9963    0.9942    0.9953      8461
+      Mirai-greip_flood     0.9943    0.9958    0.9951      6482
+         Mirai-udpplain     0.9955    0.9976    0.9966      7606
+    Recon-HostDiscovery     0.6637    0.5792    0.6186      1155
+           Recon-OSScan     0.3827    0.1485    0.2140       835
+        Recon-PingSweep     0.0000    0.0000    0.0000        22
+         Recon-PortScan     0.4710    0.1983    0.2791       696
+           SqlInjection     0.0000    0.0000    0.0000        48
+       Uploading_Attack     0.0000    0.0000    0.0000        10
+      VulnerabilityScan     0.5992    0.6377    0.6178      3221
+                    XSS     0.0000    0.0000    0.0000        34
+
+               accuracy                         0.7678    400000
+              macro avg     0.6821    0.5798    0.5959    400000
+           weighted avg     0.7635    0.7678    0.7632    400000

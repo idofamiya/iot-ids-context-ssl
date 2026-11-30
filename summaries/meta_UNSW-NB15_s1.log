@@ -1,0 +1,44 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 2,540,047 rows x 38 numeric + 3 categorical features in 1s
+data=~/datasets/UNSW-NB15.parquet  meta=~/datasets/UNSW-NB15.meta.json  split=file  dropped=none
+numeric: ['dur', 'sbytes', 'dbytes', 'sttl', 'dttl', 'sloss', 'dloss', 'Sload', 'Dload', 'Spkts', 'Dpkts', 'swin', 'dwin', 'stcpb', 'dtcpb', 'smeansz', 'dmeansz', 'trans_depth', 'res_bdy_len', 'Sjit', 'Djit', 'Sintpkt', 'Dintpkt', 'tcprtt', 'synack', 'ackdat', 'is_sm_ips_ports', 'ct_state_ttl', 'ct_flw_http_mthd', 'is_ftp_login', 'ct_ftp_cmd', 'ct_srv_src', 'ct_srv_dst', 'ct_dst_ltm', 'ct_src_ltm', 'ct_src_dport_ltm', 'ct_dst_sport_ltm', 'ct_dst_src_ltm']
+categorical: ['proto', 'state', 'service']
+File split: 915,491 test rows (45.8%)
+  Analysis                   file holdout: 2/4 files in test
+  Backdoor                   file holdout: 1/4 files in test
+  DoS                        file holdout: 1/4 files in test
+  Exploits                   file holdout: 1/4 files in test
+  Fuzzers                    file holdout: 2/4 files in test
+  Generic                    file holdout: 3/4 files in test
+  Normal                     file holdout: 2/4 files in test
+  Reconnaissance             file holdout: 1/4 files in test
+  Shellcode                  file holdout: 1/4 files in test
+  Worms                      file holdout: 1/4 files in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 134/64/0.36%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=binary: 2 classes, train 1,084,509, test 915,491
+  RandomForest acc=0.9926  macroF1=0.9819  weightedF1=0.9926  fit=11s  top=[('sttl', 0.2266), ('ct_state_ttl', 0.1748), ('sbytes', 0.1566)]
+  XGBoost      acc=0.9913  macroF1=0.9790  weightedF1=0.9914  fit=2s  top=[('ct_state_ttl', 0.84), ('sttl', 0.0777), ('is_sm_ips_ports', 0.0165)]
+[category] categorical levels (train / kept / share coded 'other'): proto 134/64/0.36%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=category: 10 classes, train 1,084,509, test 915,491
+  RandomForest acc=0.9754  macroF1=0.4244  weightedF1=0.9760  fit=11s  top=[('sbytes', 0.1696), ('sttl', 0.1636), ('ct_state_ttl', 0.1211)]
+  XGBoost      acc=0.9745  macroF1=0.4509  weightedF1=0.9748  fit=13s  top=[('ct_state_ttl', 0.477), ('is_sm_ips_ports', 0.1735), ('dttl', 0.0803)]
+[label] categorical levels (train / kept / share coded 'other'): proto 134/64/0.36%, state 15/15/0.00%, service 13/13/0.00%
+
+=== task=label: 10 classes, train 1,084,509, test 915,491
+  RandomForest acc=0.9754  macroF1=0.4244  weightedF1=0.9760  fit=11s  top=[('sbytes', 0.1696), ('sttl', 0.1636), ('ct_state_ttl', 0.1211)]
+  XGBoost      acc=0.9745  macroF1=0.4509  weightedF1=0.9748  fit=14s  top=[('ct_state_ttl', 0.477), ('is_sm_ips_ports', 0.1735), ('dttl', 0.0803)]
+
+Summary
+task      model        classes  accuracy  macroF1 weightF1  fit_s
+binary    RandomForest       2    0.9926   0.9819   0.9926     11
+binary    XGBoost            2    0.9913   0.9790   0.9914      2
+category  RandomForest      10    0.9754   0.4244   0.9760     11
+category  XGBoost           10    0.9745   0.4509   0.9748     13
+label     RandomForest      10    0.9754   0.4244   0.9760     11
+label     XGBoost           10    0.9745   0.4509   0.9748     14
+
+Per-class reports and baselines.json in ~/ciciot2023/results/meta_UNSW-NB15_file_s1

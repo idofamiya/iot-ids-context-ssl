@@ -1,0 +1,39 @@
+~/miniconda3/envs/iot/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 259,379 of 259,379 rows x 12 numeric + 1 categorical features in 0s
+data=~/datasets/shared/MQTT-IoT-IDS2020_biflow.parquet  meta=~/datasets/shared/MQTT-IoT-IDS2020_biflow.meta.json  split=file  dropped=none
+numeric: ['dur', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'tot_pkts', 'tot_bytes', 'src_mean_pkt_len', 'dst_mean_pkt_len', 'pkt_rate', 'byte_rate', 'dst_pkt_share']
+categorical: ['proto']
+File split (cap=None): 91,400 test rows (35.2%)
+  MQTT_BruteForce            block split inside 1 file(s): last 20% of rows in test
+  Normal                     file holdout: 1/5 files in test (41% of rows)
+  Scan_A                     block split inside 1 file(s): last 20% of rows in test
+  Scan_sU                    block split inside 1 file(s): last 20% of rows in test
+  Sparta_SSH_BruteForce      block split inside 1 file(s): last 20% of rows in test
+[binary] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=binary: 2 classes, train 167,979, test 91,400
+  RandomForest acc=0.9950  macroF1=0.9903  weightedF1=0.9949  benignR=0.9999  attackR=0.9679  fit=1s  top=[('byte_rate', 0.1872), ('src_mean_pkt_len', 0.1746), ('pkt_rate', 0.1322)]
+  XGBoost      acc=0.9949  macroF1=0.9902  weightedF1=0.9949  benignR=0.9999  attackR=0.9675  fit=0s  top=[('byte_rate', 0.9033), ('src_pkts', 0.0801), ('dst_mean_pkt_len', 0.0137)]
+[category] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=category: 3 classes, train 167,979, test 91,400
+  RandomForest acc=0.9950  macroF1=0.9861  weightedF1=0.9949  benignR=0.9999  attackR=0.9679  fit=1s  top=[('src_mean_pkt_len', 0.1586), ('tot_bytes', 0.1413), ('byte_rate', 0.1395)]
+  XGBoost      acc=0.9943  macroF1=0.9842  weightedF1=0.9943  benignR=0.9999  attackR=0.9639  fit=0s  top=[('byte_rate', 0.7335), ('src_bytes', 0.1581), ('src_pkts', 0.0721)]
+[label] categorical levels (train / kept / share coded 'other'): proto 2/2/0.00%
+
+=== task=label: 5 classes, train 167,979, test 91,400
+  RandomForest acc=0.9950  macroF1=0.9836  weightedF1=0.9948  benignR=0.9999  attackR=0.9679  fit=1s  top=[('src_mean_pkt_len', 0.1686), ('tot_bytes', 0.1313), ('byte_rate', 0.1026)]
+  XGBoost      acc=0.9943  macroF1=0.9813  weightedF1=0.9942  benignR=0.9999  attackR=0.9639  fit=1s  top=[('byte_rate', 0.3951), ('src_pkts', 0.1769), ('proto', 0.1186)]
+
+Summary
+task      model         fold classes  accuracy  macroF1 weightF1  benignR  attackR  fit_s
+binary    RandomForest     -       2    0.9950   0.9903   0.9949   0.9999   0.9679      1
+binary    XGBoost          -       2    0.9949   0.9902   0.9949   0.9999   0.9675      0
+category  RandomForest     -       3    0.9950   0.9861   0.9949   0.9999   0.9679      1
+category  XGBoost          -       3    0.9943   0.9842   0.9943   0.9999   0.9639      0
+label     RandomForest     -       5    0.9950   0.9836   0.9948   0.9999   0.9679      1
+label     XGBoost          -       5    0.9943   0.9813   0.9942   0.9999   0.9639      1
+
+Per-class reports and baselines.json in ~/ciciot2023/results/shared_MQTT-IoT-IDS2020_biflow_s42

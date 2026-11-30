@@ -1,0 +1,69 @@
+~/miniconda3/envs/torch/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+seed=3 device=cuda delta=10.0s set_size=128; numeric ['pkts', 'bytes', 'dur', 'mean', 'stddev', 'sum', 'min', 'max', 'spkts', 'dpkts', 'sbytes', 'dbytes', 'rate', 'srate', 'drate']; cats ['flgs', 'proto', 'state']
+sampled 360,536 of 71,370,443 flows
+categorical vocab: {'flgs': ['e', 'e s', 'e g', 'eU', 'e *', 'e d', 'e   t', 'e &'], 'proto': ['udp', 'tcp', 'icmp', 'arp', 'ipv6-icmp', 'igmp', 'rarp'], 'state': ['INT', 'REQ', 'RST', 'FIN', 'URP', 'ACC', 'CON', 'ECO']}
+hand context 86 features (226s); sets (360536, 128, 45) (70s); set size median 128, share full 0.89; total 335s
+train 284,241 / test 76,295 flows; block-split labels ['DDoS_HTTP', 'DoS_HTTP', 'Reconnaissance_OS_Fingerprint', 'Reconnaissance_Service_Scan', 'Theft_Data_Exfiltration', 'Theft_Keylogging']
+    pretrain epoch 1/10 loss 3.7112 (mask 0.8024, contrast 2.9088) 88s
+    pretrain epoch 2/10 loss 2.4442 (mask 0.6542, contrast 1.7900) 177s
+    pretrain epoch 3/10 loss 2.2543 (mask 0.6418, contrast 1.6126) 266s
+    pretrain epoch 4/10 loss 2.1607 (mask 0.6318, contrast 1.5289) 356s
+    pretrain epoch 5/10 loss 2.1040 (mask 0.6247, contrast 1.4793) 446s
+    pretrain epoch 6/10 loss 2.0657 (mask 0.6203, contrast 1.4453) 536s
+    pretrain epoch 7/10 loss 2.0402 (mask 0.6176, contrast 1.4226) 626s
+    pretrain epoch 8/10 loss 2.0218 (mask 0.6160, contrast 1.4058) 716s
+    pretrain epoch 9/10 loss 2.0119 (mask 0.6153, contrast 1.3967) 806s
+    pretrain epoch 10/10 loss 2.0072 (mask 0.6149, contrast 1.3923) 897s
+  pretrain 897s; embedding PCA-32 explains 0.936
+
+  category frac=0.01: 2,842 labelled flows, 5 classes
+    xgb:row            macroF1=0.7360 file-split=0.8021 benignR=0.9659 DoS->DDoS=0.1936 DDoS->DoS=0.1828  0s
+    xgb:row+dst        macroF1=0.9375 file-split=0.9322 benignR=0.9924 DoS->DDoS=0.0405 DDoS->DoS=0.0978  0s
+    xgb:row+all1       macroF1=0.9137 file-split=0.9278 benignR=0.9848 DoS->DDoS=0.0752 DDoS->DoS=0.0724  0s
+    xgb:row+all1+emb   macroF1=0.9270 file-split=0.9219 benignR=0.9886 DoS->DDoS=0.0704 DDoS->DoS=0.0849  1s
+    scratch            macroF1=0.9069 file-split=0.8672 benignR=0.9659 DoS->DDoS=0.0817 DDoS->DoS=0.2721  61s
+    ft                 macroF1=0.8537 file-split=0.7905 benignR=0.9811 DoS->DDoS=0.1616 DDoS->DoS=0.1350  61s
+
+  category frac=0.1: 28,423 labelled flows, 5 classes
+    xgb:row            macroF1=0.7810 file-split=0.8514 benignR=0.9924 DoS->DDoS=0.1990 DDoS->DoS=0.1997  0s
+    xgb:row+dst        macroF1=0.9411 file-split=0.9423 benignR=0.9830 DoS->DDoS=0.0404 DDoS->DoS=0.1028  1s
+    xgb:row+all1       macroF1=0.9513 file-split=0.9357 benignR=0.9962 DoS->DDoS=0.0653 DDoS->DoS=0.0795  1s
+    xgb:row+all1+emb   macroF1=0.9451 file-split=0.9308 benignR=0.9981 DoS->DDoS=0.0670 DDoS->DoS=0.0899  2s
+    scratch            macroF1=0.9176 file-split=0.8767 benignR=0.9924 DoS->DDoS=0.0828 DDoS->DoS=0.2549  67s
+    ft                 macroF1=0.8257 file-split=0.7643 benignR=0.9962 DoS->DDoS=0.1307 DDoS->DoS=0.1698  68s
+
+  category frac=1.0: 284,241 labelled flows, 5 classes
+    xgb:row            macroF1=0.8782 file-split=0.8503 benignR=0.9981 DoS->DDoS=0.2157 DDoS->DoS=0.1849  2s
+    xgb:row+dst        macroF1=0.9572 file-split=0.9490 benignR=0.9943 DoS->DDoS=0.0322 DDoS->DoS=0.1030  3s
+    xgb:row+all1       macroF1=0.9525 file-split=0.9377 benignR=0.9981 DoS->DDoS=0.0645 DDoS->DoS=0.0796  4s
+    xgb:row+all1+emb   macroF1=0.9540 file-split=0.9346 benignR=0.9962 DoS->DDoS=0.0734 DDoS->DoS=0.0863  5s
+    scratch            macroF1=0.9016 file-split=0.8807 benignR=0.9981 DoS->DDoS=0.0812 DDoS->DoS=0.2489  238s
+    ft                 macroF1=0.8654 file-split=0.8247 benignR=1.0000 DoS->DDoS=0.1375 DDoS->DoS=0.1831  237s
+
+  label frac=0.01: 2,852 labelled flows, 11 classes
+    xgb:row            macroF1=0.6984 file-split=0.8517 benignR=0.9621  1s
+    xgb:row+dst        macroF1=0.8183 file-split=0.9773 benignR=0.9451  1s
+    xgb:row+all1       macroF1=0.8226 file-split=0.9755 benignR=0.9678  1s
+    xgb:row+all1+emb   macroF1=0.8219 file-split=0.9754 benignR=0.9924  1s
+    scratch            macroF1=0.7582 file-split=0.8934 benignR=0.9735  61s
+    ft                 macroF1=0.7475 file-split=0.8868 benignR=0.9678  61s
+
+  label frac=0.1: 28,424 labelled flows, 11 classes
+    xgb:row            macroF1=0.7475 file-split=0.8674 benignR=0.9848  1s
+    xgb:row+dst        macroF1=0.8803 file-split=0.9872 benignR=0.9962  2s
+    xgb:row+all1       macroF1=0.8699 file-split=0.9907 benignR=1.0000  2s
+    xgb:row+all1+emb   macroF1=0.8812 file-split=0.9893 benignR=0.9981  3s
+    scratch            macroF1=0.7933 file-split=0.9031 benignR=0.9886  67s
+    ft                 macroF1=0.7716 file-split=0.9121 benignR=0.9962  68s
+
+  label frac=1.0: 284,241 labelled flows, 11 classes
+    xgb:row            macroF1=0.7365 file-split=0.8752 benignR=0.9981  4s
+    xgb:row+dst        macroF1=0.8987 file-split=0.9890 benignR=1.0000  5s
+    xgb:row+all1       macroF1=0.8819 file-split=0.9908 benignR=1.0000  6s
+    xgb:row+all1+emb   macroF1=0.8725 file-split=0.9944 benignR=1.0000  9s
+    scratch            macroF1=0.7521 file-split=0.9123 benignR=0.9981  236s
+    ft                 macroF1=0.7637 file-split=0.9201 benignR=0.9981  237s
+
+dstctx.json in ~/ciciot2023/results/dstctx_s3  (2782s total)

@@ -1,0 +1,70 @@
+34 folders, 309 CSV files, 39 feature columns
+  25/309 files, 2,500,355 rows, 3s
+  50/309 files, 8,670,266 rows, 9s
+  75/309 files, 10,951,693 rows, 12s
+  100/309 files, 17,219,584 rows, 19s
+  125/309 files, 23,304,302 rows, 25s
+  150/309 files, 29,664,576 rows, 31s
+  175/309 files, 34,916,086 rows, 37s
+  200/309 files, 38,508,877 rows, 41s
+  225/309 files, 43,441,766 rows, 46s
+  250/309 files, 44,296,521 rows, 48s
+  275/309 files, 45,150,202 rows, 49s
+  300/309 files, 46,038,833 rows, 50s
+  309/309 files, 46,776,697 rows, 51s
+
+Wrote ~/datasets/CICIoT2023.parquet (0.59 GB, 46,776,697 rows) in 51s
+Manifest: ~/datasets/CICIoT2023.files.csv
+
+Rows per category:
+  DDoS           33,984,450   72.65%
+  DoS             7,845,117   16.77%
+  Mirai           2,634,054    5.63%
+  Benign          1,098,191    2.35%
+  Recon             690,534    1.48%
+  Spoofing          486,458    1.04%
+  Web                24,829    0.05%
+  BruteForce         13,064    0.03%
+
+Rows per label:
+  DDoS-ICMP_Flood            DDoS           7,200,501
+  DDoS-UDP_Flood             DDoS           5,412,231
+  DDoS-TCP_Flood             DDoS           4,497,649
+  DDoS-PSHACK_FLOOD          DDoS           4,094,772
+  DDoS-SYN_Flood             DDoS           4,059,179
+  DDoS-RSTFINFLOOD           DDoS           4,045,279
+  DDoS-SynonymousIP_Flood    DDoS           3,598,133
+  DoS-UDP_Flood              DoS            3,072,990
+  DoS-TCP_Flood              DoS            2,671,430
+  DoS-SYN_Flood              DoS            2,028,836
+  Benign                     Benign         1,098,191
+  Mirai-greeth_flood         Mirai            991,834
+  Mirai-udpplain             Mirai            890,574
+  Mirai-greip_flood          Mirai            751,646
+  DDoS-ICMP_Fragmentation    DDoS             452,490
+  VulnerabilityScan          Recon            373,351
+  MITM-ArpSpoofing           Spoofing         307,560
+  DDoS-UDP_Fragmentation     DDoS             286,925
+  DDoS-ACK_Fragmentation     DDoS             285,075
+  DNS_Spoofing               Spoofing         178,898
+  Recon-HostDiscovery        Recon            134,378
+  Recon-OSScan               Recon             98,259
+  Recon-PortScan             Recon             82,284
+  DoS-HTTP_Flood             DoS               71,861
+  DDoS-HTTP_Flood            DDoS              28,790
+  DDoS-SlowLoris             DDoS              23,426
+  DictionaryBruteForce       BruteForce        13,064
+  BrowserHijacking           Web                5,859
+  CommandInjection           Web                5,409
+  SqlInjection               Web                5,245
+  XSS                        Web                3,846
+  Backdoor_Malware           Web                3,218
+  Recon-PingSweep            Recon              2,262
+  Uploading_Attack           Web                1,252
+
+Skipped 3 malformed row(s) (wrong column count):
+  DoS-UDP_Flood/DoS-UDP_Flood7.pcap.csv: row None, 33 of 39 columns
+  DoS-UDP_Flood/DoS-UDP_Flood8.pcap.csv: row None, 35 of 39 columns
+  DoS-UDP_Flood/DoS-UDP_Flood9.pcap.csv: row None, 4 of 39 columns
+
+Non-finite values (NaN/inf) per column: {'Rate': 1037, 'Std': 702, 'Variance': 702}

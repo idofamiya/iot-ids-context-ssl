@@ -1,0 +1,18 @@
+
+macro_f1
+task      model        file_noIAT_noNumber   check_cic_v3
+binary    RandomForest         0.9390         0.9390
+binary    XGBoost              0.9418         0.9418
+category  RandomForest         0.6617         0.6617
+category  XGBoost              0.6843         0.6843
+label     RandomForest         0.5884         0.5884
+label     XGBoost              0.5914         0.5914
+
+accuracy
+task      model        file_noIAT_noNumber   check_cic_v3
+binary    RandomForest         0.9911         0.9911
+binary    XGBoost              0.9914         0.9914
+category  RandomForest         0.8284         0.8284
+category  XGBoost              0.8560         0.8560
+label     RandomForest         0.7483         0.7483
+label     XGBoost              0.7599         0.7599

@@ -1,0 +1,301 @@
+{
+  "args": {
+    "data": "~/datasets/MQTT-IoT-IDS2020_uniflow.parquet",
+    "meta": "auto",
+    "cat_max_levels": 64,
+    "sample": 2000000,
+    "split": "file",
+    "min_files": 4,
+    "test_cap": 0.3,
+    "loo_min_rows": 1000,
+    "drop": "",
+    "tasks": "binary,category,label",
+    "models": "rf,xgb",
+    "test_size": 0.2,
+    "rf_trees": 100,
+    "xgb_rounds": 100,
+    "jobs": 28,
+    "seed": 4,
+    "out": "results/cap_MQTT-IoT-IDS2020_uniflow_s4"
+  },
+  "meta_file": "~/datasets/MQTT-IoT-IDS2020_uniflow.meta.json",
+  "numeric_features": [
+    "num_pkts",
+    "mean_iat",
+    "std_iat",
+    "min_iat",
+    "max_iat",
+    "mean_pkt_len",
+    "num_bytes",
+    "num_psh_flags",
+    "num_rst_flags",
+    "num_urg_flags",
+    "std_pkt_len",
+    "min_pkt_len",
+    "max_pkt_len"
+  ],
+  "categorical_features": [
+    "proto"
+  ],
+  "categorical_encoding": {
+    "binary": {
+      "proto": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    },
+    "category": {
+      "proto": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    },
+    "label": {
+      "proto": {
+        "train_levels": 2,
+        "kept": 2,
+        "other_share": 0.0
+      }
+    }
+  },
+  "split_plan": {
+    "MQTT_BruteForce": "block split inside 1 file(s): last 20% of rows in test",
+    "Normal": "file holdout: 2/5 files in test (4% of rows)",
+    "Scan_A": "block split inside 1 file(s): last 20% of rows in test",
+    "Scan_sU": "block split inside 1 file(s): last 20% of rows in test",
+    "Sparta_SSH_BruteForce": "block split inside 1 file(s): last 20% of rows in test"
+  },
+  "loo_folds": {},
+  "results": [
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 455893,
+      "test_rows": 39632,
+      "accuracy": 0.9814291481631006,
+      "macro_f1": 0.9806386672282612,
+      "weighted_f1": 0.9814382296124018,
+      "benign_recall": 0.9795763034377775,
+      "attack_recall": 0.9826531467359424,
+      "fit_seconds": 2.3,
+      "top_features": [
+        [
+          "num_bytes",
+          0.1991
+        ],
+        [
+          "min_pkt_len",
+          0.145
+        ],
+        [
+          "max_pkt_len",
+          0.1343
+        ],
+        [
+          "num_psh_flags",
+          0.1221
+        ],
+        [
+          "num_pkts",
+          0.108
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 2,
+      "train_rows": 455893,
+      "test_rows": 39632,
+      "accuracy": 0.983725272507065,
+      "macro_f1": 0.9830622843560246,
+      "weighted_f1": 0.9837471720008947,
+      "benign_recall": 0.9877584675884815,
+      "attack_recall": 0.9810609234894829,
+      "fit_seconds": 0.3,
+      "top_features": [
+        [
+          "num_psh_flags",
+          0.7892
+        ],
+        [
+          "min_pkt_len",
+          0.2064
+        ],
+        [
+          "proto",
+          0.0012
+        ],
+        [
+          "mean_pkt_len",
+          0.0012
+        ],
+        [
+          "num_bytes",
+          0.0008
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 3,
+      "train_rows": 455893,
+      "test_rows": 39632,
+      "accuracy": 0.9814039160274526,
+      "macro_f1": 0.9815951528619227,
+      "weighted_f1": 0.9814288770873396,
+      "benign_recall": 0.9795763034377775,
+      "attack_recall": 0.9826112461241934,
+      "fit_seconds": 2.1,
+      "top_features": [
+        [
+          "num_bytes",
+          0.2185
+        ],
+        [
+          "max_pkt_len",
+          0.1421
+        ],
+        [
+          "num_psh_flags",
+          0.1198
+        ],
+        [
+          "min_pkt_len",
+          0.1144
+        ],
+        [
+          "num_pkts",
+          0.1062
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 3,
+      "train_rows": 455893,
+      "test_rows": 39632,
+      "accuracy": 0.9824636657246669,
+      "macro_f1": 0.9824923499043209,
+      "weighted_f1": 0.9824839639994937,
+      "benign_recall": 0.987314474184955,
+      "attack_recall": 0.9813961283834745,
+      "fit_seconds": 0.8,
+      "top_features": [
+        [
+          "num_psh_flags",
+          0.7101
+        ],
+        [
+          "num_bytes",
+          0.2053
+        ],
+        [
+          "min_pkt_len",
+          0.0816
+        ],
+        [
+          "proto",
+          0.0006
+        ],
+        [
+          "mean_pkt_len",
+          0.0006
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "RandomForest",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 455893,
+      "test_rows": 39632,
+      "accuracy": 0.9814039160274526,
+      "macro_f1": 0.9827356448556204,
+      "weighted_f1": 0.9814315964578314,
+      "benign_recall": 0.9795763034377775,
+      "attack_recall": 0.9826112461241934,
+      "fit_seconds": 2.0,
+      "top_features": [
+        [
+          "num_bytes",
+          0.2051
+        ],
+        [
+          "max_pkt_len",
+          0.1346
+        ],
+        [
+          "min_pkt_len",
+          0.1256
+        ],
+        [
+          "num_psh_flags",
+          0.0841
+        ],
+        [
+          "mean_pkt_len",
+          0.0821
+        ]
+      ]
+    },
+    {
+      "task": "label",
+      "model": "XGBoost",
+      "split": "file",
+      "fold": null,
+      "dropped": [],
+      "n_classes": 5,
+      "train_rows": 455893,
+      "test_rows": 39632,
+      "accuracy": 0.983750504642713,
+      "macro_f1": 0.9848282703441864,
+      "weighted_f1": 0.983721781043833,
+      "benign_recall": 0.987314474184955,
+      "attack_recall": 0.9813961283834745,
+      "fit_seconds": 1.3,
+      "top_features": [
+        [
+          "num_psh_flags",
+          0.4562
+        ],
+        [
+          "max_pkt_len",
+          0.3317
+        ],
+        [
+          "proto",
+          0.0838
+        ],
+        [
+          "min_pkt_len",
+          0.0706
+        ],
+        [
+          "mean_pkt_len",
+          0.0552
+        ]
+      ]
+    }
+  ]
+}

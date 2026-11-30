@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+      Benign     0.9860    1.0000    0.9929     45970
+  BruteForce     1.0000    0.9516    0.9752     11420
+        Scan     1.0000    0.9919    0.9959     12446
+
+    accuracy                         0.9906     69836
+   macro avg     0.9953    0.9812    0.9880     69836
+weighted avg     0.9908    0.9906    0.9906     69836
