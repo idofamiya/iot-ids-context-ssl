@@ -89,6 +89,7 @@ are deterministic for a given seed and thread count.
   title  = {Context, Not Representation: A Controlled Study of Self-Supervised Learning for IoT Intrusion Detection},
   author = {TODO},
   year   = {2026},
+  url    = {https://github.com/idofamiya/iot-ids-context-ssl},
   note   = {TODO: venue / arXiv id}
 }
 ```
