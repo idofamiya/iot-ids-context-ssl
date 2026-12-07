@@ -1,0 +1,127 @@
+# 95% CIs over seeds (Student t, n = number of seeds); paired differences: mean [CI] (seeds > 0 / n)
+
+## Table I: single-flow XGBoost, CICIoT2023, file split, no weighting
+  binary    macro-F1 0.914 [0.865, 0.962]
+  category  macro-F1 0.665 [0.641, 0.690]
+  label     macro-F1 0.589 [0.577, 0.601]
+  LOO benign recall BenignTraffic.pcap.csv     0.627 [0.621, 0.633]
+  LOO benign recall BenignTraffic1.pcap.csv    0.895 [0.891, 0.899]
+  LOO benign recall BenignTraffic2.pcap.csv    0.896 [0.893, 0.900]
+  LOO benign recall BenignTraffic3.pcap.csv    0.926 [0.919, 0.933]
+
+## Table II: single flows, CICIoT2023, sqrt weighting (SCARF ft / scratch: fixed budget; XGBoost: sqrt)
+  binary      1%  ft 0.863 [0.819, 0.906]  scratch 0.850 [0.813, 0.888]  xgb 0.915 [0.877, 0.952]
+                 ft-xgb -0.052 [-0.060, -0.044] (0/5)   ft-scratch +0.012 [+0.004, +0.021] (5/5)
+  binary     10%  ft 0.914 [0.879, 0.949]  scratch 0.910 [0.873, 0.948]  xgb 0.925 [0.896, 0.955]
+                 ft-xgb -0.011 [-0.017, -0.005] (0/5)   ft-scratch +0.004 [+0.001, +0.007] (5/5)
+  binary    100%  ft 0.923 [0.896, 0.951]  scratch 0.922 [0.894, 0.951]  xgb 0.929 [0.903, 0.955]
+                 ft-xgb -0.006 [-0.007, -0.004] (0/5)   ft-scratch +0.001 [-0.000, +0.002] (4/5)
+  category    1%  ft 0.544 [0.529, 0.560]  scratch 0.528 [0.516, 0.540]  xgb 0.608 [0.585, 0.630]
+                 ft-xgb -0.063 [-0.079, -0.048] (0/5)   ft-scratch +0.016 [+0.010, +0.022] (5/5)
+  category   10%  ft 0.605 [0.577, 0.633]  scratch 0.587 [0.555, 0.620]  xgb 0.640 [0.625, 0.656]
+                 ft-xgb -0.035 [-0.051, -0.020] (0/5)   ft-scratch +0.018 [-0.011, +0.046] (5/5)
+  category  100%  ft 0.641 [0.604, 0.679]  scratch 0.638 [0.602, 0.673]  xgb 0.680 [0.645, 0.716]
+                 ft-xgb -0.039 [-0.044, -0.034] (0/5)   ft-scratch +0.004 [-0.001, +0.009] (4/5)
+  label       1%  ft 0.488 [0.478, 0.499]  scratch 0.467 [0.455, 0.480]  xgb 0.515 [0.500, 0.530]
+                 ft-xgb -0.026 [-0.036, -0.017] (0/5)   ft-scratch +0.021 [+0.014, +0.028] (5/5)
+  label      10%  ft 0.542 [0.531, 0.553]  scratch 0.521 [0.512, 0.529]  xgb 0.561 [0.540, 0.583]
+                 ft-xgb -0.019 [-0.030, -0.009] (0/5)   ft-scratch +0.021 [+0.013, +0.030] (5/5)
+  label     100%  ft 0.567 [0.549, 0.585]  scratch 0.551 [0.540, 0.562]  xgb 0.584 [0.563, 0.605]
+                 ft-xgb -0.018 [-0.026, -0.009] (0/5)   ft-scratch +0.016 [+0.001, +0.030] (5/5)
+
+## Table III: BoT-IoT per-flow XGBoost with context, sqrt weighting
+  flow only                    cat 0.880 [0.853, 0.907]  label 0.747 [0.735, 0.760]  DoS->DDoS 0.173 [0.133, 0.212]
+  + slice, 1 s                 cat 0.945 [0.940, 0.949]  label 0.859 [0.847, 0.872]  DoS->DDoS 0.093 [0.066, 0.119]
+  + per host, 1 s              cat 0.953 [0.950, 0.956]  label 0.859 [0.852, 0.865]  DoS->DDoS 0.054 [0.042, 0.065]
+  + slice + host, 1 s          cat 0.953 [0.950, 0.956]  label 0.887 [0.883, 0.890]  DoS->DDoS 0.070 [0.064, 0.076]
+  + slice + host, 10 s         cat 0.936 [0.930, 0.941]  label 0.906 [0.902, 0.910]  DoS->DDoS 0.085 [0.078, 0.091]
+  per host, 10 s, look-ahead   cat 0.968 [0.963, 0.972]  label 0.915 [0.909, 0.920]  DoS->DDoS 0.018 [0.002, 0.034]
+  paired vs flow only (trailing):
+    + slice, 1 s                 ΔDoS->DDoS -0.080 [-0.099, -0.061] (0/5)  Δcat +0.065 [+0.037, +0.093] (5/5)  Δlabel +0.112 [+0.101, +0.123] (5/5)
+    + per host, 1 s              ΔDoS->DDoS -0.119 [-0.150, -0.088] (0/5)  Δcat +0.073 [+0.044, +0.102] (5/5)  Δlabel +0.111 [+0.105, +0.117] (5/5)
+    + slice + host, 1 s          ΔDoS->DDoS -0.103 [-0.143, -0.063] (0/5)  Δcat +0.073 [+0.046, +0.100] (5/5)  Δlabel +0.139 [+0.127, +0.151] (5/5)
+    + slice + host, 10 s         ΔDoS->DDoS -0.088 [-0.124, -0.052] (0/5)  Δcat +0.056 [+0.024, +0.087] (5/5)  Δlabel +0.158 [+0.144, +0.173] (5/5)
+    per host, 10 s, look-ahead   ΔDoS->DDoS -0.155 [-0.198, -0.111] (0/5)  Δcat +0.088 [+0.059, +0.117] (5/5)  Δlabel +0.167 [+0.156, +0.179] (5/5)
+    host1 - all1 DoS->DDoS -0.016 [-0.030, -0.003] (1/5)
+  CICIoT2023 label-pure windows, DoS->DDoS (category):
+    ('row', 1, 'none', 'category')               0.393 [0.350, 0.435]
+    ('row', 1, 'sqrt', 'category')               0.203 [0.156, 0.250]
+    ('row', 10, 'none', 'category')              0.396 [0.340, 0.452]
+    ('row', 10, 'sqrt', 'category')              0.213 [0.157, 0.270]
+    ('row', 100, 'none', 'category')             0.459 [0.398, 0.520]
+    ('row', 100, 'sqrt', 'category')             0.258 [0.187, 0.330]
+    ('vote', 1, 'none', 'category')              0.393 [0.350, 0.435]
+    ('vote', 1, 'sqrt', 'category')              0.203 [0.156, 0.250]
+    ('vote', 10, 'none', 'category')             0.378 [0.288, 0.467]
+    ('vote', 10, 'sqrt', 'category')             0.167 [0.072, 0.263]
+    ('vote', 100, 'none', 'category')            0.397 [0.264, 0.530]
+    ('vote', 100, 'sqrt', 'category')            0.207 [0.070, 0.343]
+    ('window', 1, 'none', 'category')            0.393 [0.350, 0.435]
+    ('window', 1, 'sqrt', 'category')            0.203 [0.156, 0.250]
+    ('window', 10, 'none', 'category')           0.152 [0.100, 0.203]
+    ('window', 10, 'sqrt', 'category')           0.103 [0.059, 0.146]
+    ('window', 100, 'none', 'category')          0.060 [0.018, 0.102]
+    ('window', 100, 'sqrt', 'category')          0.047 [0.012, 0.081]
+
+## Table IV: windows, CICIoT2023, no weighting
+  main category W=10    1%  xgb 0.749 [0.718, 0.780]  ft 0.749 [0.712, 0.787]  scratch 0.693 [0.659, 0.727]  linear 0.747 [0.719, 0.776]
+        ft-xgb +0.001 [-0.022, +0.023] (4/5)  ft-scratch +0.056 [+0.037, +0.075] (5/5)  scratch-xgb -0.055 [-0.079, -0.032] (0/5)
+  main category W=10   10%  xgb 0.839 [0.807, 0.871]  ft 0.827 [0.803, 0.850]  scratch 0.799 [0.783, 0.815]  linear 0.811 [0.780, 0.843]
+        ft-xgb -0.013 [-0.024, -0.001] (0/5)  ft-scratch +0.028 [+0.020, +0.036] (5/5)  scratch-xgb -0.041 [-0.057, -0.024] (0/5)
+  main category W=10  100%  xgb 0.867 [0.836, 0.898]  ft 0.871 [0.847, 0.896]  scratch 0.861 [0.837, 0.885]  linear 0.827 [0.800, 0.853]
+        ft-xgb +0.005 [-0.004, +0.013] (4/5)  ft-scratch +0.010 [+0.008, +0.012] (5/5)  scratch-xgb -0.006 [-0.014, +0.003] (1/5)
+  main category W=100   1%  xgb 0.806 [0.784, 0.829]  ft 0.752 [0.686, 0.817]  scratch 0.716 [0.641, 0.790]  linear 0.745 [0.681, 0.808]
+        ft-xgb -0.054 [-0.110, +0.002] (0/5)  ft-scratch +0.036 [+0.018, +0.054] (5/5)  scratch-xgb -0.090 [-0.154, -0.026] (0/5)
+  main category W=100  10%  xgb 0.859 [0.784, 0.935]  ft 0.850 [0.759, 0.941]  scratch 0.822 [0.724, 0.920]  linear 0.836 [0.758, 0.915]
+        ft-xgb -0.010 [-0.029, +0.010] (2/5)  ft-scratch +0.028 [+0.016, +0.039] (5/5)  scratch-xgb -0.037 [-0.062, -0.013] (0/5)
+  main category W=100 100%  xgb 0.906 [0.837, 0.974]  ft 0.907 [0.837, 0.978]  scratch 0.906 [0.835, 0.977]  linear 0.859 [0.792, 0.925]
+        ft-xgb +0.002 [-0.003, +0.007] (3/5)  ft-scratch +0.001 [-0.004, +0.007] (3/5)  scratch-xgb +0.000 [-0.005, +0.006] (3/5)
+  main label    W=100 100%  xgb 0.782 [0.758, 0.805]  ft 0.821 [0.769, 0.873]  scratch 0.818 [0.775, 0.862]  linear 0.764 [0.727, 0.802]
+        ft-xgb +0.040 [+0.010, +0.069] (5/5)  ft-scratch +0.003 [-0.026, +0.031] (2/5)  scratch-xgb +0.037 [+0.010, +0.064] (5/5)
+  drop label    W=100 100%  xgb 0.960 [0.948, 0.972]  ft 0.967 [0.956, 0.978]  scratch 0.963 [0.950, 0.976]  linear 0.920 [0.907, 0.933]
+        ft-xgb +0.007 [+0.003, +0.010] (5/5)  ft-scratch +0.004 [-0.001, +0.009] (5/5)  scratch-xgb +0.003 [-0.004, +0.010] (3/5)
+  drop label    W=100   1%  xgb 0.924 [0.902, 0.947]  ft 0.893 [0.875, 0.911]  scratch 0.867 [0.852, 0.883]  linear 0.894 [0.876, 0.913]
+        ft-xgb -0.031 [-0.040, -0.022] (0/5)  ft-scratch +0.026 [+0.008, +0.043] (5/5)  scratch-xgb -0.057 [-0.080, -0.034] (0/5)
+
+## Table V: benign LOO, CICIoT2023, W=100, binary. Benign R and benR@attR0.99 on the unseen BenignTraffic fold; attack R = fold mean
+  single flow (W=1), sqrt  benR 0.531 [0.519, 0.543]  attR 0.971 [0.969, 0.973]  benR@.99 0.354 [0.337, 0.371]
+  window XGBoost, sqrt     benR 0.361 [0.354, 0.367]  attR 0.997 [0.997, 0.997]  benR@.99 0.770 [0.764, 0.776]
+  window XGBoost, bal      benR 0.384 [0.379, 0.388]  attR 0.996 [0.996, 0.997]  benR@.99 0.761 [0.752, 0.770]
+  SSL ft, sqrt             benR 0.300 [0.291, 0.309]  attR 0.997 [0.997, 0.997]  benR@.99 0.680 [0.643, 0.716]
+  SSL ft, bal              benR 0.314 [0.307, 0.320]  attR 0.996 [0.996, 0.996]  benR@.99 0.718 [0.679, 0.756]
+  SSL linear, sqrt         benR 0.517 [0.477, 0.558]  attR 0.993 [0.993, 0.993]  benR@.99 0.677 [0.656, 0.698]
+  SSL linear, bal          benR 0.613 [0.575, 0.650]  attR 0.986 [0.985, 0.986]  benR@.99 0.694 [0.671, 0.717]
+  kNN on aggregates        benR 0.984 [0.982, 0.986]  attR 0.948 [0.947, 0.949]  benR@.99 0.819 [0.817, 0.822]
+  benign-only SSL recon    benR 0.876 [0.868, 0.884]  attR 0.938 [0.929, 0.948]  benR@.99 0.457 [0.411, 0.504]
+  benign-only SSL kNN      benR 0.900 [0.850, 0.950]  attR 0.935 [0.921, 0.949]  benR@.99 0.419 [0.388, 0.450]
+  vote, sqrt               benR 0.827 [0.825, 0.829]  attR 0.979 [0.979, 0.979]  benR@.99 0.840 [0.838, 0.842]
+  vote, bal                benR 0.898 [0.893, 0.904]  attR 0.972 [0.971, 0.972]  benR@.99 0.840 [0.840, 0.841]
+  vote AND kNN             benR 0.985 [0.983, 0.987]  attR 0.947 [0.946, 0.948]  benR@.99 -
+  paired:
+    vote, sqrt - window XGBoost, sqrt: benR +0.466 [+0.460, +0.473] (5/5)  attR -0.018 [-0.019, -0.018] (0/5)  benR@.99 +0.070 [+0.065, +0.075] (5/5)
+    vote, sqrt - SSL ft, sqrt: benR +0.527 [+0.517, +0.537] (5/5)  attR -0.018 [-0.018, -0.018] (0/5)  benR@.99 +0.160 [+0.123, +0.197] (5/5)
+    vote, sqrt - SSL linear, sqrt: benR +0.310 [+0.268, +0.351] (5/5)  attR -0.014 [-0.014, -0.013] (0/5)  benR@.99 +0.163 [+0.142, +0.184] (5/5)
+    vote, bal - SSL linear, bal: benR +0.286 [+0.249, +0.323] (5/5)  attR -0.014 [-0.015, -0.013] (0/5)  benR@.99 +0.147 [+0.124, +0.170] (5/5)
+    vote, sqrt - single flow (W=1), sqrt: benR +0.296 [+0.282, +0.310] (5/5)  attR +0.008 [+0.006, +0.010] (5/5)  benR@.99 +0.486 [+0.469, +0.504] (5/5)
+    kNN on aggregates - vote, sqrt: benR +0.157 [+0.154, +0.160] (5/5)  attR -0.031 [-0.032, -0.030] (0/5)  benR@.99 -0.021 [-0.023, -0.018] (0/5)
+    vote AND kNN - kNN on aggregates: benR +0.000 [+0.000, +0.001] (5/5)  attR -0.001 [-0.001, -0.001] (0/5)  benR@.99 -
+    vote, sqrt - benign-only SSL recon: benR -0.049 [-0.058, -0.039] (0/5)  attR +0.041 [+0.031, +0.050] (5/5)  benR@.99 +0.382 [+0.336, +0.429] (5/5)
+    vote, sqrt - benign-only SSL kNN: benR -0.073 [-0.123, -0.022] (0/5)  attR +0.044 [+0.030, +0.058] (5/5)  benR@.99 +0.421 [+0.390, +0.452] (5/5)
+
+## Table VI: learned vs hand-made per-destination context, BoT-IoT, sqrt
+  category   1%  row 0.777 [0.728, 0.826]  row+dst 0.929 [0.912, 0.945]  row+all1 0.915 [0.901, 0.929]  row+all1+emb 0.918 [0.896, 0.939]  scratch 0.909 [0.896, 0.921]  ft 0.847 [0.836, 0.859]
+        scratch-dst -0.020 [-0.034, -0.006] (0/5)  emb-all +0.002 [-0.009, +0.014] (3/5)  ft-scratch -0.061 [-0.081, -0.042] (0/5)
+  category  10%  row 0.843 [0.794, 0.892]  row+dst 0.949 [0.941, 0.956]  row+all1 0.948 [0.945, 0.951]  row+all1+emb 0.947 [0.943, 0.952]  scratch 0.918 [0.908, 0.928]  ft 0.855 [0.823, 0.887]
+        scratch-dst -0.031 [-0.045, -0.016] (0/5)  emb-all -0.001 [-0.006, +0.004] (2/5)  ft-scratch -0.063 [-0.092, -0.035] (0/5)
+  category 100%  row 0.880 [0.853, 0.907]  row+dst 0.957 [0.955, 0.960]  row+all1 0.953 [0.950, 0.956]  row+all1+emb 0.954 [0.953, 0.956]  scratch 0.915 [0.903, 0.928]  ft 0.889 [0.851, 0.927]
+        scratch-dst -0.042 [-0.057, -0.028] (0/5)  emb-all +0.002 [-0.001, +0.005] (3/5)  ft-scratch -0.026 [-0.057, +0.005] (0/5)
+    100% xgb:row      DoS->DDoS 0.173 [0.133, 0.212]  DDoS->DoS 0.179 [0.130, 0.228]
+    100% xgb:row+dst  DoS->DDoS 0.037 [0.034, 0.040]  DDoS->DoS 0.105 [0.101, 0.110]
+    100% scratch      DoS->DDoS 0.048 [0.021, 0.074]  DDoS->DoS 0.259 [0.233, 0.285]
+    100% ft           DoS->DDoS 0.093 [0.053, 0.132]  DDoS->DoS 0.177 [0.138, 0.216]
+  label      1%  row 0.705 [0.689, 0.720]  row+dst 0.812 [0.786, 0.838]  row+all1 0.829 [0.814, 0.844]  row+all1+emb 0.822 [0.811, 0.832]  scratch 0.761 [0.738, 0.784]  ft 0.750 [0.726, 0.773]
+        scratch-dst -0.051 [-0.095, -0.007] (1/5)  emb-all -0.007 [-0.022, +0.007] (1/5)  ft-scratch -0.011 [-0.029, +0.006] (1/5)
+  label     10%  row 0.737 [0.716, 0.757]  row+dst 0.878 [0.855, 0.902]  row+all1 0.866 [0.836, 0.895]  row+all1+emb 0.873 [0.850, 0.896]  scratch 0.776 [0.750, 0.803]  ft 0.770 [0.753, 0.788]
+        scratch-dst -0.102 [-0.134, -0.070] (0/5)  emb-all +0.007 [-0.006, +0.020] (4/5)  ft-scratch -0.006 [-0.041, +0.029] (3/5)
+  label    100%  row 0.747 [0.735, 0.760]  row+dst 0.895 [0.883, 0.908]  row+all1 0.887 [0.883, 0.890]  row+all1+emb 0.888 [0.877, 0.899]  scratch 0.792 [0.743, 0.840]  ft 0.775 [0.736, 0.814]
+        scratch-dst -0.104 [-0.160, -0.048] (0/5)  emb-all +0.002 [-0.007, +0.010] (4/5)  ft-scratch -0.016 [-0.095, +0.062] (2/5)

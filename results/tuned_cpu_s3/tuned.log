@@ -1,0 +1,51 @@
+seed=3 rows 2,000,000: fit 1,236,189, validation 279,193, test 484,618
+
+=== task=category (8 classes) labels=1%: fit 12,369 (tuning on 12,369), val 2,791, test 484,618
+  xgb-default[none] val=0.5261  test macroF1=0.5730  benignR=0.8171  best_iteration=106  seconds=1.3
+  xgb-default[sqrt] val=0.5454  test macroF1=0.6032  benignR=0.8086  best_iteration=130  seconds=2.7
+  xgb-default    val=0.5454  test macroF1=0.6032  benignR=0.8086  selected=xgb-default[sqrt]
+  xgb-tuned      val=0.5482  test macroF1=0.6049  benignR=0.8270  best_iteration=403  n_trials=25  oracle_test_f1=0.6096331321586415  best_trial_val=0.5481620535225573  seconds=99.7
+  lgbm-tuned     val=0.5493  test macroF1=0.6023  benignR=0.8194  best_iteration=123  n_trials=25  oracle_test_f1=0.6064040475536528  best_trial_val=0.5492674313947831  seconds=113.3
+  cat-tuned      val=0.5490  test macroF1=0.6050  benignR=0.8325  best_iteration=327  n_trials=25  oracle_test_f1=0.6063773934784071  best_trial_val=0.5490145183267128  seconds=168.4
+
+=== task=category (8 classes) labels=10%: fit 123,618 (tuning on 123,618), val 27,919, test 484,618
+  xgb-default[none] val=0.4392  test macroF1=0.6264  benignR=0.8678  best_iteration=132  seconds=4.0
+  xgb-default[sqrt] val=0.4634  test macroF1=0.6544  benignR=0.8597  best_iteration=231  seconds=10.0
+  xgb-default    val=0.4634  test macroF1=0.6544  benignR=0.8597  selected=xgb-default[sqrt]
+  xgb-tuned      val=0.5161  test macroF1=0.6185  benignR=0.8600  best_iteration=103  n_trials=25  oracle_test_f1=0.6787630470639322  best_trial_val=0.5160781921171106  seconds=282.5
+  lgbm-tuned     val=0.5189  test macroF1=0.5975  benignR=0.8696  best_iteration=157  n_trials=25  oracle_test_f1=0.6580027915404649  best_trial_val=0.5189309506420058  seconds=330.3
+  cat-tuned      val=0.5132  test macroF1=0.6195  benignR=0.8716  best_iteration=960  n_trials=20  oracle_test_f1=0.6642184507695679  best_trial_val=0.5131537525305039  seconds=969.9
+
+=== task=category (8 classes) labels=100%: fit 1,236,189 (tuning on 300,001), val 279,193, test 484,618
+  xgb-default[none] val=0.4439  test macroF1=0.6865  benignR=0.8937  best_iteration=142  seconds=31.7
+  xgb-default[sqrt] val=0.4096  test macroF1=0.7150  benignR=0.8911  best_iteration=241  seconds=84.9
+  xgb-default    val=0.4439  test macroF1=0.6865  benignR=0.8937  selected=xgb-default[none]
+  xgb-tuned      val=0.5194  test macroF1=0.6782  benignR=0.8970  best_iteration=1022  n_trials=15  oracle_test_f1=0.7033841997522079  best_trial_val=0.5152133426227765  seconds=1148.4
+  lgbm-tuned     val=0.5233  test macroF1=0.6717  benignR=0.8905  best_iteration=64  n_trials=24  oracle_test_f1=0.6989816387042015  best_trial_val=0.5217104403965538  seconds=963.6
+  cat-tuned      val=0.5113  test macroF1=0.6672  benignR=0.8835  best_iteration=500  n_trials=13  oracle_test_f1=0.6978684561211759  best_trial_val=0.5112471699518898  seconds=1018.1
+
+=== task=label (34 classes) labels=1%: fit 12,430 (tuning on 12,430), val 2,792, test 484,618
+  xgb-default[none] val=0.6176  test macroF1=0.5307  benignR=0.8832  best_iteration=86  seconds=3.2
+  xgb-default[sqrt] val=0.6567  test macroF1=0.5305  benignR=0.8418  best_iteration=91  seconds=6.4
+  xgb-default    val=0.6567  test macroF1=0.5305  benignR=0.8418  selected=xgb-default[sqrt]
+  xgb-tuned      val=0.6905  test macroF1=0.5390  benignR=0.9084  best_iteration=710  n_trials=25  oracle_test_f1=0.5527326388432554  best_trial_val=0.690479869346914  seconds=432.4
+  lgbm-tuned     val=0.7293  test macroF1=0.5383  benignR=0.8937  best_iteration=159  n_trials=25  oracle_test_f1=0.5473342691238056  best_trial_val=0.7292873487379627  seconds=668.6
+  cat-tuned      val=0.7244  test macroF1=0.5391  benignR=0.9138  best_iteration=871  n_trials=25  oracle_test_f1=0.5424311577341806  best_trial_val=0.7243778450523359  seconds=539.6
+
+=== task=label (34 classes) labels=10%: fit 123,627 (tuning on 123,627), val 27,918, test 484,618
+  xgb-default[none] val=0.5723  test macroF1=0.5765  benignR=0.9298  best_iteration=126  seconds=14.1
+  xgb-default[sqrt] val=0.4978  test macroF1=0.5839  benignR=0.8871  best_iteration=170  seconds=32.1
+  xgb-default    val=0.5723  test macroF1=0.5765  benignR=0.9298  selected=xgb-default[none]
+  xgb-tuned      val=0.5981  test macroF1=0.5542  benignR=0.9336  best_iteration=1481  n_trials=15  oracle_test_f1=0.5823368556799866  best_trial_val=0.598092550398685  seconds=1011.6
+  lgbm-tuned     val=0.6020  test macroF1=0.5724  benignR=0.9214  best_iteration=230  n_trials=15  oracle_test_f1=0.5793840076889191  best_trial_val=0.6019899943366591  seconds=994.2
+  cat-tuned      val=0.5986  test macroF1=0.5707  benignR=0.9326  best_iteration=1997  n_trials=5  oracle_test_f1=0.580378139571701  best_trial_val=0.5986078077966467  seconds=1820.7
+
+=== task=label (34 classes) labels=100%: fit 1,236,189 (tuning on 299,997), val 279,193, test 484,618
+  xgb-default[none] val=0.4720  test macroF1=0.5967  benignR=0.9362  best_iteration=156  seconds=134.5
+  xgb-default[sqrt] val=0.4063  test macroF1=0.6067  benignR=0.8981  best_iteration=333  seconds=422.3
+  xgb-default    val=0.4720  test macroF1=0.5967  benignR=0.9362  selected=xgb-default[none]
+  xgb-tuned      val=0.4721  test macroF1=0.5984  benignR=0.9217  best_iteration=65  n_trials=5  oracle_test_f1=0.5951439741806165  best_trial_val=0.5091533962845145  seconds=1093.6
+  lgbm-tuned     val=0.4557  test macroF1=0.5963  benignR=0.9328  best_iteration=324  n_trials=8  oracle_test_f1=0.5969456934650118  best_trial_val=0.5097373696725032  seconds=1475.1
+  cat-tuned      val=0.5493  test macroF1=0.5896  benignR=0.9383  best_iteration=1996  n_trials=2  oracle_test_f1=0.5872251281721529  best_trial_val=0.5258765869460097  seconds=5521.5
+
+tuned.json in ~/ciciot2023/results/tuned_cpu_s3  (19226s)

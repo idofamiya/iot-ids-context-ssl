@@ -76,6 +76,21 @@ _Prepared 2026-11-20 on one 28-core Xeon / Quadro GP100 node. Lab notebook of th
     0.915, DoS→DDoS 0.17 → 0.05) but stays behind XGBoost on the hand-made counts on every seed (−0.04 on 5 classes, −0.10 on 11).
     Its embedding adds nothing to the aggregates (|Δ| ≤ 0.007), and SSL pretraining makes it worse on the 5-class task (−0.03 to −0.06,
     0/5). All three pre-registered criteria fail.
+  - **A published SSL detector under our protocol (§6.25, Anomal-E, UNSW-NB15 + IoT-23, 5 seeds):** its published gain reproduces under
+    its own protocol (best-on-test macro-F1 +0.22 / +0.05 over raw features), but on UNSW-NB15 an untrained encoder and parameter-free
+    neighbourhood means match the DGI embedding (AUROC 0.900 / 0.900 vs 0.894), and supervised XGBoost catches 0.976 of attacks at 99%
+    benign recall vs ≤ 0.08. On IoT-23 the gain shrinks under the file split (−0.12 AUROC) and every benign-fitted scorer is inverted.
+  - **A timestamped DoS/DDoS dataset (§6.26, CIC IoT-DIAD 2024, 5 seeds):** its labels are per capture, and they leak. A per-flow
+    model tells ordinary background traffic of attack captures from benign captures at AUROC 0.90, and a model trained on the
+    capture label flags 87% of that background (22% of an unseen benign capture); per-flow relabelling (attacker host pairs) brings
+    both to ≈ 0. With per-flow labels and whole captures held out, past-only context raises background AUROC (+0.013 to +0.021,
+    5/5) and attack recall (0.90 → 0.98 with 60 s), and keeps benign recall at 99% attack recall at 0.82–0.93 on every seed (per-flow
+    0.62–0.88); the pre-registered +0.02 margin holds on only 2/5 seeds. Voting costs 0.12 benign recall on hosts that also attack.
+  - **Tuned and modern tabular baselines (§6.27, CICIoT2023 single flows, 5 seeds):** the reference XGBoost is not a strawman.
+    Optuna-tuned XGBoost / LightGBM / CatBoost (25 trials, whole-file validation) are 0.014–0.031 *below* it in every cell, because the
+    search fits the few validation captures (+0.06–0.14 validation macro-F1); even test-selected trials gain ≤ 0.012. FT-Transformer
+    lands at the SSL network's level (0.468–0.643), and TabPFN-2 at 1% labels (0.570) beats SCARF but not XGBoost (0.608).
+    Against the reference XGBoost, SCARF loses on every seed in every cell (+0.018 to +0.063).
 
 ---
 
@@ -98,6 +113,7 @@ _Prepared 2026-11-20 on one 28-core Xeon / Quadro GP100 node. Lab notebook of th
 | `iot` (**use this**) | 3.10 | torch 2.6.0+cpu, numpy 2.2.6, pandas 2.3.2, scikit-learn 1.7.2, xgboost 3.0.5, lightgbm 3.3.5, imbalanced-learn 0.14.2, pyarrow 20.0.0, matplotlib, seaborn, jupyterlab | CPU only |
 | `gpu` (legacy) | 3.6 | torch 1.1.0 (CUDA 9.0), tensorflow 2.6.2, keras 2.6, scikit-learn 0.24 | torch works on the GP100; TF does not |
 | `torch` (**GPU**, 2026-11-27) | 3.10 | torch 2.5.1+cu118 (verified on the GP100), numpy, pandas, pyarrow, scikit-learn, xgboost | **GP100 (sm_60)** |
+| `tab` (2026-12-04, §6.27) | 3.10 | offline clone of `torch` + catboost 1.2.10, optuna 5.1.0, rtdl_revisiting_models 0.0.2, tabpfn 7.1.1 (TabPFN-2 weights; tabpfn ≥ 8 needs lightgbm ≥ 4.4, which has no glibc-2.17 wheel); `setup_tab_env.sh`, `env/constraints_tab.txt`, `env/pip_freeze_tab.txt` | GP100 |
 | `base` | 3.10 | no ML packages | – |
 
 **Access and constraints**
@@ -124,6 +140,7 @@ All copied from `E:\EDUCATION\IoT Datasets` and checked against the source (file
 | MQTT-IoT-IDS2020 | `~/datasets/MQTT-IoT-IDS2020/` | biflow + uniflow features (normal, MQTT brute-force, scan_A, scan_sU, sparta), unzipped | 0.03 GB zipped | ✓ verified |
 | BoT-IoT | `~/datasets/BoT-IoT/` | 74 CSVs + `Entire Dataset.zip` (75 files) | 18.37 GB | ✓ verified |
 | IoT-23 | `~/datasets/IoT-23/` | 20 malware + 3 honeypot captures, Zeek `conn.log.labeled` + READMEs (47 files, **no pcaps**) | 47.34 GB | ✓ verified |
+| CIC IoT-DIAD 2024 | `~/datasets/CIC-IoT-DIAD-2024/` | "Anomaly Detection – Flow Based features": 132 CICFlowMeter CSVs (one per capture) + checksum file; downloaded 2026-12-04 from the CIC site (registration by the user) | 14.66 GB | ✓ SHA-256 (all 133 files, desktop = server) |
 
 Excluded on purpose: IoT-23 pcaps (62 GB, still on E:), saved web pages, a duplicate
 `conn.log - Copy.labeled`, and the UNSW zip that duplicates its CSVs.
@@ -148,6 +165,7 @@ class counts and data-quality notes.
 | `IoT-23.parquet` | 325,309,946 | 3.03 GB | 8 | 16 labels / 7 categories | 9.5% |
 | `MQTT-IoT-IDS2020_biflow.parquet` | 259,379 | 7 MB | 26 | 5 labels / 3 categories | 72.6% |
 | `MQTT-IoT-IDS2020_uniflow.parquet` | 495,525 | 9 MB | 13 | 5 labels / 3 categories | 75.9% |
+| `CIC-IoT-DIAD-2024.parquet` (`build_diad.py`, §6.26) | 27,809,999 | 1.89 GB | 77 | per-capture label (127 captures) + per-flow `is_attack` for 39 clean captures | 4.5% (`is_attack` 0; non-clean captures keep their capture label) |
 
 **Label definitions and class counts**
 
@@ -1610,6 +1628,331 @@ it worse on the category task. For mixed traffic the recommendation of §6.18 st
 
 ---
 
+### 6.25 Step 14: a published SSL detector under our protocol – Anomal-E on UNSW-NB15 and IoT-23 (added 2026-12-04; 5 seeds)
+
+`anomale.py` (env `torch`; chain `run_anomale.sh` → `logs/run_anomale.out`) → `results/anomale_<dataset>_s<seed>`;
+`aggregate_anomale.py` → `compare_anomale.log`. Pre-registration: `prereg_anomale.md` (written before the real runs; only
+smoke / timing runs had been seen). Asked for by the 2026-12-03 reviewer pass (step 3): show that our negative SSL results are not an
+artefact of our own SSL implementations.
+
+**Method chosen.** Anomal-E (Caville, Lo, Layeghy, Portmann, Knowledge-Based Systems 258:110030, 2022), a widely cited
+self-supervised GNN NIDS with public code (github.com/waimorris/Anomal-E @60510826, one notebook, DGL). It needs IP addresses,
+so it runs on UNSW-NB15 (the family of its own NF-UNSW-NB15-v2 benchmark) and IoT-23, not on CICIoT2023 (no IPs).
+
+**Port.** DGL does not install on CentOS 7 / glibc 2.17, so the notebook was ported 1:1 to PyTorch:
+- graph: nodes = IP addresses (ports dropped, as in the notebook), each flow an edge, the multigraph made directed (u→v and v→u),
+  node features = ones, edge features = flow features after a row-wise L2 `Normalizer`;
+- one E-GraphSAGE layer: mean of incoming edge features, `ReLU(W_apply[1, h_neigh])` (128-d); edge embedding `W_edge[h_u, h_v]`
+  (256-d). **The edge embedding contains no feature of the flow itself, only the two hosts' neighbourhood means**, so every flow
+  between the same two hosts gets the same vector;
+- Deep Graph Infomax: corruption = permutation of edge features, summary = sigmoid of the mean edge embedding, bilinear
+  discriminator, BCE; Adam 1e-3, 4,000 full-batch epochs, best-loss weights;
+- detectors (PyOD 3.6.9 / sklearn): Isolation Forest, HBOS, PCA, CBLOF.
+- Implementation checks: the per-node form `W1 h_u + W2 h_v + b` equals the concatenated `W_edge[h_u, h_v]` to 1e-6; the CSR mean and
+  gather equal `index_add` (gradients identical); 4.4× faster than the first port (atomic adds into 49 nodes were the bottleneck).
+
+**What the published protocol does** (read from the notebook):
+1. stratified *random* 70/30 row split;
+2. categoricals target-encoded **with the attack label** (`category_encoders.TargetEncoder` fitted on `y_train.Label`);
+3. detector hyperparameters **and contamination chosen by best macro-F1 on the test set** (grids of 4–6 × 6 settings);
+4. both directions of every test flow scored, so each test flow counts twice for the embedding, once for raw features.
+
+**Protocols run (same rows, 1 M flows per seed, seeds 42, 1, 2, 3, 4):**
+- *pub*: as above (1–4).
+- *ours*: `baselines.file_split` with test cap 0.3 (whole capture files held out); label-free ordinal encoding from training rows;
+  fixed detector settings (IF 100 trees, HBOS 10 bins, PCA 10 components, CBLOF 8 clusters, fallback 10/5/3/2 only if it raises);
+  each flow scored once (forward edge); threshold-free metrics.
+- Inputs to the same detectors: `raw`, `anomale`, `untrained` (same encoder, initial weights), `ctx` (mean edge features at u and at v,
+  no learning), `raw+ctx`; detectors fitted on ≤ 200k benign training edges (the paper's headline) or on ≤ 200k of all training edges.
+  Supervised reference: XGBoost (binary, √ weighting, 200 rounds) on raw and raw+ctx (ours only).
+- Pre-registered (benign-fitted, mean over the 4 detectors, paired by seed, ≥ 4/5): H1 replication (pub: anomale > raw, best-on-test
+  macro-F1); H2 the anomale − raw AUROC gain is smaller under ours; H3 ctx ≥ anomale − 0.01 AUROC (ours); H4 |anomale − untrained|
+  < 0.01 (ours); H5 XGBoost(raw) > best self-supervised cell + 0.05 AUROC.
+
+**Results – UNSW-NB15** (5/5 seeds; graph has only 46–49 IP nodes, DGI loss reaches 0.0000 on every run; ours ≈ 11 min, pub ≈ 24 min
+per seed). Benign-fitted detectors, AUROC mean of 4 detectors [95% CI over seeds]:
+
+| input | pub | ours |
+|---|---|---|
+| raw | 0.550 [0.547, 0.554] | 0.547 [0.522, 0.572] |
+| anomale (DGI-trained) | 0.937 [0.934, 0.940] | 0.894 [0.834, 0.955] |
+| untrained encoder | 0.940 [0.938, 0.941] | 0.900 [0.821, 0.979] |
+| ctx (neighbourhood means, no learning) | 0.937 [0.924, 0.950] | 0.900 [0.874, 0.926] |
+| raw+ctx | 0.886 [0.860, 0.913] | 0.890 [0.835, 0.945] |
+| supervised XGBoost(raw) | – | 0.999 [0.999, 1.000] |
+
+- **H1 holds (replication):** pub, best-on-test macro-F1 anomale 0.789 vs raw 0.567, +0.223 [+0.217, +0.228] (5/5); every detector
+  gains (IF +0.070, HBOS +0.287, PCA +0.244, CBLOF +0.289). The published claim reproduces under the published protocol.
+- **H2 holds by the pre-registered rule, but weakly:** anomale − raw AUROC gain pub +0.387 [+0.382, +0.391], ours +0.347
+  [+0.270, +0.425]; difference −0.039 [−0.119, +0.040] (4/5 smaller). The interval contains 0. On this dataset, the protocol change
+  mostly widens the spread across seeds rather than removing the gain.
+- **H3 holds:** ctx − anomale +0.006 [−0.071, +0.082] (4/5 ≥ −0.01). The parameter-free neighbourhood means do as well as the learned
+  embedding (also under pub: 0.937 vs 0.937).
+- **H4 fails as stated, in the direction of "training does not help":** anomale − untrained −0.006 [−0.040, +0.028]; per seed
+  −0.027, −0.019, 0.000, +0.039, −0.023 (untrained higher in 3/5, tied in 1). |Δ| < 0.01 only in 1/5, so the per-seed equality
+  criterion fails because of seed noise, not because DGI adds anything.
+- **H5 fails as stated:** XGBoost(raw) − best self-supervised cell (max over 5 inputs × 2 fits × 4 detectors per seed, i.e. picked on
+  test) +0.025 [+0.020, +0.031] (5/5), below the pre-registered +0.05 margin. *Not pre-registered (secondary):* at the operating points
+  the gap is large. Attack recall at 99% benign recall is XGBoost 0.976 [0.958, 0.993] against ≤ 0.08 (mean of 4) for every
+  self-supervised input. Benign recall at 99% attack recall is 0.985 against ≤ 0.84.
+- Where the gain comes from: raw-feature detectors are near chance or inverted (HBOS 0.43, CBLOF 0.20 AUROC). With ~48 hosts, the
+  edge embedding is a lookup on the host pair, so the detector learns "which host pairs are benign". The parameter-free ctx shows the
+  same thing, and an untrained encoder already provides it.
+- Side note: XGBoost(raw+ctx) is worse than raw under the file split. Attack R@benign R 0.99 falls to 0.618 [0.102, 1.134] and
+  macro-F1 to 0.791 [0.515, 1.066], because test-graph context differs from training-graph context.
+
+**Results – IoT-23** (5/5 seeds; seed 2 first crashed in the pub split because a single singleton label left a one-row `_rare`
+stratum, so the lone row now goes to the majority class; rerun 2026-12-03 23:50 – 00:45. Graph: ~740k IP nodes for ~750k training flows,
+because most scan targets appear once. DGI loss stays at chance (1.38) in 4/5 *ours* runs, seed 3 reaches 0.0002; *pub* reaches
+0.17–0.38. *Ours* test sets are 88–98% attack, pub 90.5%. ≈ 24 min ours + 31 min pub per seed.)
+
+| input | pub | ours |
+|---|---|---|
+| raw | 0.527 [0.524, 0.529] | 0.195 [−0.023, 0.413] |
+| anomale (DGI-trained) | 0.680 [0.668, 0.693] | 0.226 [−0.058, 0.511] |
+| untrained encoder | 0.610 [0.580, 0.640] | 0.177 [−0.016, 0.370] |
+| ctx | 0.588 [0.554, 0.622] | 0.167 [−0.045, 0.379] |
+| supervised XGBoost(raw) | – | 0.510 [0.179, 0.840] |
+
+- **H1 holds:** best-on-test macro-F1 anomale 0.383 vs raw 0.337, +0.046 [+0.029, +0.063] (5/5). Much smaller than on UNSW-NB15.
+- **H2 holds, clearly:** anomale − raw AUROC gain pub +0.153 [+0.142, +0.165], ours +0.031 [−0.058, +0.121]; difference
+  −0.122 [−0.211, −0.033] (4/5 smaller).
+- **H3 fails:** ctx − anomale −0.059 [−0.169, +0.050] (1/5 ≥ −0.01). **H4 fails:** anomale − untrained +0.049 [−0.055, +0.153] (3/5).
+  Under *ours* every benign-fitted self-supervised input ranks attacks *below* benign (AUROC 0.17–0.23), and benign recall at 99% attack
+  recall is 0.000–0.005. H3 and H4 here compare scorers that are all inverted, so their failure says nothing for or against DGI.
+  Under *pub* (random split) DGI training does help on IoT-23: anomale 0.680 vs untrained 0.610 vs ctx 0.588 (non-overlapping CIs). That
+  gain disappears once whole captures are held out.
+- **H5 holds:** XGBoost(raw) − best self-supervised cell +0.216 [+0.141, +0.291] (5/5). The best self-supervised cell is itself below
+  0.5, and XGBoost is at chance (0.510 [0.179, 0.840]), consistent with §6.5–§6.8 and §6.21: IoT-23 does not generalise across captures
+  per flow for any model. XGBoost(raw+ctx) ranks better (AUROC 0.798) but its default-threshold macro-F1 falls (0.325).
+- Why inverted: the held-out captures' benign flows are the infected devices' own one-packet attempts (§6.21), while training benign
+  traffic is mostly honeypot / normal-device traffic, so "unlike training benign" means *benign* on the test captures.
+
+**Pre-registered summary**
+
+| | UNSW-NB15 | IoT-23 |
+|---|---|---|
+| H1 replication (pub) | holds, +0.223 (5/5) | holds, +0.046 (5/5) |
+| H2 smaller gain under ours | holds by rule, −0.039 [−0.119, +0.040] | holds, −0.122 [−0.211, −0.033] |
+| H3 ctx ≥ anomale − 0.01 | holds, +0.006 (4/5) | fails, −0.059 (1/5); all inputs inverted |
+| H4 anomale ≈ untrained | fails, −0.006 (untrained ≥ trained in 3/5, 1 tie) | fails, +0.049 (3/5); all inputs inverted |
+| H5 XGBoost > best SSL + 0.05 | fails, +0.025 (5/5); at benign R 0.99 attack R 0.976 vs ≤ 0.08 | holds, +0.216 (5/5); both near/below chance |
+
+**Timing:** UNSW-NB15 ≈ 35 min per seed, IoT-23 ≈ 55 min per seed; 2026-12-03 16:48 – 2026-12-04 00:45 (incl. the seed 2 rerun),
+GP100 + cores 14-27.
+
+**Conclusion:** the published Anomal-E result reproduces under its own protocol on both datasets (H1). It does not survive as evidence
+that self-supervised *representation learning* helps. On UNSW-NB15 (~48 hosts) the whole gain is host-pair context: an untrained
+encoder and the parameter-free neighbourhood means match the DGI embedding (0.900 / 0.900 vs 0.894 AUROC). Supervised XGBoost on raw
+features catches 0.976 of attacks at 99% benign recall against ≤ 0.08 for any self-supervised input. On IoT-23 DGI training helps only
+under the random split (+0.07 over untrained). With whole captures held out, every benign-fitted scorer is inverted (AUROC ≤ 0.23), and
+the pub → ours gain shrinks by −0.12 (CI excludes 0). This is the paper's thesis on a published method: the useful signal is context
+that can be computed without learning, and the published gains depend on a random split, a target-encoded label and test-set
+selection.
+
+---
+
+### 6.26 Step 15: a timestamped DoS/DDoS dataset – CIC IoT-DIAD 2024, per-flow relabelling, held-out captures and capture-label leakage (added 2026-12-04; 5 seeds)
+
+`build_diad.py` → `~/datasets/CIC-IoT-DIAD-2024.parquet`; `diad_window.py` (A) and `diad_leak.py` (B), chain `run_diad.sh` →
+`logs/run_diad.out`, `results/diad{win,leak}_s<seed>`; `aggregate_diad.py` → `logs/compare_diad.log`. Pre-registration:
+`prereg_diad.md` (written after the descriptive data checks `diad_purity.py` / `diad_pairs.py` / `diad_pairrule.py`, before any model
+was trained). Asked for by the 2026-12-03 reviewer pass (step 4): a realistic, timestamped DoS/DDoS dataset in which context can be
+computed the deployable way (past-only, from real timestamps and hosts), which CICIoT2023 does not allow.
+
+**Data.** CIC IoT-DIAD 2024 (Rabbani et al., IEEE IoT Journal 2024), "Anomaly Detection – Flow Based features": 132 CICFlowMeter CSVs,
+one per capture, 14.66 GB, downloaded from the CIC site after registration and copied to `~/datasets/CIC-IoT-DIAD-2024/` (SHA-256 of
+all 133 files identical on desktop and server: `diad_sha256_{desktop,server}.txt`). Parquet: 27,809,999 flows, 127 captures (the
+5 one-flow `DoS-TCP_Flood*` files dropped), 77 features, 1.89 GB.
+
+**What the data check found (before modelling):**
+1. The CSV `Label` column is always `NeedManualLabel`; the only label is the capture's file name.
+2. **Captures are not label-pure.** In the high-volume floods one attacker (or a set of bots) sends 40–98% of the flows; in the ICMP
+   flood / fragmentation, Mirai, web, brute-force and spoofing captures the busiest hosts are the gateway and the benign captures' own
+   devices (58–93% of flows in most ICMP-fragmentation captures belong to host pairs that also occur in benign captures).
+3. The 4 benign captures are from 7–8 Oct 2022, the attack captures from Jul 2022 – Feb 2023: date is confounded with the label.
+4. IP addresses don't identify devices across days (.66 is a normal host in the benign captures and the flooder in DoS-HTTP/SYN).
+
+**Relabelling (fixed before training).** Only the 5 families whose attack traffic can be isolated are used as "clean": DoS-SYN_Flood
+(8 captures), DoS-UDP_Flood (15), DoS-HTTP_Flood (2), DDoS-ACK_Fragmentation (13), DDoS-HTTP_Flood (1). An *attack pair* is an
+unordered pair of internal hosts (not gateway, not broadcast) with ≥ 1% of the capture's flows and < 0.5% of the flows of every benign
+capture; its flows are attacks, everything else in the capture is benign *background*. The rule marks 82–99.5% of the high-volume
+captures and 39–66% of the low-rate DoS-UDP_Flood8–16 captures as attack, and 0% of the benign captures.
+
+**A – held-out captures, past-only context, voting** (§6.21 design; clean captures only; ≤ 200k flows per attack label, 20k benign per
+capture; held-out attack captures from `file_split --test-cap 0.3`, all their sampled flows in test; 4 folds = leave one benign capture
+out). Two kinds of benign test flow: *bg* = background of held-out attack captures (mixed traffic), *cap* = the held-out benign capture.
+*Mixed-source* = benign flows whose source's past-only window also
+holds attack flows (§6.21). Context: §6.21 statistics over slice / src / dst for D = 1, 10, 60 s, SYN/RST/FIN shares in place of Zeek states.
+
+Weighting √, mean over the 4 folds per seed, 95% CI over 5 seeds:
+
+| model | attack R | benign R bg | benign R cap | AUROC bg | benign R @ attack R 0.99, bg | benign R, mixed-source flows |
+|---|---|---|---|---|---|---|
+| xgb-row | 0.899 [0.829, 0.968] | 0.918 [0.888, 0.947] | 0.990 | 0.972 | 0.772 [0.623, 0.920] | 0.498 [0.356, 0.640] |
+| rf-row | 0.833 | 0.915 | 0.995 | 0.947 | 0.407 [−0.068, 0.883] | 0.690 |
+| xgb-vote | 0.910 | 0.928 | 0.999 | 0.975 | 0.749 | 0.378 [0.276, 0.479] |
+| rf-vote | 0.854 | 0.923 | 0.999 | 0.966 | 0.799 | 0.564 |
+| ctx-src10 | 0.915 | **0.940** [0.916, 0.963] | 1.000 | 0.987 | 0.884 [0.866, 0.901] | 0.632 |
+| ctx-all10 | 0.905 | 0.929 | 1.000 | 0.984 | 0.862 [0.831, 0.893] | **0.673** |
+| ctx-all60 | 0.980 [0.972, 0.988] | 0.918 | 1.000 | **0.993** | 0.890 | 0.506 |
+| ens | **0.982** [0.977, 0.987] | 0.927 | 1.000 | 0.988 | **0.907** [0.883, 0.932] | 0.535 |
+
+None / bal weighting: same picture (differences ≤ 0.02 except rf-row's unstable operating point). Per fold the held-out benign capture
+is easy for every model (xgb-row 0.987–0.995, context and vote ≥ 0.998); the hard benign flows are the background of attack captures.
+
+Per seed, benign R @ attack R 0.99 on bg (xgb-row / ctx-all10 / ens): 42: 0.624 / 0.880 / 0.917; 1: 0.854 / 0.872 / 0.907;
+2: 0.844 / 0.822 / 0.876; 3: 0.660 / 0.852 / 0.929; 4: 0.877 / 0.883 / 0.908. Context does not add much where the per-flow model is
+good, but it removes the collapses (seeds 42 and 3).
+
+Paired differences to xgb-row (√): ctx-src10 benign R bg +0.022 [+0.000, +0.043] (5/5), AUROC bg +0.015 [+0.005, +0.026] (5/5),
+mixed-source benign R +0.133 [+0.052, +0.215] (5/5); ctx-all60 attack R +0.081 [+0.007, +0.156] (5/5), AUROC bg +0.021
+[+0.009, +0.033] (5/5); ens attack R +0.083 [+0.014, +0.152] (5/5); xgb-vote benign R bg +0.010 [+0.008, +0.011] (5/5) but
+mixed-source benign R −0.120 [−0.177, −0.064] (0/5).
+
+**B – does the per-capture label leak through non-attack traffic?** (`diad_leak.py`; 30% of each clean family's captures held out,
+one benign capture per fold, XGBoost 100 rounds.)
+
+| analysis | AUROC | flagged: held-out benign capture | flagged: held-out attack-capture background |
+|---|---|---|---|
+| B1 benign captures vs background (no attack host) of clean attack captures | **0.895** [0.887, 0.904] | 0.169 | 0.829 |
+| B1-pib, background restricted to host pairs that occur in benign captures | 0.942 [0.935, 0.949] | 0.157 | 0.884 |
+| B1-other, non-clean attack captures, host pairs seen in benign captures | 0.889 [0.884, 0.894] | 0.172 | 0.859 |
+
+B1 AUROC per held-out benign capture: `BenignTraffic` 0.735, the other three 0.943–0.952. Most important features (top 3 over
+20 fold × seed fits): `Flow IAT Min` (16), `Packet Length Min` (15), `Bwd Packet Length Min` (6), `ACK Flag Count` (5): timing and
+minimum sizes, consistent with the attack changing the network conditions that ordinary flows see, not with different devices
+(the pair-restricted B1-pib is *more* separable).
+
+| B2 (same clean captures, held-out) | flagged benign capture | flagged background | flagged background of attack hosts | attack recall |
+|---|---|---|---|---|
+| trained on per-capture label | 0.221 [0.216, 0.227] | **0.872** [0.843, 0.900] | 0.959 | 1.000 |
+| trained on per-flow label (our relabelling) | 0.000 | **0.002** [0.001, 0.002] | 0.371 | 0.937 [0.860, 1.014] |
+
+**Pre-registered summary** (√; mean and ≥ 4/5 seeds)
+
+| hypothesis | result | verdict |
+|---|---|---|
+| HA1 xgb-row attack R ≥ 0.95 and AUROC cap ≥ 0.99 | attack R 0.899 [0.829, 0.968] (≥ 0.95 in 1/5), AUROC cap 0.995 | **fails** (attack recall) |
+| HA2 benign R bg < benign R cap − 0.05 (xgb-row) | −0.072 [−0.102, −0.043], 4/5 | **holds** |
+| HA3 ctx-all10 − xgb-row benign R @ attack R 0.99 on bg ≥ +0.02 | +0.090 [−0.065, +0.245]; > 0 in 4/5, ≥ 0.02 in 2/5 | **fails** (per-seed rule) |
+| HA4 xgb-vote < xgb-row benign R on bg | +0.010 [+0.008, +0.011], 0/5 | **fails** (voting helps slightly overall; hurts on mixed-source flows, −0.120, 0/5) |
+| HB1 B1 AUROC ≥ 0.75 | 0.895 [0.887, 0.904], 5/5 | **holds** |
+| HB2 capture label flags ≥ 50% of bg, flow label ≤ 20% | 0.872 vs 0.002, 5/5 | **holds** |
+
+**Timing:** ≈ 25 min per seed (B ≈ 2 min, A ≈ 23 min, context build ≈ 8 min of it); 2026-12-04 10:32–12:39, cores 14-27.
+
+**Conclusion.** (1) The dataset's own labels are per capture, and they leak: a per-flow model separates ordinary background traffic
+of attack captures from benign captures at AUROC 0.90 (0.94 for host pairs that also occur in benign captures), and a model trained on
+the capture label flags 87% of the background and 22% of an unseen benign capture as attack. Relabelling per flow removes this
+(0.2% / 0.0%). Any per-flow result on CIC IoT-DIAD 2024 with capture-level labels measures capture identity as much as attacks.
+(2) With per-flow labels and whole captures held out, the unseen benign capture is easy (≥ 0.99), but the benign background of
+unseen attack captures is not (0.918, HA2). Past-only context makes the detector more stable rather than uniformly better: AUROC on
+the background +0.013 to +0.021 (5/5), attack recall +0.08 with 60 s context (5/5), and benign recall at 99% attack recall 0.82–0.93
+on every seed against 0.62–0.88 for the per-flow model; the pre-registered +0.02 margin is met on only 2/5 seeds, so HA3 fails.
+(3) Voting replicates §6.21's mechanism, not its sign: it helps slightly overall but costs 0.12 benign recall on benign flows from
+hosts that also send attack flows. (4) HA1 fails: per-flow flood detection does not fully transfer across captures (0.90 attack
+recall); 60 s context lifts it to 0.98.
+
+**Caveats.** The relabelling is a heuristic (host-pair volume); attack flows of a pair with < 1% of a capture's flows count as
+background, and normal flows between two hosts that also flood each other count as attack. In A, bg includes benign flows of
+attack hosts with other partners; the "background" of B1 / B2 excludes them (B2 reports them separately). Only 5 of the dataset's families can be relabelled this way; the ICMP, Mirai, web, spoofing, recon and brute-force
+captures are only used in B1-other. The four benign captures come from two days, so the unseen benign capture is close to training.
+
+---
+
+### 6.27 Step 16: tuned and modern tabular baselines – Optuna-tuned XGBoost / LightGBM / CatBoost, FT-Transformer, TabPFN-2 (added 2026-12-05; 5 seeds)
+
+`tuned_baselines.py` (env `tab`, §2), chain `run_tuned.sh` → `logs/run_tuned.out`, `results/tuned_{cpu,gpu}_s<seed>`;
+`aggregate_tuned.py` → `logs/compare_tuned.log`. Pre-registration: `prereg_tuned.md` (written after smoke tests on a 100k-row
+sample only). Asked for by the 2026-12-03 reviewer pass (step 5): is the XGBoost that every SSL comparison is made against a
+strawman, and do modern tabular models change the picture?
+
+**Setting.** Exactly the rows and splits of the SSL single-flow table (§6.12, paper Table `tab:ssl-flow`): CICIoT2023, 2M-row sample,
+`IAT` and `Number` dropped, whole-file test split, nested whole-file validation split (seed + 1000), label subsets 1 / 10 / 100%
+drawn as in `scarf.py`; category (8) and label (34) tasks, 6 cells, seeds 42, 1, 2, 3, 4. Row pairing check: `xgb-default[sqrt]`
+here reproduces the table's XGBoost column to three decimals in all 6 cells (0.608 / 0.640 / 0.680, 0.515 / 0.561 / 0.584).
+
+**Models.**
+- `xgb-default`: the table's XGBoost (depth 8, lr 0.1, ≤ 1000 rounds, early stopping 30 on validation); both weightings, and the one
+  with the better validation score (`xgb-default`).
+- `xgb-tuned`, `lgbm-tuned`, `cat-tuned`: Optuna TPE (seeded), 25 trials or 15 min per model and cell; objective = validation
+  macro-F1; class weight (none / √) is part of the search. Spaces: XGBoost depth 3–12, lr 0.01–0.3, min_child_weight, subsample,
+  colsample, λ, α, γ; LightGBM num_leaves 15–511, lr, min_child_samples, subsample, colsample, λ, α; CatBoost depth 4–10, lr,
+  l2_leaf_reg, random_strength, Bernoulli subsample. Up to 2000 rounds, early stopping 50 on validation. Trials fit on ≤ 300k
+  stratified fit rows (only the 100% cells are subsampled); the chosen setting is refitted on all fit rows. The best *test* score
+  over the trials is recorded as an optimistic bound ("oracle"), never used for selection.
+- `ft[sqrt]`: FT-Transformer (rtdl default: 3 blocks, d = 192, 8 heads; AdamW 1e-4), from scratch, the SSL table's fixed budget
+  (15 epochs, 4,000–25,000 steps, warmup + cosine, final weights), √ weighting, GPU.
+- `tabpfn`: TabPFN-2 (v2 weights, `tabpfn` 7.1.1), category task at 1% labels only (≤ 10 classes; inference on the ≈ 480k test rows
+  takes ≈ 2 h per cell on the GP100). Context = stratified ≤ 10,000 of the ≈ 12.4k fit rows; validation scored on ≤ 20k rows.
+- SSL reference: `scarf_ft[sqrt]` (and `mlp_scratch[sqrt]`) from `results/scarf2fix_cic_s<seed>`, the same rows per seed.
+
+**Test macro-F1** (mean [95% CI over 5 seeds]):
+
+| Task | Labels | SCARF ft | MLP scratch | XGB default √ | XGB tuned | LGBM tuned | CatBoost tuned | FT-Transformer | TabPFN-2 |
+|---|---|---|---|---|---|---|---|---|---|
+| category | 1% | 0.544 [0.529, 0.560] | 0.528 | **0.608** [0.585, 0.630] | 0.592 [0.556, 0.628] | 0.588 | 0.582 | 0.554 [0.536, 0.571] | 0.570 [0.539, 0.600] |
+| category | 10% | 0.605 [0.577, 0.633] | 0.587 | **0.640** [0.625, 0.656] | 0.612 [0.577, 0.647] | 0.617 | 0.616 | 0.606 [0.576, 0.636] | – |
+| category | 100% | 0.641 [0.604, 0.679] | 0.638 | **0.680** [0.645, 0.716] | 0.654 [0.628, 0.681] | 0.655 | 0.614 | 0.643 [0.609, 0.676] | – |
+| label | 1% | 0.488 [0.478, 0.499] | 0.467 | **0.515** [0.500, 0.530] | 0.483 [0.437, 0.530] | 0.494 | 0.503 | 0.468 [0.457, 0.479] | – |
+| label | 10% | 0.542 [0.531, 0.553] | 0.521 | **0.561** [0.540, 0.583] | 0.535 [0.521, 0.550] | 0.545 | 0.527 | 0.519 [0.501, 0.536] | – |
+| label | 100% | 0.567 [0.549, 0.585] | 0.551 | **0.584** [0.563, 0.605] | 0.570 [0.543, 0.596] | 0.583 | 0.559 | 0.565 [0.547, 0.584] | – |
+
+Benign recall (secondary) follows the same order: trees 0.74–0.85, SCARF ft / MLP / FT-Transformer 0.59–0.77, TabPFN 0.76 (category 1%).
+
+**Why tuning loses.** Tuning raises the *validation* score a lot and lowers the *test* score:
+
+| Task | Labels | val: default √ → tuned | test: tuned − default √ | oracle (best test over trials) − default √ | trials (mean) |
+|---|---|---|---|---|---|
+| category | 1% | 0.506 → 0.565 | −0.015 [−0.068, +0.037] (4/5 ≤ 0.02) | +0.003 [−0.013, +0.019] | 25 |
+| category | 10% | 0.475 → 0.534 | −0.029 [−0.066, +0.008] | +0.003 [−0.018, +0.025] | 25 |
+| category | 100% | 0.416 → 0.488 (best trial on 300k rows 0.529) | −0.026 [−0.035, −0.017] | −0.014 [−0.033, +0.004] | 20.8 |
+| label | 1% | 0.567 → 0.705 | −0.031 [−0.069, +0.006] | +0.012 [+0.004, +0.020] | 25 |
+| label | 10% | 0.500 → 0.596 | −0.026 [−0.043, −0.009] | +0.002 [−0.006, +0.010] | 21.6 |
+| label | 100% | 0.420 → 0.499 (best trial 0.526) | −0.014 [−0.035, +0.006] | −0.011 [−0.016, −0.006] | 8.8 |
+
+The validation split is a handful of held-out capture files; with 25 trials the search fits those files (+0.06 to +0.14 validation
+macro-F1), and the gain does not transfer to the test files. Even choosing on the *test* set (oracle), 25 trials beat the default by
+at most +0.012. LightGBM and CatBoost behave the same (tuned LightGBM ≈ tuned XGBoost, |Δ| ≤ 0.013; CatBoost −0.041 to +0.020, few
+trials at 34 classes / 100% labels: 4.4 on average).
+
+**Pre-registered tests** (paired by seed; a cell holds if the mean and ≥ 4/5 seeds satisfy it):
+
+| Hypothesis | Result | Verdict |
+|---|---|---|
+| HT1 `xgb-tuned` − `xgb-default[sqrt]` ≤ +0.02 in all 6 cells | −0.014 to −0.031 in every cell (6/6) | **holds** (tuning makes it worse) |
+| HT2 `xgb-tuned` > `scarf_ft[sqrt]` in all 6 cells | category +0.048 (4/5), +0.007 (3/5), +0.013 (4/5); label −0.005 (3/5), −0.007 (1/5), +0.003 (4/5) | **fails** (3/6) |
+| HT3 `ft[sqrt]` < `xgb-tuned` in ≥ 4/6 cells | −0.039, −0.006, −0.012, −0.016, −0.017, −0.004; per-seed rule met in 4/6 | **holds** |
+| HT4 `tabpfn` < `xgb-tuned`, category 1% | −0.023 [−0.061, +0.016]; lower on 3/5 seeds | **fails** (per-seed rule) |
+
+**Secondary.**
+- **The table's XGBoost beats SCARF ft on every seed in every cell:** +0.063, +0.035, +0.039 (category), +0.026, +0.019, +0.018
+  (label), all 5/5 and all CIs above 0. HT2 fails only because the tuned XGBoost is weaker than the default one.
+- **FT-Transformer ≈ the SSL network.** ft − SCARF ft: +0.009 (5/5) and +0.001 on the category task, −0.021 / −0.023 (0/5) at 1% / 10%
+  on the label task, −0.001 at 100%. ft − MLP scratch: +0.000 to +0.026. A modern supervised architecture does what pretraining does,
+  no more.
+- **TabPFN-2** at 1% labels (10k-row context covering 80% of the labelled rows): 0.570, above SCARF ft (+0.025, 5/5) but below the
+  default XGBoost (−0.038 [−0.074, −0.002], lower on 4/5) and level with tuned XGBoost.
+
+**Timing:** 2026-12-04 14:54 – 2026-12-05 16:28, ≈ 4.8 h per seed for the CPU job (cores 14-27; tuning ≤ 15 min per model and cell,
+CatBoost slowest) and ≈ 3.1 h for the GPU job (cores 12-13; TabPFN ≈ 2 h of it). The seed 1 GPU job first crashed (TabPFN context
+10,001 > 10,000 rows after per-class rounding; fixed by trimming the largest class, seeds 42 / 2–4 unaffected) and was rerun after
+the main chain (`rerun_gpu_s1.sh`; the crashed outputs are kept as `*_s1_crashed`).
+
+**Conclusion.** (1) The reference XGBoost is not a strawman: under the whole-file protocol no tuned GBDT beats it, and even the
+test-selected oracle gains ≤ +0.012. Hyperparameter search on a few held-out captures overfits those captures; on this data the
+default configuration is the stronger baseline. (2) HT2 fails as worded, because the tuned model it names is the weaker one; against
+the reference XGBoost of the paper, SCARF loses in every cell on every seed (+0.018 to +0.063). (3) Modern tabular models don't change
+the picture: FT-Transformer lands at the SSL network's level (HT3 holds), and TabPFN-2 at 1% labels beats SCARF but not the default
+XGBoost. The SSL verdict of §6.11–§6.14 stands against every baseline tried.
+
+**Caveats.** One tuning budget (25 trials / 15 min); a larger search could fit the validation files even more closely, not less.
+Tuning uses one validation split of whole files; cross-validation over capture groups could transfer better but costs ×k.
+FT-Transformer is not tuned (default configuration, the SSL table's budget). TabPFN-2 is run only in one cell, with a 10k context.
+
+---
+
 ## 7. Interpretation
 
 _Revised 2026-11-29 after §6.22 (the earlier version predated §6.11)._
@@ -1621,6 +1964,9 @@ _Revised 2026-11-29 after §6.22 (the earlier version predated §6.11)._
   by leaving benign captures out (§6.7, §6.19, §6.21), not by seed averages; and labels that sit in < 4 captures, and so get an in-file
   block split, make window results optimistic (§6.22). Validation rows from the training captures are too easy to use for early
   stopping (§6.12).
+- **Per-capture labels are not per-flow labels.** On CIC IoT-DIAD 2024 the capture label is learnable from ordinary background
+  traffic (AUROC 0.90) and a model trained on it flags 87% of that background as attack (§6.26). Check who sends a capture's flows
+  before using its file name as a label.
 - **Accuracy is misleading** because DDoS makes up 73% of rows. Report macro-F1 and per-class F1.
 
 **Models**
@@ -1629,7 +1975,9 @@ _Revised 2026-11-29 after §6.22 (the earlier version predated §6.11)._
   Statistics over neighbouring flows cut DoS→DDoS errors from 20–39% to ≈ 5% on label-pure windows (§6.15). They do the same on real
   mixed traffic with per-flow labels (§6.17, 17% → 2%), and with past-only context (§6.18, 5%). The signal is a hand-made aggregate:
   distinct sources and ports hitting one destination. A set encoder over the raw past-only flows to the destination learns part of it
-  (DoS→DDoS 0.05) but not all (5-class −0.04 vs the hand counts, 0/5 seeds; §6.24).
+  (DoS→DDoS 0.05) but not all (5-class −0.04 vs the hand counts, 0/5 seeds; §6.24). On a second, timestamped testbed with whole
+  captures held out (CIC IoT-DIAD 2024, §6.26), past-only context mainly makes the detector stable: background AUROC +0.013 to +0.021
+  (5/5), attack recall 0.90 → 0.98 (60 s), and no seed collapses (benign recall at 99% attack recall ≥ 0.82 vs 0.62 per flow).
 - **Representation learning has not beaten XGBoost on aggregates in any setting tested.** On single flows (SCARF, VIME, §6.11–§6.14)
   and on windows (set transformer, masking + contrastive, §6.20), pretraining beats the same network from scratch at few labels
   (+0.01–0.06). It ties or loses against XGBoost, and loses most clearly at 1% labels, where SSL should help most. Cross-dataset
@@ -1638,6 +1986,13 @@ _Revised 2026-11-29 after §6.22 (the earlier version predated §6.11)._
   is still ahead at 1% labels. On learned per-destination context (§6.24), where the signal is entirely in the context, pretraining is
   worse than random initialisation (5-class −0.03 to −0.06, 0/5), probably because contrastive views that drop half the set change the
   counts the task needs.
+- **The same holds for a published SSL detector (§6.25).** Anomal-E (E-GraphSAGE + DGI) reproduces under its own protocol (random split,
+  label-target-encoded categoricals, settings picked on the test set), but its gain on UNSW-NB15 is host-pair context that an untrained
+  encoder or plain neighbourhood means give equally well; on IoT-23 its random-split gain shrinks by −0.12 AUROC once captures are held out.
+- **The XGBoost reference is not a weak baseline, and tuning it on held-out captures hurts (§6.27).** Optuna-tuned XGBoost, LightGBM
+  and CatBoost are 0.014–0.031 below the default XGBoost on every single-flow cell: the search fits the few validation captures and
+  does not transfer. FT-Transformer matches the SSL network (not XGBoost), and TabPFN-2 at 1% labels sits between them. Against the
+  reference XGBoost, SCARF loses on every seed in every cell.
 
 **Benign generalisation (the main open problem)**
 - **On CICIoT2023, vote over many flow decisions.** For the unseen `BenignTraffic` capture, mean-probability voting over 100 per-flow
@@ -1648,6 +2003,8 @@ _Revised 2026-11-29 after §6.22 (the earlier version predated §6.11)._
 - **On IoT-23 the hard "benign" captures are not separable by behaviour.** 99–100% of their benign flows are sent by the infected device
   itself and look like its labelled scan flows (within-fold AUROC 0.19–0.47, §6.21). This is a labelling convention, not a model failure;
   report these captures separately or label per host. Voting is safe only for hosts that are not themselves attacking.
+- **On CIC IoT-DIAD 2024 the unseen benign capture is easy (≥ 0.99), the background of unseen attack captures is not** (0.92, §6.26).
+  Voting helps there slightly overall (+0.010, 5/5) but again costs benign flows of hosts that also attack (−0.12, 0/5), as in §6.21.
 
 **Scores a new method should beat** (file split, −IAT −Number, 5 seeds):
 
@@ -1678,6 +2035,7 @@ _Revised 2026-11-30: what was tried (§6.11–§6.24), and what is left._
    | The same set transformer, block-split labels removed | 17 whole-file labels | +0.007 over XGBoost at W = 100 / 100% labels; behind at 1% |
    | Set encoder pretrained on benign windows only, as an anomaly score (reconstruction / embedding kNN) | unseen benign capture; unseen attack category | worst scorer: 0.42–0.46 benign R @ attack R 0.99 on `BenignTraffic` vs knn-agg 0.82, vote 0.84; no unseen-category gain over XGBoost (§6.23) |
    | Set transformer over the past-only flows to the same destination (equality-only identities), masking + contrastive | BoT-IoT mixed traffic, per flow | scratch 0.915 / ft 0.889 vs XGBoost on hand per-destination counts 0.957 (5-class, 100%; 0/5); embedding adds ≤ 0.007; pretraining hurts on 5 classes (§6.24) |
+   | Anomal-E (E-GraphSAGE + Deep Graph Infomax, published code ported to PyTorch) + IF / HBOS / PCA / CBLOF | UNSW-NB15, IoT-23, whole-capture split | reproduces under its own protocol; on UNSW-NB15 untrained / parameter-free context = trained (0.900 / 0.900 vs 0.894 AUROC), XGBoost attack R @ benign R 0.99 0.976 vs ≤ 0.08; IoT-23 inverted (≤ 0.23) (§6.25) |
 
 2. **Not yet tested, and still worth a try** (ordered by expected value):
    - **SSL as a benign model / anomaly score** for unseen benign traffic: train on benign only (or score by reconstruction / density)
@@ -1700,7 +2058,11 @@ _Revised 2026-11-30: what was tried (§6.11–§6.24), and what is left._
    - labels in < 4 files dropped or reported separately (§6.22);
    - leave-one-benign-capture-out for benign recall;
    - fixed training budget, no in-capture validation;
-   - paired comparison against XGBoost on the same samples, 5 seeds.
+   - paired comparison against XGBoost on the same samples, 5 seeds;
+   - per-flow labels: if a dataset labels whole captures, relabel per flow (or per host pair) first; otherwise the capture label
+     leaks through ordinary traffic (§6.26);
+   - compare against the default XGBoost of §6.12 as well as any tuned one: hyperparameter search on a few held-out captures
+     overfits them (§6.27), so a "tuned" baseline can be the weaker one.
 4. **Compute:** the GP100 works (driver 470, `torch` env). A window SSL run takes 1.6 h/seed (main) or 2.3 h/seed (LOO). Pin jobs to cores
    14-27 (§2).
 
@@ -1767,6 +2129,11 @@ Main `baselines.py` options: `--data`, `--meta auto|none|<path>`, `--cat-max-lev
 | `ssl_window.py --drop-block 1` / `aggregate_dropblock.py` | §6.22 label task without the 17 block-split labels (per-class F1 stored) → `results/sslwin_dropblock_s*`, `compare_dropblock.log` |
 | `anomaly_window.py` / `wait_then_anom.sh` / `aggregate_anomwin.py` | §6.23 benign-only anomaly scores vs voting; unseen benign capture + leave-one-attack-category-out → `results/anomwin_s*`, `compare_anomwin.log` |
 | `dstctx_ssl.py` / `run_dstctx.sh` / `aggregate_dstctx.py` / `prereg_6.24.md` | §6.24 learned per-destination context (set transformer over past-only flows to the same destination, GPU) vs XGBoost on hand aggregates → `results/dstctx_s*`, `compare_dstctx.log` |
+| `anomale.py` / `run_anomale.sh` / `aggregate_anomale.py` / `prereg_anomale.md` | §6.25 Anomal-E port (PyTorch, CSR message passing), published vs our protocol → `results/anomale_<d>_s*`, `compare_anomale.log` |
+| `build_diad.py` / `diad_purity.py` / `diad_pairs.py` / `diad_pairrule.py` / `diad_sha256_{desktop,server}.txt` | §6.26 CIC IoT-DIAD 2024: Parquet build with per-flow relabelling, the label-purity and host-pair checks (`logs/diad_purity*.log`, `diad_pairs.log`, `diad_pairrule.log`), download checksums |
+| `diad_window.py` / `diad_leak.py` / `run_diad.sh` / `aggregate_diad.py` / `prereg_diad.md` | §6.26 A (held-out captures, context, voting) and B (capture-label leakage) → `results/diad{win,leak}_s*`, `logs/compare_diad.log` |
+| `tuned_baselines.py` / `run_tuned.sh` / `rerun_gpu_s1.sh` / `aggregate_tuned.py` / `prereg_tuned.md` / `setup_tab_env.sh` | §6.27 tuned GBDTs (Optuna), FT-Transformer, TabPFN-2 on the SSL single-flow rows → `results/tuned_{cpu,gpu}_s*`, `logs/tuned_*_s*.log`, `logs/compare_tuned.log` |
+| `stats_ci.py` | 95% Student-t CIs over seeds for the paper tables, and the paper figures (`paper/fig_*.pdf`) → `stats_ci.log`, `stats_ci.json` |
 | `checksums.sh` → `checksums/` | SHA-256 of the 404 raw source files read by the Parquet builds (`sha256_{ciciot2023,botiot,iot23}.txt`, paths relative to `~/datasets`), of the 3 Parquet files + `.files.csv` (`sha256_parquet.txt`), and of those lists (`MANIFEST.sha256`); computed 2026-11-30 |
 | `env/` | `pip freeze`, `conda list --export` and `conda env export --no-builds` (prefix line removed) of the `iot` and `torch` envs, 2026-11-30 |
 | `iot23_window.py` / `run_iot23win.sh` / `aggregate_iot23win.py` / `iot23_precheck.py` / `iot23_hosts_check.py` | §6.21 IoT-23 benign leave-one-capture-out with past-only per-host context and voting → `results/iot23win_s*`, `compare_iot23win.log`, `results/iot23_precheck.json` |
@@ -1838,6 +2205,17 @@ files (`baselines.json`, `report_*.txt`) directly.
 - [x] Learned per-destination context on BoT-IoT (§6.24, done 2026-11-30, GPU, 5 seeds): C1 not met (scratch 0.915 / ft 0.889 vs
       xgb:row+dst 0.957, 0/5), C2 not met (emb adds ≤ 0.007), C3 not met (ft − scratch at 1%: −0.061 / −0.011). DoS→DDoS 0.048
       (scratch) vs 0.037 (hand counts), but DDoS→DoS 0.26 vs 0.11.
+- [x] A published SSL method under our protocol (§6.25, done 2026-12-04, Anomal-E, UNSW-NB15 + IoT-23, 5 seeds): H1 holds on both
+      (replication), H2 holds on both (weakly on UNSW-NB15), H3 / H4 show no benefit of DGI training on UNSW-NB15 (IoT-23: all inverted),
+      H5 holds on IoT-23 and fails on UNSW-NB15 by the AUROC margin (+0.025) while the operating-point gap is 0.976 vs ≤ 0.08.
+- [x] A realistic timestamped DoS/DDoS dataset (§6.26, done 2026-12-04, CIC IoT-DIAD 2024, 5 seeds): labels are per capture and impure,
+      so 5 flood families were relabelled per flow. HB1 / HB2 hold (capture label leaks: AUROC 0.895; flags 0.872 of background vs 0.002
+      with per-flow labels); HA2 holds (background harder than the benign capture, −0.072); HA1 fails (attack recall 0.899), HA3 fails
+      by the per-seed rule (+0.090, 2/5 ≥ 0.02), HA4 fails (voting +0.010 overall, −0.120 on mixed-source flows).
+- [x] Tuned and modern tabular baselines (§6.27, done 2026-12-05, CICIoT2023 single flows, 5 seeds): HT1 holds (tuned XGBoost
+      −0.014 to −0.031 below the default in 6/6 cells; oracle ≤ +0.012), HT2 fails (tuned XGBoost > SCARF ft in 3/6; the default
+      XGBoost beats SCARF ft 5/5 in 6/6), HT3 holds (FT-Transformer < tuned XGBoost in 4/6), HT4 fails by the per-seed rule
+      (TabPFN-2 − tuned XGBoost −0.023, lower on 3/5). Review steps 1–5 are all done.
 - [ ] **Next (proposed after §6.13–§6.18):**
   - Mixed-window check on a second dataset (UNSW-NB15 has `Stime` / `srcip` but no DDoS; CICIoT2023 re-extracted from pcaps would allow it).
   - ~~SSL on windows: pretrain a set/sequence encoder (VIME or contrastive) on unlabelled windows and compare with the window XGBoost~~

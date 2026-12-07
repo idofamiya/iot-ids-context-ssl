@@ -1,0 +1,16 @@
+=== seed 42 start 2026-12-04 14:54:51
+    cpu done 2026-12-04 19:43:55 exit 0
+    gpu done 2026-12-04 19:43:55 exit 0
+=== seed 1 start 2026-12-04 19:43:55
+    cpu done 2026-12-04 22:20:35 exit 0
+    gpu done 2026-12-04 22:20:35 exit 1
+=== seed 2 start 2026-12-04 22:20:35
+    cpu done 2026-12-05 03:14:41 exit 0
+    gpu done 2026-12-05 03:14:41 exit 0
+=== seed 3 start 2026-12-05 03:14:41
+    cpu done 2026-12-05 08:35:10 exit 0
+    gpu done 2026-12-05 08:35:10 exit 0
+=== seed 4 start 2026-12-05 08:35:10
+    cpu done 2026-12-05 13:19:32 exit 0
+    gpu done 2026-12-05 13:19:32 exit 0
+ALLDONE 2026-12-05 13:19:33

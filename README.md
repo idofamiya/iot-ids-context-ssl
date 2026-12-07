@@ -20,10 +20,13 @@ benign capture (CICIoT2023 benign recall 0.36 → 0.83–0.90). Details: `paper/
 | `logs/` | stdout of every run |
 | `summaries/` | comparison logs (`compare_*.log`) and seed summaries quoted in the paper |
 | `checksums/` | SHA-256 of the 404 raw source files and of the derived Parquet files |
-| `env/` | `pip freeze`, `conda list` and `conda env export` of both environments |
+| `env/` | `pip freeze`, `conda list` and `conda env export` of the three environments (`iot`, `torch`, `tab`) |
 | `paper/` | LaTeX source (`main.tex`, `refs.bib`, IEEEtran) |
-| `docs/REPORT.md` | full lab notebook: protocol, every experiment (§6.1–§6.24), file index |
+| `docs/REPORT.md` | full lab notebook: protocol, every experiment (§6.1–§6.27), file index |
 | `docs/prereg_6.24.md` | pre-registered criteria for the learned-context experiment |
+| `docs/prereg_anomale.md` | pre-registered hypotheses for the Anomal-E re-evaluation |
+| `docs/prereg_diad.md` | pre-registered hypotheses for the CIC IoT-DIAD 2024 experiment |
+| `docs/prereg_tuned.md` | pre-registered hypotheses for the tuned and modern tabular baselines |
 
 ## Experiments
 
@@ -38,6 +41,10 @@ benign capture (CICIoT2023 benign recall 0.36 → 0.83–0.90). Details: `paper/
 | Benign-only anomaly scores | `anomaly_window.py` | `wait_then_anom.sh` | `aggregate_anomwin.py` |
 | IoT-23 benign LOO | `iot23_window.py` | `run_iot23win.sh` | `aggregate_iot23win.py` |
 | Learned per-destination context | `dstctx_ssl.py` | `run_dstctx.sh` | `aggregate_dstctx.py` |
+| Anomal-E, published vs our protocol (UNSW-NB15, IoT-23) | `anomale.py` | `run_anomale.sh` | `aggregate_anomale.py` |
+| CIC IoT-DIAD 2024: capture-label leakage, held-out captures, context | `build_diad.py`, `diad_leak.py`, `diad_window.py` | `run_diad.sh` | `aggregate_diad.py` |
+| Tuned XGBoost / LightGBM / CatBoost, FT-Transformer, TabPFN-2 | `tuned_baselines.py` (env: `setup_tab_env.sh`) | `run_tuned.sh`, `rerun_gpu_s1.sh` | `aggregate_tuned.py` |
+| Confidence intervals and figures | `stats_ci.py` | – | `summaries/stats_ci.log` |
 | Cross-dataset transfer (negative) | `transfer.py` | `run_transfer.sh` | `aggregate_transfer.py` |
 
 All experiments use seeds 42, 1, 2, 3, 4. Each table in the paper is copied from the matching `summaries/compare_*.log`.

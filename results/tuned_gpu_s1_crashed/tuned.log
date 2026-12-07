@@ -1,0 +1,4 @@
+seed=1 rows 2,000,000: fit 1,244,939, validation 272,886, test 482,175
+
+=== task=category (8 classes) labels=1%: fit 12,457 (tuning on 12,457), val 2,729, test 482,175
+  ft[sqrt]       val=0.4406  test macroF1=0.5477  benignR=0.5493  steps=4000  epochs=333.33  train_s=307.4

@@ -1,0 +1,31 @@
+~/miniconda3/envs/tab/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 46,776,697 rows x 37 numeric + 0 categorical features in 7s
+seed=3 rows 2,000,000: fit 1,236,189, validation 279,193, test 484,618
+
+=== task=category (8 classes) labels=1%: fit 12,369 (tuning on 12,369), val 2,791, test 484,618
+  ft[sqrt]       val=0.4513  test macroF1=0.5532  benignR=0.6537  steps=4000  epochs=333.33  train_s=307.5
+  tabpfn         val=0.5049  test macroF1=0.5509  benignR=0.8211  context_rows=9999  val_rows_scored=2791  seconds=7108.5
+
+=== task=category (8 classes) labels=10%: fit 123,618 (tuning on 123,618), val 27,919, test 484,618
+  ft[sqrt]       val=0.4008  test macroF1=0.6323  benignR=0.8290  steps=4000  epochs=33.33  train_s=309.1
+  tabpfn: labels 10% not in --pfn-fractions, skipped
+
+=== task=category (8 classes) labels=100%: fit 1,236,189 (tuning on 300,001), val 279,193, test 484,618
+  ft[sqrt]       val=0.4076  test macroF1=0.6729  benignR=0.8612  steps=18105  epochs=15.0  train_s=1366.2
+  tabpfn: labels 100% not in --pfn-fractions, skipped
+
+=== task=label (34 classes) labels=1%: fit 12,430 (tuning on 12,430), val 2,792, test 484,618
+  ft[sqrt]       val=0.4566  test macroF1=0.4672  benignR=0.6440  steps=4000  epochs=333.33  train_s=308.7
+  tabpfn: 34 classes > 10, skipped
+
+=== task=label (34 classes) labels=10%: fit 123,627 (tuning on 123,627), val 27,918, test 484,618
+  ft[sqrt]       val=0.4258  test macroF1=0.5349  benignR=0.8508  steps=4000  epochs=33.33  train_s=309.3
+  tabpfn: 34 classes > 10, skipped
+
+=== task=label (34 classes) labels=100%: fit 1,236,189 (tuning on 299,997), val 279,193, test 484,618
+  ft[sqrt]       val=0.4029  test macroF1=0.5836  benignR=0.8641  steps=18105  epochs=15.0  train_s=1367.0
+  tabpfn: 34 classes > 10, skipped
+
+tuned.json in ~/ciciot2023/results/tuned_gpu_s3  (11097s)

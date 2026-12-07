@@ -1,0 +1,34 @@
+benign captures 4, clean attack captures 39 (held out 13), other attack captures 84 (held out 25)
+held out: DDoS-ACK_Fragmentation1, DDoS-ACK_Fragmentation4, DDoS-ACK_Fragmentation6, DDoS-ACK_Fragmentation7, DDoS-ICMP_Flood11, DDoS-ICMP_Flood13, DDoS-ICMP_Flood19, DDoS-ICMP_Flood2, DDoS-ICMP_Flood23, DDoS-ICMP_Flood24, DDoS-ICMP_Flood26, DDoS-ICMP_Flood8, DDoS-ICMP_Flood9, DDoS-ICMP_Fragmentation11, DDoS-ICMP_Fragmentation13, DDoS-ICMP_Fragmentation19, DDoS-ICMP_Fragmentation3, DDoS-ICMP_Fragmentation4, DDoS-ICMP_Fragmentation7, DoS-HTTP_Flood1, DoS-SYN_Flood, DoS-SYN_Flood1, DoS-SYN_Flood3, DoS-UDP_Flood, DoS-UDP_Flood12, DoS-UDP_Flood15, DoS-UDP_Flood8, DoS-UDP_Flood9, MITM-ArpSpoofing1, Mirai-greeth_flood13, Mirai-greeth_flood14, Mirai-greeth_flood15, Mirai-greeth_flood16, Mirai-greeth_flood17, Mirai-greeth_flood2, Mirai-greeth_flood22, Mirai-greeth_flood23, Mirai-greeth_flood6
+reading 1,998,324 rows of 27,809,999  19s
+features read 47s
+
+  fold BenignTraffic
+    B1        train 60,000/357,467 test 20,000/195,703  AUROC=0.7407  flagged: benign cap 0.460, attack-capture background 0.869  top Packet Length Min=0.07, Flow IAT Min=0.06, Fwd IAT Total=0.06
+    B1-pib    train 60,000/40,116 test 20,000/26,725  AUROC=0.8591  flagged: benign cap 0.435, attack-capture background 0.917  top Subflow Bwd Packets=0.16, Packet Length Min=0.12, Fwd Packet Length Mean=0.05
+    B1-other  train 60,000/225,269 test 20,000/87,666  AUROC=0.6897  flagged: benign cap 0.479, attack-capture background 0.890  top Packet Length Min=0.12, Fwd IAT Total=0.10, Bwd Init Win Bytes=0.08
+    B2 capture label: flagged benign cap 0.497, background 0.901, background of attack hosts 0.949, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.002, background of attack hosts 0.437, attack (recall) 0.972
+
+  fold BenignTraffic1
+    B1        train 60,000/357,467 test 20,000/195,703  AUROC=0.9567  flagged: benign cap 0.079, attack-capture background 0.857  top Bwd Packet/Bulk Avg=0.04, Flow IAT Min=0.04, RST Flag Count=0.04
+    B1-pib    train 60,000/40,116 test 20,000/26,725  AUROC=0.9774  flagged: benign cap 0.054, attack-capture background 0.899  top Subflow Bwd Packets=0.14, Packet Length Min=0.13, Fwd Packet Length Mean=0.07
+    B1-other  train 60,000/225,269 test 20,000/87,666  AUROC=0.9628  flagged: benign cap 0.070, attack-capture background 0.859  top Packet Length Std=0.05, Packet Length Min=0.05, Average Packet Size=0.05
+    B2 capture label: flagged benign cap 0.123, background 0.891, background of attack hosts 0.950, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.001, background 0.002, background of attack hosts 0.429, attack (recall) 0.971
+
+  fold BenignTraffic2
+    B1        train 60,000/357,467 test 20,000/195,703  AUROC=0.9589  flagged: benign cap 0.070, attack-capture background 0.858  top Bwd Packet Length Max=0.05, Flow IAT Min=0.05, Bwd Packet Length Min=0.04
+    B1-pib    train 60,000/40,116 test 20,000/26,725  AUROC=0.9778  flagged: benign cap 0.058, attack-capture background 0.902  top Subflow Bwd Packets=0.18, Packet Length Min=0.13, Fwd Packet Length Mean=0.07
+    B1-other  train 60,000/225,269 test 20,000/87,666  AUROC=0.9624  flagged: benign cap 0.070, attack-capture background 0.857  top Average Packet Size=0.06, Packet Length Std=0.06, Packet Length Min=0.05
+    B2 capture label: flagged benign cap 0.124, background 0.895, background of attack hosts 0.950, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.002, background of attack hosts 0.446, attack (recall) 0.971
+
+  fold BenignTraffic3
+    B1        train 60,000/357,467 test 20,000/195,703  AUROC=0.9541  flagged: benign cap 0.088, attack-capture background 0.860  top Bwd Packet Length Max=0.05, Bwd Packet/Bulk Avg=0.04, Flow IAT Min=0.04
+    B1-pib    train 60,000/40,116 test 20,000/26,725  AUROC=0.9737  flagged: benign cap 0.095, attack-capture background 0.914  top Subflow Bwd Packets=0.15, Packet Length Min=0.14, Fwd Packet Length Mean=0.08
+    B1-other  train 60,000/225,269 test 20,000/87,666  AUROC=0.9599  flagged: benign cap 0.076, attack-capture background 0.854  top Fwd IAT Total=0.08, Average Packet Size=0.06, Packet Length Min=0.05
+    B2 capture label: flagged benign cap 0.165, background 0.905, background of attack hosts 0.959, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.002, background of attack hosts 0.429, attack (recall) 0.970
+
+diad_leak.json in ~/ciciot2023/results/diadleak_s1  (106s)

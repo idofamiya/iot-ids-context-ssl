@@ -1,20 +1,17 @@
-% Draft started 2026-11-29 from REPORT.md (sections 6.1-6.24).
-% Every number is taken from REPORT.md / compare_*.log; the section in brackets after each claim (e.g. [R6.19]) is the source.
-% Remove the [R...] source tags before submission.
 \documentclass[conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
 \usepackage{booktabs,multirow,amsmath,amssymb,graphicx,xcolor,siunitx,array}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\src}[1]{\textcolor{gray}{\scriptsize[R#1]}}
 \sisetup{detect-weight=true}
 
 \begin{document}
 
 \title{Context, Not Representation: A Controlled Study of\\ Self-Supervised Learning for IoT Intrusion Detection}
 
-\author{\IEEEauthorblockN{\TODO{authors}}
-\IEEEauthorblockA{\TODO{affiliation}}}
+\author{\IEEEauthorblockN{Amiya Kumar Sahu}
+\IEEEauthorblockA{Department of Computer Science and Applications\\
+Sambalpur University, Jyoti Vihar, Burla, Odisha 768019, India\\
+Email: amiyakumar20072@gmail.com}}
 
 \maketitle
 
@@ -25,15 +22,20 @@ in turn, and compares every network with gradient-boosted trees on the same samp
 IoT-23 we evaluate contrastive and masked-feature pretraining on single flows, a set-transformer encoder pretrained on multi-flow
 windows, benign-only anomaly scores, and a set encoder that learns per-destination context from raw past-only flows. On single flows
 and windows, pretraining improves a network over random initialisation (+0.01 to +0.06 macro-F1 at few labels), but it never beats
-XGBoost on hand-made aggregates, and it loses most clearly with 1\% of the labels, where SSL should help most. The large gains come
+XGBoost on hand-made aggregates, and it loses most clearly with 1\% of the labels, where SSL should help most. The baseline is not
+a strawman: Optuna-tuned XGBoost, LightGBM and CatBoost score below it, because tuning on held-out captures overfits them, and
+FT-Transformer only matches the SSL network, and TabPFN-2 stays below XGBoost. The large gains come
 from context instead: statistics over neighbouring flows, in particular the number of distinct sources and ports reaching one
-destination, cut DoS$\to$DDoS confusion from 17--39\% to 2--6\% and survive real mixed traffic with past-only windows. A learned
+destination, cut DoS$\to$DDoS confusion from 17--39\% to 4--6\% and survive real mixed traffic with past-only windows. A learned
 encoder over the same flows recovers part of this gain but stays 0.04--0.10 behind the hand-made counts on every seed with all labels, its embedding
 adds nothing to them, and pretraining makes it worse on average. For unseen benign traffic, averaging
-per-flow decisions over 100 flows recognises the hardest capture at 0.83--0.90 recall, while every learned representation reaches
-0.28--0.61. We also show that two protocol details change conclusions: labels that exist in fewer than four captures make
+per-flow decisions over 100 flows recognises the hardest capture at 0.83--0.90 recall, while fine-tuned and linearly probed SSL
+encoders reach 0.28--0.61, and benign-only SSL scores rank it worst of all detectors. We also show that two protocol details change conclusions: labels that exist in fewer than four captures make
 window-level gains look 6$\times$ larger than they are, and on IoT-23 the ``benign'' flows of the hardest captures are emitted by
-the infected device itself, so no behavioural model can separate them. We release the protocol and code.
+the infected device itself, so no behavioural model can separate them. On CIC IoT-DIAD 2024 the per-capture labels leak:
+ordinary traffic recorded during an attack is separable from benign captures (AUROC 0.90), so a detector trained on those labels
+flags 87\% of it, while past-only context makes per-flow detection of unseen
+flood captures more stable. We release the protocol and code.
 \end{abstract}
 
 \section{Introduction}
@@ -71,18 +73,23 @@ five seeds. Within this protocol we ask four questions.
 
 \textbf{Findings.} Pretraining helps networks but not detectors: SCARF, VIME-style masking and a set-transformer pretrained on
 windows beat the same network from scratch by +0.01 to +0.06 macro-F1 at few labels, but never beat XGBoost on the same
-information, and lose most clearly with 1\% of the labels, where SSL should help most. The large gains come from context instead:
-counts of distinct sources and ports reaching a destination cut DoS$\to$DDoS errors from 17--39\% to 2--6\%, also on mixed traffic
+information, and lose most clearly with 1\% of the labels, where SSL should help most. The tree baseline is not a weak one:
+tuning XGBoost, LightGBM or CatBoost on held-out validation captures lowers their test score by 0.01--0.03, and FT-Transformer and
+TabPFN-2 do not reach it either. The large gains come from context instead:
+counts of distinct sources and ports reaching a destination cut DoS$\to$DDoS errors from 17--39\% to 4--6\%, also on mixed traffic
 with past-only windows. These counts cannot simply be learned instead: a set transformer over the raw past-only flows to each
 destination, which can compare but never read addresses and ports, learns the ``many sources $\to$ DDoS'' direction but stays 0.04
 (5 classes) to 0.10 (11 classes) behind XGBoost on the hand-made counts on every seed with all labels, and here pretraining hurts rather than
 helps. For unseen benign traffic
 the most robust detector is the simplest: averaging the decisions of a per-flow model over 100 flows recognises the hardest
-CICIoT2023 capture at 0.83--0.90 benign recall, whereas models that summarise the flows first (window XGBoost, SSL encoders)
-reach 0.28--0.61, and benign-only anomaly scores do no better than voting when compared at the same attack recall. Finally, two protocol
+CICIoT2023 capture at 0.83--0.90 benign recall, whereas models that summarise the flows first (window XGBoost, supervised SSL
+encoders) reach 0.28--0.61, and benign-only anomaly scores do no better than voting when compared at the same attack recall. Finally, two protocol
 details change conclusions: in-capture block splits make a window network's 34-class gain look about $6\times$ larger than it is
 on whole-file labels, and on IoT-23 the hardest ``benign'' captures are sent by the infected device itself, so no behavioural model
-can separate them.
+can separate them. A published self-supervised graph detector, Anomal-E, fits the same pattern: its gain reproduces under its own
+protocol, but on UNSW-NB15 an untrained encoder or the plain mean of the endpoints' flows does as well as the learned embedding, and on
+IoT-23 most of the gain disappears once whole captures are held out. On a timestamped testbed (CIC IoT-DIAD 2024), the dataset's per-capture
+labels can be learned from ordinary background traffic, and per-flow relabelling is needed before any per-flow result means much.
 
 \textbf{Contributions.}
 \begin{itemize}
@@ -90,18 +97,20 @@ can separate them.
         tree baselines (Section~\ref{sec:protocol}).
   \item A controlled comparison of SSL against XGBoost on single flows, windows and benign-only anomaly scores
         (Sections~\ref{sec:ssl-flow}, \ref{sec:ssl-window}, \ref{sec:anomaly}) and learned per-destination context
-        (Section~\ref{sec:learned-ctx}), with pre-registered criteria for the last experiments.
+        (Section~\ref{sec:learned-ctx}), with pre-registered criteria for the last experiments, and a re-evaluation of a
+        published self-supervised detector under its own protocol and ours (Section~\ref{sec:anomale}).
   \item Evidence that per-destination context, not learned representation, is what separates DoS from DDoS, and that it is causal
         and survives mixed traffic (Section~\ref{sec:context}).
-  \item Evidence that decision voting, alone or in conjunction with a kNN score, is the most robust detector of unseen benign
-        traffic, and an analysis of why summary-based models fail there (Section~\ref{sec:benign}).
+  \item Evidence that decision voting is the most robust detector of unseen benign traffic at matched attack recall, and an
+        analysis of why summary-based models fail there (Section~\ref{sec:benign}).
   \item Two benchmarking findings: the inflation from labels with in-capture splits, and a labelling convention that makes
-        IoT-23's hardest benign captures unlearnable by behaviour (Sections~\ref{sec:ssl-window}, \ref{sec:benign}).
+        IoT-23's hardest benign captures unlearnable by behaviour (Sections~\ref{sec:ssl-window}, \ref{sec:benign}), and
+        evidence that per-capture labels leak through non-attack traffic on CIC IoT-DIAD 2024 (Section~\ref{sec:diad}).
 \end{itemize}
 Code, logs and pre-registrations are released (see Reproducibility).
 
 \textbf{Outline.} Section~\ref{sec:related} reviews related work, Section~\ref{sec:protocol} the data and protocol, and
-Section~\ref{sec:methods} the models. Sections~\ref{sec:ssl-flow}--\ref{sec:learned-ctx} report the experiments, and
+Section~\ref{sec:methods} the models. Sections~\ref{sec:ssl-flow}--\ref{sec:diad} report the experiments, and
 Section~\ref{sec:discussion} discusses why SSL did not help, what generalises, and the limitations.
 
 \section{Related work}\label{sec:related}
@@ -165,39 +174,45 @@ $\approx 99\%$ figures: the per-attack CSV release has 39 instead of 46 features
 \subsection{Datasets}
 \textbf{CICIoT2023} \cite{neto2023ciciot}: the per-attack CSV release, 46.8\,M flows, 34 labels (33 attacks + benign) in 8
 categories, 39 features; DDoS is 73\% of the rows. Fifteen labels exist in a single capture file and benign traffic in four. The
-CSVs have no timestamps or host identifiers, and rows are not time-ordered. \src{4}
+CSVs have no timestamps or host identifiers, and rows are not time-ordered.
 \textbf{BoT-IoT} \cite{koroniotis2019botiot}: 71.4\,M flows in 72 time-ordered files of one testbed, with \texttt{stime},
 \texttt{saddr} and \texttt{daddr}; DoS and DDoS use the same 8 hosts. We sample up to 50k flows per label (360k flows, 11 labels,
-5 categories). \src{6.17}
+5 categories).
 \textbf{IoT-23} \cite{garcia2020iot23}: Zeek connection logs from 20+ captures, each of one infected device with its benign
-traffic. \src{6.21}
+traffic.
 UNSW-NB15 \cite{moustafa2015unsw} and MQTT-IoT-IDS2020 are used only as sanity checks: under our protocol they are solved with 1\%
-of the labels. \src{6.6, 6.16}
+of the labels. UNSW-NB15 also hosts the re-evaluation of Anomal-E (Section~\ref{sec:anomale}), because that method needs host addresses.
+\textbf{CIC IoT-DIAD 2024} \cite{rabbani2024diad}: 132 timestamped CICFlowMeter captures (27.8\,M flows, 77 features) of a
+smart-home testbed with host addresses; we relabel five flood families per flow and use it to test context and label leakage
+(Section~\ref{sec:diad}).
 
 \subsection{Protocol}
 \begin{itemize}
   \item \textbf{Whole-file split.} For labels with $\geq 4$ capture files, whole files are held out until about 20\% of the label's
         rows are in test; labels in fewer files get a contiguous in-file block split (last 20\% of each file). The split is per
-        label and shared by all tasks. \src{5}
+        label and shared by all tasks.
   \item \textbf{Leave-one-benign-capture-out (LOO).} Each benign capture is the test benign set in turn, with all other benign
-        captures in training. This measures false alarms on unseen normal traffic, which a seed average hides. \src{6.7}
+        captures in training. This measures false alarms on unseen normal traffic, which a seed average hides.
   \item \textbf{Block-split labels reported separately}, because their test rows come from the same capture as training rows
-        (Section~\ref{sec:ssl-window}). \src{6.22}
+        (Section~\ref{sec:ssl-window}).
   \item \textbf{Fixed training budgets} for networks (15 epochs, clipped to 1{,}500--6{,}000 steps, final weights): validation rows
-        from the training captures are too easy to be useful for early stopping. \src{6.12, 6.13}
+        from the training captures are too easy to be useful for early stopping.
   \item \textbf{Paired comparisons.} Every method sees the same samples, split and label subset per seed; we report the mean
-        difference and the number of seeds (of 42, 1, 2, 3, 4) on which it is positive, written $[k/5]$.
+        difference and the number of seeds (of 42, 1, 2, 3, 4) on which it is positive, written $[k/5]$. Intervals in square
+        brackets with two bounds are 95\% Student-$t$ confidence intervals over the five seeds (for differences: of the paired
+        per-seed differences).
   \item \textbf{Metrics.} Macro-F1 (accuracy is dominated by DDoS), per-class F1, benign and attack recall, and for benign
-        generalisation the benign recall at 99\% attack recall (a threshold-free ranking measure).
+        generalisation the benign recall at 99\% attack recall (a threshold-free ranking measure). DoS$\to$DDoS (DDoS$\to$DoS)
+        is the share of DoS (DDoS) test samples predicted as DDoS (DoS) in the category task.
 \end{itemize}
 \textbf{Leakage checks.} On CICIoT2023, moving from a random to a file split and dropping the suspect features \texttt{IAT} and
 \texttt{Number} each change macro-F1 by $\leq 0.01$, so there is no single-feature shortcut; all CICIoT2023 results drop both
 features. XGBoost (100 rounds, depth 8) and Random Forest are tied within one standard deviation; we use XGBoost.
-\src{6.2, 6.3}
 
 \begin{table}[t]
 \centering
-\caption{Single-flow XGBoost under the final protocol (CICIoT2023, file split, $-$IAT $-$Number, 5 seeds). \src{6.3, 6.7}}
+\caption{Single-flow XGBoost under the final protocol (CICIoT2023, file split, $-$IAT $-$Number, 5 seeds, no class weighting).
+Benign LOO: each benign capture held out in turn.}
 \label{tab:baseline}
 \begin{tabular}{lcc}
 \toprule
@@ -315,16 +330,20 @@ rows or windows of every class (at least 10 per class); every method in a compar
 per-class F1, benign and attack recall at the model's threshold (0.5 for classifiers, the inner-LOO threshold for anomaly scores),
 AUROC, and benign recall at 99\% attack recall, i.e.\ the share of benign test windows scoring below the 1st percentile of the attack
 scores; the last is a ranking measure that does not depend on calibration. Differences between methods are paired per seed; we
-report their mean and the number of seeds on which they are positive.
+report their mean, a 95\% confidence interval $\bar d \pm t_{0.975,4}\, s_d/\sqrt{5}$, and the number of seeds on which they are
+positive. The seed is the resampling unit because it changes which captures are held out, which dominates the variance; per-row
+predictions were not stored, so we do not bootstrap test rows, and with five seeds a percentile bootstrap would understate the width.
+The intervals are therefore conservative for row-level noise but only approximate for unseen captures.
 
 \section{SSL on single flows}\label{sec:ssl-flow}
 We pretrain a 4$\times$256 MLP with SCARF \cite{bahri2022scarf} (contrastive, feature corruption 0.6) or VIME-style masking
 \cite{yoon2020vime} (30\% corruption, predict mask + reconstruct) on the 1.5\,M unlabelled training flows, then fine-tune on
-1\%, 10\% or 100\% of the labels. \src{6.11--6.14}
+1\%, 10\% or 100\% of the labels.
 
 \begin{table}[t]
 \centering
-\caption{Single flows, CICIoT2023, macro-F1 (5 seeds, $\sqrt{}$ class weighting, fixed budget). \src{6.12, 6.13}}
+\caption{Single flows, CICIoT2023, macro-F1 (5 seeds, $\sqrt{}$ class weighting, fixed budget). Same test rows as
+Table~\ref{tab:baseline}; XGBoost is higher there because of the $\sqrt{}$ weighting.}
 \label{tab:ssl-flow}
 \begin{tabular}{llccc}
 \toprule
@@ -341,11 +360,64 @@ Task & Labels & SCARF ft & scratch & XGBoost \\
 \end{tabular}
 \end{table}
 
-Pretraining beats the same network from scratch by +0.004 to +0.021 on 5/5 seeds in every few-label cell, and SCARF and VIME are
-tied ($|\Delta| \leq 0.01$). XGBoost wins every cell on every seed (Table~\ref{tab:ssl-flow}). Adding the 256-d SCARF embedding to
+Pretraining beats the same network from scratch by +0.004 to +0.021 on 5/5 seeds in every few-label cell (the 95\% intervals
+exclude zero in all of them except category at 10\%, $+0.018$ [$-0.011$, $+0.046$]), and SCARF and VIME are
+tied ($|\Delta| \leq 0.01$). XGBoost wins every cell on every seed (Table~\ref{tab:ssl-flow}, Fig.~\ref{fig:label-eff}a): SCARF ft
+$-$ XGBoost ranges from $-0.006$ [$-0.007$, $-0.004$] (binary, 100\%) to $-0.063$ [$-0.079$, $-0.048$] (category, 1\%), and no
+interval reaches zero. Adding the 256-d SCARF embedding to
 XGBoost's input changes macro-F1 by $-0.001$ to $-0.018$. The cheapest improvement for unseen benign traffic is not a representation
-but $\sqrt{}$ class weighting, which raises XGBoost's benign recall from 0.76 to 0.92 at a cost of 0.3--0.5 points of attack
-recall. \src{6.12, 6.13}
+but $\sqrt{}$ class weighting: on the binary task under the file split it raises XGBoost's benign recall from 0.76 to 0.92 (mean
+of 5 seeds; from 0.60 to 0.79 on the seed whose test set holds the unseen \texttt{BenignTraffic} capture) at a cost of 0.3--0.5
+points of attack recall.
+
+\textbf{Is the tree baseline a strawman?} XGBoost in Table~\ref{tab:ssl-flow} uses one fixed configuration (depth 8, learning
+rate 0.1, early stopping on the validation captures). On the same rows, label subsets and seeds we therefore also ran
+gradient-boosted trees tuned with Optuna \cite{akiba2019optuna} (TPE, 25 trials or 15 minutes per model and cell, objective =
+macro-F1 on the whole-file validation split, class weighting part of the search): XGBoost, LightGBM \cite{ke2017lightgbm} and
+CatBoost \cite{prokhorenkova2018catboost}. We also ran two modern tabular models: FT-Transformer \cite{gorishniy2021revisiting}
+(default configuration, trained from scratch with the SSL table's budget and weighting) and the tabular foundation model
+TabPFN-2 \cite{hollmann2025tabpfn} (category task, 1\% labels, a stratified 10{,}000-row context; its inference over the
+$\approx$480k test rows takes about two hours per cell on our GPU). Hypotheses and budgets were pre-registered.
+Table~\ref{tab:tuned} shows the result. No tuned model beats the reference XGBoost: tuned XGBoost is $0.014$--$0.031$ lower in every cell,
+and LightGBM and CatBoost are no better. Tuning raises the \emph{validation} macro-F1 by $0.06$--$0.14$, so the search fits the
+few held-out validation captures, and the gain does not carry over to the test captures. Even the trial with the best \emph{test}
+score is at most $+0.012$ above the default. FT-Transformer lands at the level of the SSL network (FT $-$ SCARF ft between
+$-0.023$ and $+0.009$), not at XGBoost's. TabPFN-2 beats SCARF ft by $+0.025$ (5/5 seeds) but stays below the default XGBoost
+($-0.038$ [$-0.074$, $-0.002$]). One pre-registered hypothesis, that a tuned XGBoost beats SCARF in every cell, therefore fails
+(3/6 cells): it named the weaker tree model. Against the reference XGBoost, SCARF ft loses on every seed in every cell
+($-0.018$ to $-0.063$).
+
+\begin{table}[t]
+\centering
+\caption{Tuned and modern tabular baselines on the rows of Table~\ref{tab:ssl-flow}, macro-F1 (mean of 5 seeds). XGB: the
+reference configuration of Table~\ref{tab:ssl-flow}; -T: tuned with 25 Optuna trials on the whole-file validation split;
+FT-T: FT-Transformer; PFN: TabPFN-2 (category task, 1\% labels only).}
+\label{tab:tuned}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llccccccc}
+\toprule
+Task & Lab. & SCARF & XGB & XGB-T & LGBM-T & Cat-T & FT-T & PFN \\
+\midrule
+\multirow{3}{*}{Cat.} & 1\% & 0.544 & \textbf{0.608} & 0.592 & 0.588 & 0.582 & 0.554 & 0.570 \\
+ & 10\% & 0.605 & \textbf{0.640} & 0.612 & 0.617 & 0.616 & 0.606 & -- \\
+ & 100\% & 0.641 & \textbf{0.680} & 0.654 & 0.655 & 0.614 & 0.643 & -- \\
+\midrule
+\multirow{3}{*}{Label} & 1\% & 0.488 & \textbf{0.515} & 0.483 & 0.494 & 0.503 & 0.468 & -- \\
+ & 10\% & 0.542 & \textbf{0.561} & 0.535 & 0.545 & 0.527 & 0.519 & -- \\
+ & 100\% & 0.567 & \textbf{0.584} & 0.570 & 0.583 & 0.559 & 0.565 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_label_efficiency.pdf}
+\caption{CICIoT2023, 8-class task: macro-F1 of each network minus XGBoost on the same seed, test rows and label subset (mean and
+95\% confidence interval over 5 seeds). (a) Single flows, $\sqrt{}$ weighting (Table~\ref{tab:ssl-flow}); (b) windows of 100 flows,
+no weighting (Table~\ref{tab:ssl-window}). Points are offset horizontally for legibility.}
+\label{fig:label-eff}
+\end{figure}
 
 \section{Context separates DoS from DDoS}\label{sec:context}
 DoS and DDoS floods differ in the number of sources, which a single flow does not show. We therefore give the classifier statistics
@@ -353,17 +425,19 @@ of neighbouring flows.
 
 \textbf{Label-pure windows (CICIoT2023).} A window is $W$ neighbouring flows of one capture; the window model uses per-feature
 mean/std/min/max. At $W{=}100$, 8-class macro-F1 rises from 0.742 (single flow) to 0.909 and DoS$\to$DDoS errors fall from 0.20
-to 0.05 ($\sqrt{}$; 5/5 seeds). Voting over 100 independent per-flow decisions reaches only 0.796 and leaves DoS$\to$DDoS at 0.21:
-the gain is in the joint statistics, not in averaging. \src{6.15}
+[0.16, 0.25] to 0.05 [0.01, 0.08] ($\sqrt{}$; 5/5 seeds; without weighting from 0.39 [0.35, 0.44] to 0.06 [0.02, 0.10]). These single-flow scores are measured at the class balance of
+the window sample (up to 10{,}000 windows per label) and are therefore not comparable with Table~\ref{tab:baseline}. Voting over 100
+independent per-flow decisions reaches only 0.796 and leaves DoS$\to$DDoS at 0.21: the gain is in the joint statistics, not in
+averaging.
 
 \textbf{Mixed traffic with per-flow labels (BoT-IoT).} Each flow keeps its own label; its context is computed from all flows in
 the same time slice, to the same destination, or from the same source, without labels. 92--94\% of benign test flows share a slice
-with attack traffic. With past-only windows $(t-D, t]$ the result is causal and deployable (Table~\ref{tab:context}). \src{6.17, 6.18}
+with attack traffic. With past-only windows $(t-D, t]$ the result is causal and deployable (Table~\ref{tab:context}).
 
 \begin{table}[t]
 \centering
 \caption{BoT-IoT, per-flow XGBoost with label-free context, $\sqrt{}$ weighting, 5 seeds. Past-only (trailing) windows unless
-noted. \src{6.17, 6.18}}
+noted.}
 \label{tab:context}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\columnwidth}{!}{%
@@ -383,19 +457,31 @@ per host, 10\,s, look-ahead & 0.968 & 0.915 & 0.018 \\
 \end{table}
 
 The most important features are the numbers of distinct destination ports, source ports and source IPs reaching the same
-destination, and its flow count, i.e.\ ``how many sources attack this victim now''. Benign recall stays at 0.99--1.00, and
-removing look-ahead costs only 0.015 on the 5-class task. \src{6.17, 6.18}
+destination, and its flow count, i.e.\ ``how many sources attack this victim now''. Benign recall stays at 0.99--1.00. With
+past-only windows DoS$\to$DDoS falls from 0.17 to 0.05 with per-host context (paired change $-0.119$ [$-0.150$, $-0.088$],
+5/5 seeds; Fig.~\ref{fig:dos-ddos}); the look-ahead bins reach 0.02 (last row of Table~\ref{tab:context}),
+and removing look-ahead costs only 0.015 macro-F1 on the 5-class task. Every context set in Table~\ref{tab:context} improves
+5-class macro-F1 by $+0.056$ to $+0.073$ and 11-class macro-F1 by $+0.11$ to $+0.16$ over the flow alone, with all intervals above
+zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_dos_ddos.pdf}
+\caption{BoT-IoT, category task, $\sqrt{}$ weighting: share of DoS test flows predicted as DDoS. Large markers: mean with 95\%
+confidence interval over 5 seeds; small dots: individual seeds. Blue: causal (past-only) context; orange: look-ahead bins.}
+\label{fig:dos-ddos}
+\end{figure}
 
 \section{SSL on windows, and the block-split trap}\label{sec:ssl-window}
 If context matters, an encoder of the raw flows of a window might learn more than four summary statistics. We pretrain a
 permutation-invariant set transformer \cite{lee2019settransformer} (row MLP, 2 layers, [mean, max] pooling) on unlabelled
 CICIoT2023 windows with masking plus an InfoNCE loss between two random half-windows, then fine-tune (ft), train from scratch,
-or probe it linearly. \src{6.20}
+or probe it linearly.
 
 \begin{table}[t]
 \centering
 \caption{Windows, CICIoT2023, macro-F1 (5 seeds, no weighting). Bottom: the 34-class gain with and without the 17 labels that
-exist in $<4$ captures. \src{6.20, 6.22}}
+exist in $<4$ captures.}
 \label{tab:ssl-window}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcccc}
@@ -419,45 +505,65 @@ Label (17 file-split), 100 & 1\% & \textbf{0.924} & 0.893 & 0.867 & 0.894 \\
 
 Pretraining again helps the network (ft $-$ scratch +0.010 to +0.056 at $W{=}10$, 5/5 seeds in every category and label cell), and the
 pretrained models make the fewest DoS/DDoS errors with 1\% labels (DoS$\to$DDoS 0.06 vs 0.11 for XGBoost). But the fine-tuned
-encoder only ties XGBoost at $W{=}10$ and loses at 1\% labels at $W{=}100$ ($0.752$ vs $0.806$, 0/5 seeds), see
-Table~\ref{tab:ssl-window}. \src{6.20}
+encoder only ties XGBoost at $W{=}10$ and loses at 1\% labels at $W{=}100$ ($0.752$ vs $0.806$, $-0.054$ [$-0.110$, $+0.002$],
+0/5 seeds; the interval just reaches zero because one seed is far worse than the others), see Table~\ref{tab:ssl-window} and
+Fig.~\ref{fig:label-eff}b. With all labels the three window models are indistinguishable (ft $-$ XGBoost $+0.002$ [$-0.003$,
+$+0.007$]).
 
-The one apparent win, +0.040 on the 34-class task at $W{=}100$ (5/5 seeds), is reached equally without pretraining (+0.037), and it
+The one apparent win, +0.040 [+0.010, +0.069] on the 34-class task at $W{=}100$ (5/5 seeds), is reached equally without pretraining
+(+0.037 [+0.010, +0.064]), and it
 is concentrated in the 17 labels that exist in fewer than four captures and therefore get an in-file block split. Removing them
-shrinks the gain to +0.007 [5/5] for ft and +0.003 [3/5] for scratch; it sits only in the SYN/TCP floods, and XGBoost is ahead by
+shrinks the gain to +0.007 [+0.003, +0.010] (5/5) for ft and +0.003 [$-0.004$, +0.010] (3/5) for scratch; it sits only in the SYN/TCP floods, and XGBoost is ahead by
 0.03 to 0.06 at 1\% labels. In relative terms the network still removes $\approx$18\% of XGBoost's remaining error, so capture
 fingerprinting is not proven, but a +0.04 that is measured partly inside capture sessions should not be reported as a
-generalising gain. \src{6.22}
+generalising gain.
 
 \section{Unseen benign traffic}\label{sec:benign}
 
 \subsection{CICIoT2023: vote, do not summarise}
 Under benign LOO with $W{=}100$ windows (Table~\ref{tab:benign}), the window XGBoost recognises only 0.36 of the unseen
 \texttt{BenignTraffic} capture, while the same per-flow model with mean-probability voting over the 100 flows reaches 0.83
-($\sqrt{}$) or 0.90 (balanced weights), 5/5 seeds. The other three benign captures are recognised by every model ($\geq 0.98$). The
+($\sqrt{}$) or 0.90 (balanced weights), 5/5 seeds (Fig.~\ref{fig:unseen-benign}). The paired gain over the window model is $+0.466$
+[$+0.460$, $+0.473$] in benign recall for $-0.018$ attack recall; at equal attack recall (0.99) it is $+0.070$ [$+0.065$,
+$+0.075$]. The other three benign captures are recognised by every model ($\geq 0.98$). The
 window statistics of the unseen capture fall outside the range of the three training captures, whereas independent per-flow
 decisions degrade gracefully. No SSL variant changes this: the best network, a linear head on the frozen pretrained embedding,
 reaches 0.51--0.61; fine-tuned networks reach 0.28--0.31, and pretraining on the target's own unlabelled traffic (transductive)
-does not help. \src{6.19, 6.20}
+does not help. Voting beats the linear probe by $+0.31$ [$+0.27$, $+0.35$] ($\sqrt{}$) and the fine-tuned encoder by $+0.53$
+[$+0.52$, $+0.54$], and at 99\% attack recall by $+0.16$ [$+0.14$, $+0.18$] and $+0.16$ [$+0.12$, $+0.20$].
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_unseen_benign.pdf}
+\caption{Benign leave-one-capture-out, CICIoT2023, $W{=}100$, binary, $\sqrt{}$ weighting where applicable: benign recall on the
+unseen \texttt{BenignTraffic} capture. (a) At each model's own threshold, against attack recall averaged over the four folds;
+(b) at the threshold that keeps 99\% attack recall. Mean and 95\% confidence interval over 5 seeds (small dots in (b): seeds; many
+intervals are narrower than the marker). Benign-only SSL is the reconstruction score; the kNN-in-embedding score is similar
+(Table~\ref{tab:benign}).}
+\label{fig:unseen-benign}
+\end{figure*}
 
 \begin{table}[t]
 \centering
-\caption{Benign LOO, CICIoT2023, $W{=}100$, binary, 5 seeds $\times$ 4 folds. Benign recall on the hardest unseen capture at
-threshold 0.5 and at 99\% attack recall. \src{6.19, 6.20, 6.23}}
+\caption{Benign LOO, CICIoT2023, $W{=}100$, binary, 5 seeds $\times$ 4 folds. Benign recall on the hardest unseen capture
+(\texttt{BenignTraffic}) and attack recall (fold mean) at each model's threshold (0.5 for classifiers, the inner-LOO 99th
+percentile for benign-only scores), and benign recall at 99\% attack recall (threshold-free). $\sqrt{}$ weighting; a second value
+is balanced weighting. SSL encoders with 100\% labels. Single-flow numbers use the class balance of the window sample.
+}
 \label{tab:benign}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
-Model & Benign recall & @ attack R 0.99 \\
+Model & Benign R & Attack R & Benign R @ attack R 0.99 \\
 \midrule
-single flow ($W{=}1$) & 0.53 & 0.35 \\
-window XGBoost & 0.36--0.38 & 0.77 \\
-SSL set encoder, ft & 0.28--0.31 & 0.68 \\
-SSL set encoder, linear probe & 0.51--0.61 & 0.68 \\
-benign-only kNN on aggregates & 0.98 & 0.82 \\
-benign-only SSL (recon.\ / kNN) & 0.88 / 0.90 & 0.46 / 0.42 \\
-\textbf{vote over 100 flows} & \textbf{0.83 / 0.90} & \textbf{0.84} \\
-vote AND kNN agree & \textbf{0.985} & -- \\
+single flow ($W{=}1$) & 0.53 & 0.971 & 0.35 \\
+window XGBoost & 0.36 / 0.38 & 0.997 / 0.996 & 0.77 \\
+SSL set encoder, ft & 0.30 / 0.31 & 0.997 & 0.68 \\
+SSL set encoder, linear probe & 0.52 / 0.61 & 0.993 & 0.68 \\
+benign-only kNN on aggregates & 0.98 & 0.948 & 0.82 \\
+benign-only SSL (recon.\ / kNN) & 0.88 / 0.90 & 0.938 / 0.935 & 0.46 / 0.42 \\
+\textbf{vote over 100 flows} & \textbf{0.83 / 0.90} & 0.979 / 0.972 & \textbf{0.84} \\
+vote AND kNN agree & 0.985 & 0.947 & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -466,20 +572,23 @@ vote AND kNN agree & \textbf{0.985} & -- \\
 A natural SSL use is to model benign traffic only. We fit Isolation Forest \cite{liu2008iforest}, kNN distance on window
 aggregates, kNN over individual flows, and a set encoder pretrained on benign windows only (reconstruction error, or kNN in
 embedding space), with thresholds set by an inner leave-one-benign-capture-out (99th percentile). None matches voting at equal
-attack recall on \texttt{BenignTraffic} (best: kNN on aggregates 0.819 vs 0.840, $-0.021$ [0/5]); the SSL scores are the weakest
-(0.42--0.46). The one useful combination is a conjunction: flag a window only if voting and the kNN score agree. It raises
-\texttt{BenignTraffic} benign recall from 0.827 to 0.985 (+0.158 [5/5]) for $-0.032$ attack recall, which is lost almost entirely
-on low-volume Web, Spoofing, Recon and BruteForce windows that look benign to a density score. With one attack category left out
+attack recall on \texttt{BenignTraffic} (best: kNN on aggregates 0.819 vs 0.840, $-0.021$ [$-0.023$, $-0.018$], 0/5); the SSL
+scores are the weakest (0.42--0.46, $-0.38$ to $-0.42$ below voting). At their own thresholds the benign-only scores sit at a different operating point: the kNN score on aggregates keeps
+0.984 of \texttt{BenignTraffic} but only 0.948 of the attacks (Table~\ref{tab:benign}). Flagging a window only if voting and the kNN
+score agree gives the same trade (benign recall 0.827 $\to$ 0.985, +0.158 [5/5], for $-0.032$ attack recall), so the conjunction
+adds nothing over the kNN score alone (paired difference $+0.000$ in benign and $-0.001$ in attack recall); the attack recall is lost almost entirely on low-volume Web, Spoofing, Recon and BruteForce
+windows that look benign to a density score. With one attack category left out
 of training, the benign-only scores do not catch it better than the closed-set XGBoost (0 of 7 categories pass a +0.2 margin; the
 best gain is +0.14 on BruteForce), because XGBoost already flags most of an unseen category (Spoofing 0.78, Web 0.75). Thresholds
-learned on three benign captures transfer poorly to a fourth (relative std 0.07--0.48 across inner folds). \src{6.23}
+learned on three benign captures transfer poorly to a fourth (relative std 0.07--0.48 across inner folds).
 
 \subsection{IoT-23: a labelling convention}
 On IoT-23, benign LOO with past-only per-host context and per-host voting fails for every model: benign recall on the three hard
 captures is $\leq 0.016$, and within-fold AUROC is 0.19--0.47, i.e.\ worse than chance. 99.3--100\% of these captures' benign flows
 are sent by the infected device itself and are one-packet connection attempts, the same behaviour as the device's labelled scan
-flows. Voting lowers benign recall when benign flows share a host with attacks ($-0.10$ to $-0.16$). These captures cannot be
-separated by behaviour; they should be reported separately or relabelled per host. \src{6.21}
+flows. Voting lowers fold-mean benign recall by 0.10--0.16 (from 0.76 to 0.45 for benign flows whose host also sends attacks) and
+helps only on hosts that send no attacks (0.92 $\to$ 0.94). These captures cannot be
+separated by behaviour; they should be reported separately or relabelled per host.
 
 \section{Learned per-destination context}\label{sec:learned-ctx}
 If the signal is ``how many sources and ports reach this destination now'', a set encoder over the raw past-only flows to the
@@ -488,13 +597,13 @@ study. We use the encoder of Section~\ref{sec:ctx-encoder} on the BoT-IoT sample
 references reproduce that table to four decimals. Before the run we registered three criteria: C1, ft or scratch matches XGBoost on
 the hand-made per-destination aggregates (5-class, 100\% labels, $\geq 4/5$ seeds); C2, the frozen embedding adds $\geq +0.01$ to the
 best aggregates in some cell; C3, ft beats scratch at 1\% labels on both tasks. We expected C1 and C2 to fail and C3 to hold.
-89\% of the 128-flow sets are full. \src{6.24}
+89\% of the 128-flow sets are full.
 
 \begin{table}[t]
 \centering
 \caption{Learned vs hand-made per-destination context, BoT-IoT, macro-F1 (5 seeds, $\sqrt{}$ weighting). \emph{dst}: XGBoost on flow +
 causal per-destination aggregates; \emph{all}: + slice and source aggregates ($D{=}1$\,s); \emph{+emb}: + PCA-32 of the frozen
-pretrained embedding. Std $\leq 0.035$. \src{6.24}}
+pretrained embedding. Std $\leq 0.035$.}
 \label{tab:learned-ctx}
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
@@ -522,19 +631,143 @@ Task & Lab. & flow & dst & all & +emb & scratch & ft \\
 \textbf{C1: the counts are not learned.} The encoder from scratch recovers part of the context gain over the flow alone (5-class,
 100\% labels: 0.880 $\to$ 0.915, against 0.957 for the hand-made counts) and nearly matches them in the ``many sources $\to$ DDoS''
 direction (DoS$\to$DDoS 0.05 vs 0.04). It stays behind the per-destination aggregates by 0.02--0.04 on 5 classes and 0.05--0.10 on 11,
-on 0/5 seeds in five of the six cells and 1/5 in the sixth (Table~\ref{tab:learned-ctx}), and the order is the same on the file-split labels
+on 0/5 seeds in five of the six cells and 1/5 in the sixth, with every interval below zero (e.g.\ $-0.042$ [$-0.057$, $-0.028$]
+on 5 classes with all labels; Table~\ref{tab:learned-ctx}), and the order is the same on the file-split labels
 alone. Its weak point is the reverse error: it labels real DDoS as DoS more often than the flow-only model (0.26 vs 0.18). A plausible
 cause is the set cap: during a flood the 128 most recent flows span only a fraction of the 10\,s window, so the flood's rate, which
-the aggregates see as a count over the whole window, reaches the network only through the token ages. \src{6.24}
+the aggregates see as a count over the whole window, reaches the network only through the token ages.
 
 \textbf{C2: the embedding adds nothing.} Appending the frozen embedding to the best aggregates changes macro-F1 by $-0.007$ to
 $+0.007$; no cell reaches $+0.01$ on 4/5 seeds. Whatever the encoder learns, the aggregates already contain.
 
 \textbf{C3: pretraining hurts.} Contrary to our expectation, ft is below scratch in every 5-class cell ($-0.026$ to $-0.063$, 0/5
-seeds) and on average on 11 classes ($-0.006$ to $-0.016$). The only positive effect is on the 11-class file-split labels with 10--100\%
+seeds; the intervals exclude zero with 1\% and 10\% labels, e.g.\ $-0.061$ [$-0.081$, $-0.042$], but not with all labels,
+[$-0.057$, $+0.005$]) and on average on 11 classes ($-0.006$ to $-0.016$). The only positive effect is on the 11-class file-split labels with 10--100\%
 of the labels ($+0.016$ to $+0.019$, 5/5), i.e.\ on the TCP and UDP floods. Pretraining also costs Normal F1 on the 5-class task (0.81
 vs 0.97 for scratch) at unchanged benign recall, so the fine-tuned model labels more attack flows as benign. All three criteria
-therefore fail. \src{6.24}
+therefore fail.
+
+\section{A published SSL detector under our protocol}\label{sec:anomale}
+Our negative results could be specific to our own SSL implementations. We therefore re-ran a widely cited published one,
+Anomal-E \cite{caville2022anomale}: a one-layer E-GraphSAGE encoder \cite{lo2022egraphsage} trained with Deep Graph Infomax
+\cite{velickovic2019dgi} on the flow graph (IP addresses as nodes, flows as edges), whose edge embeddings are scored by
+Isolation Forest, HBOS, PCA and CBLOF \cite{zhao2019pyod} fitted on benign training edges. It needs host addresses, so it runs on
+UNSW-NB15 (the family of its own benchmark) and IoT-23, not on CICIoT2023. We ported the public notebook\footnote{github.com/waimorris/Anomal-E,
+commit 60510826; DGL does not install on our server, so the graph operations were rewritten in PyTorch with sparse matrices and checked
+against the reference formulation to $10^{-6}$.} unchanged in architecture, normalisation and training (4{,}000 full-batch epochs,
+best-loss weights), and ran it on the same 1\,M flows per seed under two protocols. \emph{Published}: as in the notebook, a stratified
+random 70/30 split, categorical features target-encoded with the attack label, detector settings and contamination chosen by the best
+macro-F1 on the test set, and both directions of each test flow scored. \emph{Ours}: the whole-file split of
+Section~\ref{sec:protocol}, label-free encoding, fixed detector settings and threshold-free metrics. Besides the DGI embedding we fed the
+same detectors the raw features, the embedding of the \emph{untrained} encoder, and the plain mean of the flow features at the two
+endpoints (\emph{ctx}, no learning). We registered five hypotheses before the runs: H1, the published gain reproduces under the
+published protocol; H2, it is smaller under ours; H3, ctx is within 0.01 AUROC of the DGI embedding; H4, the trained and untrained
+encoders are within 0.01; H5, supervised XGBoost on raw features beats the best self-supervised result by more than 0.05 AUROC
+(all on the mean over the four detectors, paired, $\geq 4/5$ seeds).
+
+\begin{table}[t]
+\centering
+\caption{Anomal-E under the published protocol (pub) and ours: AUROC of benign-fitted detectors, mean over IF, HBOS, PCA and CBLOF
+(5 seeds). Bottom: best-on-test macro-F1 as in the original evaluation (pub), and attack recall at 99\% benign recall (ours).}
+\label{tab:anomale}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{UNSW-NB15} & \multicolumn{2}{c}{IoT-23} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Input & pub & ours & pub & ours \\
+\midrule
+raw features & 0.550 & 0.547 & 0.527 & 0.195 \\
+Anomal-E (DGI) & 0.937 & 0.894 & \textbf{0.680} & 0.226 \\
+untrained encoder & \textbf{0.940} & 0.900 & 0.610 & 0.177 \\
+ctx (no learning) & 0.937 & 0.900 & 0.588 & 0.167 \\
+XGBoost, supervised & -- & \textbf{0.999} & -- & \textbf{0.510} \\
+\midrule
+\multicolumn{5}{l}{Macro-F1, best on test (pub): raw $\to$ Anomal-E} \\
+ & \multicolumn{2}{c}{0.567 $\to$ 0.789} & \multicolumn{2}{c}{0.337 $\to$ 0.383} \\
+\multicolumn{5}{l}{Attack recall at benign recall 0.99 (ours): Anomal-E / XGBoost} \\
+ & \multicolumn{2}{c}{0.05 / 0.98} & \multicolumn{2}{c}{0.05 / 0.36} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The published result reproduces (H1).} Under the published protocol Anomal-E beats the raw features by $+0.223$ [$+0.217$, $+0.228$]
+macro-F1 on UNSW-NB15 and $+0.046$ [$+0.029$, $+0.063$] on IoT-23 (5/5 seeds each; Table~\ref{tab:anomale}), so our port behaves like
+the original.
+
+\textbf{On UNSW-NB15 the gain is context, not learning (H3, H4).} The UNSW-NB15 graph has only 46--49 hosts, and the edge embedding
+contains no feature of the flow itself, only the neighbourhood of its two endpoints, so it amounts to a lookup on the host pair. The
+untrained encoder (0.900) and the parameter-free endpoint means (0.900) do as well as the DGI embedding (0.894; ctx $-$ DGI
+$+0.006$ [$-0.071$, $+0.082$], H3 holds). Trained minus untrained is $-0.006$ [$-0.040$, $+0.028$], with the untrained encoder higher on
+3/5 seeds; H4 fails as stated only because the per-seed differences exceed 0.01 in both directions. The protocol change lowers the gain
+over raw features only slightly here ($-0.039$ [$-0.119$, $+0.040$], H2 holds by the 4/5 rule but the interval contains zero).
+Supervised XGBoost is far ahead at a usable operating point: at 99\% benign recall it catches 0.976 [0.958, 0.993] of attacks, every
+self-supervised input at most 0.08. By AUROC, the gap to the best of the 40 self-supervised cells per seed (picked on test) is only
+$+0.025$ [$+0.020$, $+0.031$], below the 0.05 we registered, so H5 fails on UNSW-NB15.
+
+\textbf{On IoT-23 the gain depends on the random split (H2).} With a random split, DGI training does help (0.680 vs 0.610 untrained and
+0.588 ctx). With whole captures held out, the gain over raw features shrinks from $+0.153$ to $+0.031$ AUROC (difference $-0.122$
+[$-0.211$, $-0.033$], 4/5 seeds), and every benign-fitted scorer ranks attacks \emph{below} benign flows (AUROC 0.17--0.23), because
+the held-out captures' benign flows are the infected devices' own connection attempts (Section~\ref{sec:benign}). H3 and H4 fail here,
+but they compare scorers that are all inverted. DGI's loss also stays at chance on 4/5 seeds under our split, where most of the
+$\approx 740$k nodes are scan targets seen once. XGBoost is at chance too (0.510 [0.179, 0.840]) but ahead of every self-supervised cell
+($+0.216$ [$+0.141$, $+0.291$], 5/5; H5 holds).
+
+Anomal-E therefore shows, on a published method, the pattern of the previous sections: its reported gain reproduces under its own
+protocol, but what carries it is endpoint context that needs no learning, and on IoT-23 part of it is the random split.
+
+\section{A timestamped testbed: CIC IoT-DIAD 2024}\label{sec:diad}
+CICIoT2023's windows are label-pure and untimed, and BoT-IoT ran DoS and DDoS as separate phases of one testbed. We therefore
+repeated the held-out-capture experiment on CIC IoT-DIAD 2024 \cite{rabbani2024diad}, whose flow release (132 CICFlowMeter files, one
+per capture, 77 features) keeps timestamps and host addresses. Before training we checked what its labels mean, and wrote the
+relabelling rule and six hypotheses down before any model was fitted.
+
+\textbf{The labels are per capture, and captures are not pure.} The CSV label column is a placeholder; the only label is the capture's
+file name. In the high-volume floods one attacker or a set of bots sends 40--98\% of the flows; the remainder is the testbed's ordinary
+traffic. In the ICMP, Mirai, web, spoofing and brute-force captures the busiest hosts are the gateway and the benign captures' own
+devices. The four benign captures were recorded on two consecutive days, the attack captures over eight months. We kept the five
+flood families whose attack traffic can be isolated (39 captures) and labelled per flow: a host pair that carries $\geq 1\%$ of a
+capture's flows and $< 0.5\%$ of every benign capture's is an attack pair, and all other flows of the capture are benign
+\emph{background}. The rule marks none of the benign captures.
+
+\textbf{The capture label leaks through ordinary traffic.} An XGBoost model trained to tell benign-capture flows from the
+background of attack captures (no flow touching an attack pair; whole captures held out) reaches AUROC 0.895 [0.887, 0.904], and
+0.942 when the background is restricted to host pairs that also talk in the benign captures, so the signal is not a different device
+mix. Its most used features are minimum inter-arrival times and packet sizes, consistent with the attack changing the network
+conditions ordinary flows see. A detector trained on the per-capture label therefore flags 0.872 [0.843, 0.900] of held-out
+background flows and 0.221 of an unseen benign capture as attacks; trained on the per-flow labels, 0.002 and 0.000 (both hypotheses
+hold on 5/5 seeds).
+
+\begin{table}[t]
+\centering
+\caption{CIC IoT-DIAD 2024, per-flow labels, whole attack captures and one benign capture held out ($\sqrt{}$ weighting, mean over
+4 benign folds, 5 seeds). Benign recall on the background of the held-out attack captures (bg) and on the held-out benign capture
+(cap); benign recall at 99\% attack recall on bg, with the range over seeds.}
+\label{tab:diad}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & attack R & ben.\ R bg & ben.\ R cap & AUROC bg & ben.\ R @ att.\ R .99, bg \\
+\midrule
+XGBoost, per flow & 0.899 & 0.918 & 0.990 & 0.972 & 0.772 (0.62--0.88) \\
+XGBoost, vote & 0.910 & 0.928 & 0.999 & 0.975 & 0.749 (0.53--0.89) \\
++ src context 10\,s & 0.915 & \textbf{0.940} & 1.000 & 0.987 & 0.884 (0.86--0.90) \\
++ all context 10\,s & 0.905 & 0.929 & 1.000 & 0.984 & 0.862 (0.82--0.88) \\
++ all context 60\,s & 0.980 & 0.918 & 1.000 & \textbf{0.993} & 0.890 (0.85--0.93) \\
+ensemble & \textbf{0.982} & 0.927 & 1.000 & 0.988 & \textbf{0.907} (0.88--0.93) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{With per-flow labels, the hard benign traffic is the background, and context stabilises the detector.} The unseen benign
+capture is easy for every model ($\geq 0.99$, Table~\ref{tab:diad}); the background of unseen attack captures is not (0.918, $-0.072$
+[$-0.102$, $-0.043$] below the benign capture). Per-flow detection of floods does not fully transfer across captures (attack recall
+0.899, below the 0.95 we registered). Past-only context raises background AUROC by $+0.013$ to $+0.021$ (5/5 seeds) and, with 60\,s
+windows, attack recall by $+0.081$ [$+0.007$, $+0.156$] (5/5). Its main effect at a strict operating point is stability: at 99\%
+attack recall the per-flow model keeps 0.62--0.88 of background benign flows depending on the seed, the context models 0.82--0.93.
+The mean gain of 10\,s context, $+0.090$ [$-0.065$, $+0.245$], exceeds the registered $+0.02$ on only 2/5 seeds, so that hypothesis
+fails. Voting replicates the IoT-23 mechanism (Section~\ref{sec:benign}) without its sign: it helps slightly overall ($+0.010$,
+5/5) but costs $-0.120$ [$-0.177$, $-0.064$] benign recall on flows of hosts that are also attacking (0/5).
 
 \section{Discussion}\label{sec:discussion}
 \subsection{Why pretraining helps networks but not detectors}
@@ -575,7 +808,7 @@ a much larger set, an explicit count token, or a counting pretext task would clo
 \subsection{What generalises to unseen benign traffic}
 Aggregating \emph{decisions}, not features. Every model that first summarises a window into one vector (trees on aggregates, the
 set encoders, density scores on aggregates or embeddings) does worse on the unseen \texttt{BenignTraffic} capture than averaging
-the probabilities of a per-flow model (Table~\ref{tab:benign}). Our reading is that the summary of an unseen benign capture falls
+the probabilities of a per-flow model, when compared at the same attack recall (Table~\ref{tab:benign}). Our reading is that the summary of an unseen benign capture falls
 outside the range spanned by three training captures, so any model on summaries extrapolates, whereas each individual flow of that
 capture looks like benign flows seen before and the average of many mildly uncertain decisions is robust.
 
@@ -583,10 +816,11 @@ Two observations qualify this. First, much of the window model's deficit is cali
 voting's (0.998), and at 99\% attack recall it keeps 0.77 of \texttt{BenignTraffic} against 0.84. A threshold that transferred
 across benign captures would recover part of the gap, but thresholds do not transfer: the 99th-percentile thresholds of our
 anomaly scores vary by up to 48\% (relative standard deviation) across the training captures. Class weighting is a cheaper lever
-that only moves the threshold ($\sqrt{}$ raises single-flow benign recall from 0.76 to 0.92). Second, the conjunction of voting with a
-kNN score on aggregates is the one combination that helps: requiring both to flag a window raises \texttt{BenignTraffic} benign
-recall to 0.985 for 3 points of attack recall. The lost attacks are the low-volume Web, Spoofing, Recon and BruteForce windows,
-which look benign to a density score; the rule is therefore useful where false alarms are costlier than missed low-volume attacks.
+that only moves the threshold ($\sqrt{}$ raises single-flow benign recall from 0.76 to 0.92, mean over the file-split seeds).
+Second, a kNN score on window aggregates, thresholded on the training benign captures, offers a different operating point: it
+keeps 0.98 of \texttt{BenignTraffic} for 3 points of attack recall (requiring voting to agree with it changes neither number). The
+lost attacks are the low-volume Web, Spoofing, Recon and BruteForce windows, which look benign to a density score; this operating
+point is therefore useful only where false alarms are costlier than missed low-volume attacks.
 
 On IoT-23 the question has no behavioural answer: the hardest captures' ``benign'' flows are sent by the infected device itself
 and resemble its labelled scan flows (Section~\ref{sec:benign}). Voting, which helps on CICIoT2023, hurts there, because it pools
@@ -594,26 +828,35 @@ decisions over a host that is itself attacking. Voting is safe only per host, an
 compromised.
 
 \subsection{Protocol choices that change conclusions}
-Three choices in our protocol changed a conclusion, not just a number.
+Several choices in our protocol changed a conclusion, not just a number.
 (i) \emph{Benign captures left out in turn.} Seed averages hide that one benign capture drives the binary spread on CICIoT2023
-(benign recall 0.63 vs 0.86--0.87, Table~\ref{tab:baseline}); every claim about false alarms rests on that capture.
+(under the file split, benign recall is 0.63--0.67 on the two seeds whose test set holds \texttt{BenignTraffic}, against
+0.86--0.87 on the other three); every claim about false alarms rests on that capture.
 (ii) \emph{Labels with fewer than four captures.} Their in-file block split put test windows in the same capture session as
 training windows; the network's 34-class advantage was $\approx 6\times$ larger with them (+0.040) than without (+0.007).
 (iii) \emph{Who sends the benign flows.} On IoT-23 a labelling convention, not a model, sets the ceiling.
-By contrast, the common leakage checks (random vs file split, dropping suspect features) changed CICIoT2023 scores by $\leq 0.01$.
+(iv) \emph{Ablating the learning.} Anomal-E's gain on UNSW-NB15 survives our protocol, but an untrained encoder and parameter-free
+endpoint means give it too (Section~\ref{sec:anomale}); without those two controls it would read as a success of self-supervision.
+(v) \emph{Per-capture labels.} On CIC IoT-DIAD 2024 a capture's file name also labels its background traffic; a model learns that
+label from the background alone (AUROC 0.90) and flags 87\% of it as attacks (Section~\ref{sec:diad}).
+By contrast, the common leakage checks (random vs file split, dropping suspect features) changed CICIoT2023 scores by $\leq 0.01$,
+although the same random-vs-file switch removed most of Anomal-E's gain on IoT-23 ($-0.12$ AUROC).
 Reported SSL gains that are measured on random row splits, on labels with one capture, or against weak baselines should therefore
-be re-checked under a session-separated protocol before they are taken as generalising; we do not claim that they would vanish,
-only that in our experiments the gains that survived were the relative ones.
+be re-checked under a session-separated protocol, and against an untrained encoder, before they are taken as generalising. The one
+published method we re-ran reproduced, but its gain did not come from what the encoder learned.
 
 \subsection{Practical recommendations}
 \begin{enumerate}
   \item Hold out whole captures, leave benign captures out in turn, and report the worst benign capture, not only the mean.
   \item Report labels that exist in fewer than four captures separately, or drop them.
   \item Compare every new model with XGBoost on the same samples and label subsets, over several seeds, with paired differences
-        and a fixed training budget.
-  \item For deployment, use two stages: per-flow decisions voted over many flows (optionally AND a kNN score on aggregates) for
-        benign vs attack, and causal per-destination context for the attack type.
+        and a fixed training budget. Keep the default tree configuration as a reference: a tree tuned on a few validation
+        captures can score lower on unseen captures (Table~\ref{tab:tuned}).
+  \item For deployment, use two stages: per-flow decisions voted over many flows for benign vs attack (or a kNN score on
+        aggregates where false alarms cost more than missed low-volume attacks), and causal per-destination context for the
+        attack type.
   \item Before using a capture to measure benign generalisation, check which hosts send its benign flows.
+  \item If a dataset labels whole captures, relabel per flow (for floods, per attacker host pair) before training per-flow models.
 \end{enumerate}
 
 \subsection{Limitations}
@@ -622,17 +865,27 @@ only that in our experiments the gains that survived were the relative ones.
         one capture, which is an upper bound for context. Our mixed-traffic and causal results come from BoT-IoT, whose DoS and DDoS
         phases ran at different times of one testbed with the same hosts; phase-specific background traffic could still help there.
   \item \textbf{Few benign captures.} CICIoT2023 has four benign captures and one of them drives the benign result; a second dataset
-        with many benign sessions from non-infected hosts would be needed to generalise the voting result.
+        with many benign sessions from non-infected hosts would be needed to generalise the voting result. CIC IoT-DIAD 2024
+        also has only four, recorded on two consecutive days, so its unseen benign capture is close to the training ones.
   \item \textbf{Small classes.} Macro-F1 weights rare classes equally; on BoT-IoT, Theft (about 1{,}500 flows) and the block-split HTTP
         and Recon labels move single cells, which is why we also report macro-F1 over file-split labels.
-  \item \textbf{Untuned models.} We tested one architecture and one recipe per setting, with fixed budgets and no hyperparameter
-        search, to avoid selection on test data. A tuned or much larger encoder, or SSL on raw packets
-        \cite{koukoulis2025transformer}, may behave differently.
+  \item \textbf{Five seeds, seed-level intervals.} Our confidence intervals treat the seed as the unit; with five seeds they are
+        wide for absolute scores (the held-out captures differ between seeds) and rest on an approximate normality assumption.
+        Paired differences are much tighter, which is why we report them. Row-level bootstrap intervals would require stored
+        predictions.
+  \item \textbf{Untuned encoders.} We tested one architecture and one recipe per SSL setting, with fixed budgets and no
+        hyperparameter search, to avoid selection on test data. For the trees we checked this choice: tuning on whole-file
+        validation captures made them worse, not better (Table~\ref{tab:tuned}), and the same may hold for the encoders. Tuning
+        with cross-validation over capture groups, a much larger encoder, or SSL on raw packets \cite{koukoulis2025transformer}
+        may still behave differently. TabPFN-2 was run in one cell only because of its inference cost.
+  \item \textbf{Heuristic relabelling.} Our CIC IoT-DIAD 2024 labels come from host-pair volume. They cover five flood families,
+        miss low-volume attack pairs, and mark normal flows between two flooding hosts as attacks.
   \item \textbf{Feature release.} We use the 39-feature CICIoT2023 release, not the original 46 features, so our absolute scores are
         not comparable with the dataset paper.
 \end{itemize}
 
 \subsection{Future work}
+Section~\ref{sec:diad} is a first step beyond label-pure windows, limited to floods.
 The most informative next step is a dataset that removes the label-pure-window caveat: CICIoT2023 re-extracted from its pcaps with
 timestamps and hosts, or another testbed with DoS and DDoS interleaved in time. A mixed-window replication on UNSW-NB15, which has
 timestamps and hosts but no DDoS, would test whether the context gain generalises beyond floods. For IoT-23, per-host relabelling of
@@ -651,19 +904,23 @@ XGBoost on the hand-made counts on every seed with all labels; its embedding add
 pre-registered criteria.
 
 What does reduce errors is context. Counts of distinct sources and ports reaching a destination, computed over a past-only window,
-separate DoS from DDoS (DoS$\to$DDoS errors from 17--39\% to 2--6\%) on label-pure windows and on real mixed traffic, at a cost of
+separate DoS from DDoS (DoS$\to$DDoS errors from 17--39\% to 4--6\%) on label-pure windows and on real mixed traffic, at a cost of
 about 0.015 macro-F1 for being causal.
 
 For unseen benign traffic, the answer is also no, and the alternative is simple. Averaging the decisions of a per-flow model over
 100 flows recognises the hardest unseen CICIoT2023 capture at 0.83--0.90 benign recall. Models that summarise the flows first
-(window aggregates, SSL encoders) reach 0.28--0.61, and benign-only anomaly scores do no better than voting at the same attack
-recall. Requiring voting and a kNN score on aggregates to agree raises benign recall to 0.985, at the cost of about 3 points of
-attack recall on low-volume attacks.
+(window aggregates, supervised SSL encoders) reach 0.28--0.61, and benign-only anomaly scores do no better than voting at the
+same attack recall. A kNN score on aggregates reaches 0.98 benign recall only by giving up about 3 points of attack recall on
+low-volume attacks.
 
 Several conclusions depend on the protocol as much as on the model. Leaving benign captures out in turn exposes a false-alarm
 problem that seed averages hide. Reporting labels that exist in fewer than four captures separately shrinks a network's apparent
 34-class advantage from +0.040 to +0.007. Checking who sends the benign flows shows that IoT-23's hardest benign captures cannot be
-separated by any behavioural model. The usual leakage checks moved our scores by at most 0.01.
+separated by any behavioural model. The usual leakage checks moved our scores by at most 0.01. Re-running a published
+self-supervised graph detector, Anomal-E, reproduced its reported gain under its own protocol, but an untrained encoder or the plain
+mean of the endpoints' flows matched the learned embedding on UNSW-NB15, and on IoT-23 most of the gain depended on the random split.
+Stronger tabular baselines do not change the verdict: tuned gradient-boosted trees, FT-Transformer and TabPFN-2 all stay below the
+reference XGBoost.
 
 We therefore recommend evaluating new representation-learning methods for intrusion detection in four ways: under
 session-separated splits, against tree baselines with paired seeds, with rare-capture labels reported separately, and with benign
@@ -710,19 +967,21 @@ selection:
   \item learned context: the same transformer over 128 tokens with identity embeddings and [query, mean, max] pooling; 10
         pretraining epochs; the same fine-tuning budget.
 \end{itemize}
-No hyperparameter was tuned on test data; budgets were fixed in a separate sensitivity experiment on the label fractions
-\src{6.13}. Mixed precision (fp16) is used on the GPU, so neural results can differ slightly between runs on other hardware; tree
+No hyperparameter was tuned on test data; budgets were fixed in a separate sensitivity experiment on the label fractions.
+Mixed precision (fp16) is used on the GPU, so neural results can differ slightly between runs on other hardware; tree
 results are deterministic for a given seed and thread count.
 
-\textbf{Pre-registration.} For the benign-only anomaly scores (Section~\ref{sec:anomaly}), the IoT-23 experiment and the learned
-context (Section~\ref{sec:learned-ctx}), the success criteria and the expected outcome were written down before the runs started
+\textbf{Pre-registration.} For the tuned baselines (Section~\ref{sec:ssl-flow}), the benign-only anomaly scores
+(Section~\ref{sec:anomaly}), the IoT-23 experiment and the learned context (Section~\ref{sec:learned-ctx}), the success criteria and the expected outcome were written down before the runs started
 and are released with the code; we report them whether or not they were met.
 
 \textbf{Compute and software.} One node with 2$\times$ Intel Xeon Gold 6132 (28 cores), 92\,GB RAM and one NVIDIA Quadro GP100
 (16\,GB, driver 470.256.02); CentOS 7.3 (glibc 2.17). Two conda environments with Python 3.10.18 and identical versions of
 numpy 2.2.6, pandas 2.3.2, pyarrow 20.0.0, scipy 1.15.3, scikit-learn 1.7.2 and XGBoost 3.0.5 (CPU, \texttt{manylinux2014} build): a
 CPU environment for all tree and aggregation experiments, and a GPU environment with PyTorch 2.5.1 (CUDA 11.8, cuDNN 9.1) for the
-set encoders. The full \texttt{pip freeze} and \texttt{conda} exports of both are released with the code. From the benign
+set encoders and the Anomal-E port (with PyOD 3.6.9 for its detectors). The tuned baselines use a clone of the GPU environment
+with LightGBM 3.3.5, CatBoost 1.2.10, Optuna 5.1.0, \texttt{rtdl\_revisiting\_models} 0.0.2 and \texttt{tabpfn} 7.1.1 (TabPFN-2
+weights). The full \texttt{pip freeze} and \texttt{conda} exports of all three are released with the code. From the benign
 leave-one-out experiment on, jobs were pinned to one 14-core NUMA node so that timings are comparable.
 
 \begin{table}[t]
@@ -736,6 +995,7 @@ Experiment (section) & Script & Time / seed \\
 \midrule
 Single-flow baselines (\ref{sec:protocol}) & \texttt{baselines.py} & $\approx$2.5\,min / run \\
 SCARF / VIME (\ref{sec:ssl-flow}) & \texttt{scarf.py} & pretraining 15 / 6\,min (CPU) \\
+Tuned trees, FT-T, TabPFN-2 (\ref{sec:ssl-flow}) & \texttt{tuned\_baselines.py} & 4.8\,h (CPU) $\parallel$ 3.1\,h (GPU) \\
 Label-pure windows (\ref{sec:context}) & \texttt{window.py} & 25--28\,min$^\ast$ \\
 Mixed-traffic context (\ref{sec:context}) & \texttt{mixed\_window.py} & context $\approx$4.3\,min \\
 Benign LOO, voting (\ref{sec:benign}) & \texttt{benign\_window.py} & 9\,min \\
@@ -744,6 +1004,9 @@ Block-split labels removed (\ref{sec:ssl-window}) & \texttt{ssl\_window.py --dro
 Anomaly scores (\ref{sec:anomaly}) & \texttt{anomaly\_window.py} & 0.3\,h \\
 IoT-23 LOO (\ref{sec:benign}) & \texttt{iot23\_window.py} & 0.4\,h \\
 Learned context (\ref{sec:learned-ctx}) & \texttt{dstctx\_ssl.py} & 0.8\,h \\
+Anomal-E, pub + ours (\ref{sec:anomale}) & \texttt{anomale.py} & 0.6\,h (UNSW-NB15), 0.9\,h (IoT-23) \\
+CIC IoT-DIAD 2024 (\ref{sec:diad}) & \texttt{diad\_leak.py}, \texttt{diad\_window.py} & 2 + 23\,min \\
+Confidence intervals, figures & \texttt{stats\_ci.py} & $<$1\,min (all runs) \\
 \bottomrule
 \end{tabular}
 \end{table}

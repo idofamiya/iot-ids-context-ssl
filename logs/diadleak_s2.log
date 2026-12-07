@@ -1,0 +1,37 @@
+~/miniconda3/envs/torch/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+benign captures 4, clean attack captures 39 (held out 13), other attack captures 84 (held out 25)
+held out: DDoS-ACK_Fragmentation, DDoS-ACK_Fragmentation10, DDoS-ACK_Fragmentation4, DDoS-ACK_Fragmentation7, DDoS-ICMP_Flood10, DDoS-ICMP_Flood14, DDoS-ICMP_Flood20, DDoS-ICMP_Flood21, DDoS-ICMP_Flood24, DDoS-ICMP_Flood26, DDoS-ICMP_Flood5, DDoS-ICMP_Flood7, DDoS-ICMP_Flood8, DDoS-ICMP_Fragmentation, DDoS-ICMP_Fragmentation1, DDoS-ICMP_Fragmentation10, DDoS-ICMP_Fragmentation2, DDoS-ICMP_Fragmentation4, DDoS-ICMP_Fragmentation7, DoS-HTTP_Flood1, DoS-SYN_Flood, DoS-SYN_Flood4, DoS-SYN_Flood7, DoS-UDP_Flood10, DoS-UDP_Flood12, DoS-UDP_Flood14, DoS-UDP_Flood16, DoS-UDP_Flood5, MITM-ArpSpoofing1, Mirai-greeth_flood10, Mirai-greeth_flood15, Mirai-greeth_flood18, Mirai-greeth_flood21, Mirai-greeth_flood24, Mirai-greeth_flood26, Mirai-greeth_flood6, Mirai-greeth_flood7, Mirai-greeth_flood9
+reading 1,998,145 rows of 27,809,999  19s
+features read 47s
+
+  fold BenignTraffic
+    B1        train 60,000/363,297 test 20,000/189,873  AUROC=0.7219  flagged: benign cap 0.442, attack-capture background 0.807  top Packet Length Max=0.05, Flow IAT Min=0.05, Packet Length Min=0.05
+    B1-pib    train 60,000/45,250 test 20,000/21,591  AUROC=0.8378  flagged: benign cap 0.436, attack-capture background 0.898  top Subflow Bwd Packets=0.19, Packet Length Min=0.16, Fwd Packet Length Mean=0.05
+    B1-other  train 60,000/228,171 test 20,000/84,764  AUROC=0.6899  flagged: benign cap 0.472, attack-capture background 0.885  top Fwd IAT Total=0.10, Packet Length Min=0.10, Bwd Init Win Bytes=0.08
+    B2 capture label: flagged benign cap 0.474, background 0.832, background of attack hosts 0.956, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.001, background of attack hosts 0.391, attack (recall) 0.955
+
+  fold BenignTraffic1
+    B1        train 60,000/363,297 test 20,000/189,873  AUROC=0.9432  flagged: benign cap 0.068, attack-capture background 0.778  top Flow IAT Min=0.04, Packet Length Min=0.04, Fwd IAT Total=0.04
+    B1-pib    train 60,000/45,250 test 20,000/21,591  AUROC=0.9777  flagged: benign cap 0.050, attack-capture background 0.879  top Packet Length Min=0.17, Subflow Bwd Packets=0.16, Fwd Packet Length Mean=0.07
+    B1-other  train 60,000/228,171 test 20,000/84,764  AUROC=0.9619  flagged: benign cap 0.074, attack-capture background 0.862  top Fwd IAT Total=0.07, Down/Up Ratio=0.06, Packet Length Std=0.05
+    B2 capture label: flagged benign cap 0.126, background 0.869, background of attack hosts 0.957, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.001, background 0.001, background of attack hosts 0.407, attack (recall) 0.953
+
+  fold BenignTraffic2
+    B1        train 60,000/363,297 test 20,000/189,873  AUROC=0.9457  flagged: benign cap 0.063, attack-capture background 0.778  top Packet Length Min=0.04, Bwd IAT Mean=0.04, Fwd IAT Total=0.04
+    B1-pib    train 60,000/45,250 test 20,000/21,591  AUROC=0.9783  flagged: benign cap 0.052, attack-capture background 0.879  top Subflow Bwd Packets=0.15, Packet Length Min=0.14, Fwd Packet Length Mean=0.08
+    B1-other  train 60,000/228,171 test 20,000/84,764  AUROC=0.9636  flagged: benign cap 0.063, attack-capture background 0.859  top Fwd IAT Total=0.08, Packet Length Std=0.05, Down/Up Ratio=0.05
+    B2 capture label: flagged benign cap 0.110, background 0.829, background of attack hosts 0.957, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.001, background of attack hosts 0.404, attack (recall) 0.947
+
+  fold BenignTraffic3
+    B1        train 60,000/363,297 test 20,000/189,873  AUROC=0.9341  flagged: benign cap 0.085, attack-capture background 0.782  top Packet Length Min=0.05, Fwd Packet Length Min=0.04, Flow IAT Min=0.04
+    B1-pib    train 60,000/45,250 test 20,000/21,591  AUROC=0.9715  flagged: benign cap 0.092, attack-capture background 0.884  top Packet Length Min=0.15, Subflow Bwd Packets=0.13, Fwd Packet Length Mean=0.08
+    B1-other  train 60,000/228,171 test 20,000/84,764  AUROC=0.9586  flagged: benign cap 0.082, attack-capture background 0.851  top Fwd IAT Total=0.09, Packet Length Std=0.06, Packet Length Min=0.06
+    B2 capture label: flagged benign cap 0.156, background 0.836, background of attack hosts 0.963, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.001, background of attack hosts 0.401, attack (recall) 0.961
+
+diad_leak.json in ~/ciciot2023/results/diadleak_s2  (106s)

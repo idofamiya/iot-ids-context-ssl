@@ -1,0 +1,855 @@
+{
+ "args": {
+  "data": "~/datasets/CIC-IoT-DIAD-2024.parquet",
+  "cap": 20000,
+  "test_share": 0.3,
+  "xgb_rounds": 100,
+  "threads": 14,
+  "seed": 42,
+  "out": "results/diadleak_s42"
+ },
+ "held_clean": [
+  "DDoS-ACK_Fragmentation",
+  "DDoS-ACK_Fragmentation4",
+  "DDoS-ACK_Fragmentation7",
+  "DDoS-ACK_Fragmentation9",
+  "DoS-HTTP_Flood1",
+  "DoS-SYN_Flood",
+  "DoS-SYN_Flood2",
+  "DoS-SYN_Flood4",
+  "DoS-UDP_Flood13",
+  "DoS-UDP_Flood14",
+  "DoS-UDP_Flood4",
+  "DoS-UDP_Flood8",
+  "DoS-UDP_Flood9"
+ ],
+ "held_other": [
+  "DDoS-ICMP_Flood14",
+  "DDoS-ICMP_Flood15",
+  "DDoS-ICMP_Flood16",
+  "DDoS-ICMP_Flood18",
+  "DDoS-ICMP_Flood2",
+  "DDoS-ICMP_Flood26",
+  "DDoS-ICMP_Flood3",
+  "DDoS-ICMP_Flood4",
+  "DDoS-ICMP_Flood5",
+  "DDoS-ICMP_Fragmentation10",
+  "DDoS-ICMP_Fragmentation11",
+  "DDoS-ICMP_Fragmentation16",
+  "DDoS-ICMP_Fragmentation17",
+  "DDoS-ICMP_Fragmentation4",
+  "DDoS-ICMP_Fragmentation6",
+  "MITM-ArpSpoofing",
+  "Mirai-greeth_flood",
+  "Mirai-greeth_flood13",
+  "Mirai-greeth_flood19",
+  "Mirai-greeth_flood23",
+  "Mirai-greeth_flood26",
+  "Mirai-greeth_flood27",
+  "Mirai-greeth_flood3",
+  "Mirai-greeth_flood7",
+  "Mirai-greeth_flood8"
+ ],
+ "results": [
+  {
+   "analysis": "B1",
+   "fold": "BenignTraffic",
+   "train": [
+    60000,
+    350753
+   ],
+   "test": [
+    20000,
+    202417
+   ],
+   "auroc": 0.7362400766734019,
+   "flag_benign_capture": 0.4429,
+   "flag_attack_capture": 0.8490344190458311,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.7609877995002204,
+    "DDoS-ACK_Fragmentation4": 0.8534261080018152,
+    "DDoS-ACK_Fragmentation7": 0.7943109987357775,
+    "DDoS-ACK_Fragmentation9": 0.7894094138543517,
+    "DoS-HTTP_Flood1": 0.84725,
+    "DoS-SYN_Flood": 0.8957681638434751,
+    "DoS-SYN_Flood2": 0.90505,
+    "DoS-SYN_Flood4": 0.86705,
+    "DoS-UDP_Flood13": 0.9496,
+    "DoS-UDP_Flood14": 0.55445,
+    "DoS-UDP_Flood4": 0.8875974111742174,
+    "DoS-UDP_Flood8": 0.91105,
+    "DoS-UDP_Flood9": 0.917
+   },
+   "top_features": [
+    [
+     "Packet Length Min",
+     0.05797688290476799
+    ],
+    [
+     "Flow IAT Min",
+     0.05567609518766403
+    ],
+    [
+     "ACK Flag Count",
+     0.0480058379471302
+    ],
+    [
+     "Fwd Packet Length Min",
+     0.041234832257032394
+    ],
+    [
+     "Packet Length Max",
+     0.038432374596595764
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-pib",
+   "fold": "BenignTraffic",
+   "train": [
+    60000,
+    41592
+   ],
+   "test": [
+    20000,
+    25249
+   ],
+   "auroc": 0.8386624123727673,
+   "flag_benign_capture": 0.42795,
+   "flag_attack_capture": 0.9030456651748584,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.6931540342298288,
+    "DDoS-ACK_Fragmentation4": 0.8462455303933254,
+    "DDoS-ACK_Fragmentation7": 0.9039855072463768,
+    "DDoS-ACK_Fragmentation9": 0.9163907284768212,
+    "DoS-HTTP_Flood1": 0.7709720372836218,
+    "DoS-SYN_Flood": 0.9144827586206896,
+    "DoS-SYN_Flood2": 0.9120967741935484,
+    "DoS-SYN_Flood4": 0.928093893923637,
+    "DoS-UDP_Flood13": 0.9746070133010882,
+    "DoS-UDP_Flood14": 0.9082661290322581,
+    "DoS-UDP_Flood4": 0.7921847246891652,
+    "DoS-UDP_Flood8": 0.9254807692307693,
+    "DoS-UDP_Flood9": 0.922266139657444
+   },
+   "top_features": [
+    [
+     "Subflow Bwd Packets",
+     0.1775437891483307
+    ],
+    [
+     "Packet Length Min",
+     0.14098770916461945
+    ],
+    [
+     "Fwd Packet Length Mean",
+     0.06253249198198318
+    ],
+    [
+     "Down/Up Ratio",
+     0.03985079377889633
+    ],
+    [
+     "FIN Flag Count",
+     0.03481878340244293
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-other",
+   "fold": "BenignTraffic",
+   "train": [
+    60000,
+    204733
+   ],
+   "test": [
+    20000,
+    108202
+   ],
+   "auroc": 0.6747040239551949,
+   "flag_benign_capture": 0.4806,
+   "flag_attack_capture": 0.8746418735328367,
+   "flag_per_capture": {
+    "DDoS-ICMP_Flood14": 0.6159420289855072,
+    "DDoS-ICMP_Flood15": 0.6420097697138869,
+    "DDoS-ICMP_Flood16": 0.4806070826306914,
+    "DDoS-ICMP_Flood18": 0.8637071651090342,
+    "DDoS-ICMP_Flood2": 0.5549295774647888,
+    "DDoS-ICMP_Flood26": 0.9099009900990099,
+    "DDoS-ICMP_Flood3": 0.5381679389312977,
+    "DDoS-ICMP_Flood4": 0.6904761904761905,
+    "DDoS-ICMP_Flood5": 0.8009592326139089,
+    "DDoS-ICMP_Fragmentation10": 0.9150342801175319,
+    "DDoS-ICMP_Fragmentation11": 0.900850719060158,
+    "DDoS-ICMP_Fragmentation16": 0.8883322897098727,
+    "DDoS-ICMP_Fragmentation17": 0.8856733979965018,
+    "DDoS-ICMP_Fragmentation4": 0.8892,
+    "DDoS-ICMP_Fragmentation6": 0.9309090909090909,
+    "MITM-ArpSpoofing": 0.84735,
+    "Mirai-greeth_flood": 0.8930817610062893,
+    "Mirai-greeth_flood13": 0.8767772511848341,
+    "Mirai-greeth_flood19": 0.8445945945945946,
+    "Mirai-greeth_flood23": 0.7991803278688525,
+    "Mirai-greeth_flood26": 0.8438818565400844,
+    "Mirai-greeth_flood27": 0.8829113924050633,
+    "Mirai-greeth_flood3": 0.8992248062015504,
+    "Mirai-greeth_flood7": 0.8703703703703703,
+    "Mirai-greeth_flood8": 0.8
+   },
+   "top_features": [
+    [
+     "Fwd IAT Total",
+     0.09778691083192825
+    ],
+    [
+     "Packet Length Min",
+     0.09293077886104584
+    ],
+    [
+     "Bwd Init Win Bytes",
+     0.07874181121587753
+    ],
+    [
+     "Fwd Packet Length Min",
+     0.06221345439553261
+    ],
+    [
+     "Fwd IAT Mean",
+     0.051763106137514114
+    ]
+   ]
+  },
+  {
+   "analysis": "B2",
+   "label": "capture",
+   "fold": "BenignTraffic",
+   "train": 1018215,
+   "flag_bencap": 0.473,
+   "flag_bg": 0.8739532746755461,
+   "flag_bg_attackhost": 0.9500009262518293,
+   "flag_attack": 0.9999192307692307,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B2",
+   "label": "flow",
+   "fold": "BenignTraffic",
+   "train": 1018215,
+   "flag_bencap": 0.0001,
+   "flag_bg": 0.002326879659317152,
+   "flag_bg_attackhost": 0.2884718697319427,
+   "flag_attack": 0.8243653846153847,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B1",
+   "fold": "BenignTraffic1",
+   "train": [
+    60000,
+    350753
+   ],
+   "test": [
+    20000,
+    202417
+   ],
+   "auroc": 0.9508483904513948,
+   "flag_benign_capture": 0.07295,
+   "flag_attack_capture": 0.8171151632520984,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.7612817874467147,
+    "DDoS-ACK_Fragmentation4": 0.8661322039025866,
+    "DDoS-ACK_Fragmentation7": 0.7935524652338811,
+    "DDoS-ACK_Fragmentation9": 0.7880772646536413,
+    "DoS-HTTP_Flood1": 0.76575,
+    "DoS-SYN_Flood": 0.8812488933482854,
+    "DoS-SYN_Flood2": 0.86935,
+    "DoS-SYN_Flood4": 0.82135,
+    "DoS-UDP_Flood13": 0.95265,
+    "DoS-UDP_Flood14": 0.5517,
+    "DoS-UDP_Flood4": 0.8000264165896183,
+    "DoS-UDP_Flood8": 0.87495,
+    "DoS-UDP_Flood9": 0.86785
+   },
+   "top_features": [
+    [
+     "Packet Length Min",
+     0.05560063570737839
+    ],
+    [
+     "Flow IAT Min",
+     0.047660086303949356
+    ],
+    [
+     "FIN Flag Count",
+     0.04320487752556801
+    ],
+    [
+     "Fwd Packet Length Min",
+     0.04225217178463936
+    ],
+    [
+     "Fwd IAT Total",
+     0.0373380184173584
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-pib",
+   "fold": "BenignTraffic1",
+   "train": [
+    60000,
+    41592
+   ],
+   "test": [
+    20000,
+    25249
+   ],
+   "auroc": 0.9745801813933225,
+   "flag_benign_capture": 0.05725,
+   "flag_attack_capture": 0.8861341043209632,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.7359413202933985,
+    "DDoS-ACK_Fragmentation4": 0.867699642431466,
+    "DDoS-ACK_Fragmentation7": 0.9057971014492754,
+    "DDoS-ACK_Fragmentation9": 0.9304635761589404,
+    "DoS-HTTP_Flood1": 0.7882822902796272,
+    "DoS-SYN_Flood": 0.8935172413793103,
+    "DoS-SYN_Flood2": 0.8783870967741936,
+    "DoS-SYN_Flood4": 0.893477937899272,
+    "DoS-UDP_Flood13": 0.9770253929866989,
+    "DoS-UDP_Flood14": 0.8810483870967742,
+    "DoS-UDP_Flood4": 0.822380106571936,
+    "DoS-UDP_Flood8": 0.9206730769230769,
+    "DoS-UDP_Flood9": 0.9459815546772069
+   },
+   "top_features": [
+    [
+     "Subflow Bwd Packets",
+     0.15184949338436127
+    ],
+    [
+     "Packet Length Min",
+     0.14478836953639984
+    ],
+    [
+     "Fwd Packet Length Mean",
+     0.1100296825170517
+    ],
+    [
+     "Bwd Header Length",
+     0.043405573815107346
+    ],
+    [
+     "Down/Up Ratio",
+     0.04030721262097359
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-other",
+   "fold": "BenignTraffic1",
+   "train": [
+    60000,
+    204733
+   ],
+   "test": [
+    20000,
+    108202
+   ],
+   "auroc": 0.9566267467329624,
+   "flag_benign_capture": 0.0674,
+   "flag_attack_capture": 0.8346241289440122,
+   "flag_per_capture": {
+    "DDoS-ICMP_Flood14": 0.6352657004830918,
+    "DDoS-ICMP_Flood15": 0.6378227494766224,
+    "DDoS-ICMP_Flood16": 0.5682967959527825,
+    "DDoS-ICMP_Flood18": 0.8707165109034268,
+    "DDoS-ICMP_Flood2": 0.6056338028169014,
+    "DDoS-ICMP_Flood26": 0.9108910891089109,
+    "DDoS-ICMP_Flood3": 0.5916030534351145,
+    "DDoS-ICMP_Flood4": 0.7440476190476191,
+    "DDoS-ICMP_Flood5": 0.8441247002398081,
+    "DDoS-ICMP_Fragmentation10": 0.8797747306562194,
+    "DDoS-ICMP_Fragmentation11": 0.8010937816487745,
+    "DDoS-ICMP_Fragmentation16": 0.733458568148612,
+    "DDoS-ICMP_Fragmentation17": 0.7913817777071076,
+    "DDoS-ICMP_Fragmentation4": 0.86475,
+    "DDoS-ICMP_Fragmentation6": 0.9324340175953079,
+    "MITM-ArpSpoofing": 0.87725,
+    "Mirai-greeth_flood": 0.89937106918239,
+    "Mirai-greeth_flood13": 0.8791469194312796,
+    "Mirai-greeth_flood19": 0.8648648648648649,
+    "Mirai-greeth_flood23": 0.8155737704918032,
+    "Mirai-greeth_flood26": 0.8818565400843882,
+    "Mirai-greeth_flood27": 0.9082278481012658,
+    "Mirai-greeth_flood3": 0.8992248062015504,
+    "Mirai-greeth_flood7": 0.8935185185185185,
+    "Mirai-greeth_flood8": 0.8416666666666667
+   },
+   "top_features": [
+    [
+     "Bwd IAT Max",
+     0.06865625083446503
+    ],
+    [
+     "Fwd IAT Total",
+     0.06664334982633591
+    ],
+    [
+     "Packet Length Std",
+     0.054388221353292465
+    ],
+    [
+     "Packet Length Min",
+     0.039246346801519394
+    ],
+    [
+     "PSH Flag Count",
+     0.03728125989437103
+    ]
+   ]
+  },
+  {
+   "analysis": "B2",
+   "label": "capture",
+   "fold": "BenignTraffic1",
+   "train": 1018215,
+   "flag_bencap": 0.1281,
+   "flag_bg": 0.8529767756660754,
+   "flag_bg_attackhost": 0.9516496545080676,
+   "flag_attack": 0.9999730769230769,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B2",
+   "label": "flow",
+   "fold": "BenignTraffic1",
+   "train": 1018215,
+   "flag_bencap": 0.0004,
+   "flag_bg": 0.0027369242701946973,
+   "flag_bg_attackhost": 0.29734536225709046,
+   "flag_attack": 0.828226923076923,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B1",
+   "fold": "BenignTraffic2",
+   "train": [
+    60000,
+    350753
+   ],
+   "test": [
+    20000,
+    202417
+   ],
+   "auroc": 0.950847157847414,
+   "flag_benign_capture": 0.06945,
+   "flag_attack_capture": 0.8165173873735901,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.7561369983830663,
+    "DDoS-ACK_Fragmentation4": 0.8606867342308274,
+    "DDoS-ACK_Fragmentation7": 0.7854614412136536,
+    "DDoS-ACK_Fragmentation9": 0.7773090586145648,
+    "DoS-HTTP_Flood1": 0.7645,
+    "DoS-SYN_Flood": 0.8844950717110311,
+    "DoS-SYN_Flood2": 0.87,
+    "DoS-SYN_Flood4": 0.8219,
+    "DoS-UDP_Flood13": 0.9504,
+    "DoS-UDP_Flood14": 0.5484,
+    "DoS-UDP_Flood4": 0.7944128912957337,
+    "DoS-UDP_Flood8": 0.8846,
+    "DoS-UDP_Flood9": 0.87085
+   },
+   "top_features": [
+    [
+     "Packet Length Min",
+     0.057902742177248
+    ],
+    [
+     "Flow IAT Min",
+     0.04652034863829613
+    ],
+    [
+     "Fwd Packet Length Min",
+     0.038437776267528534
+    ],
+    [
+     "FIN Flag Count",
+     0.03790901228785515
+    ],
+    [
+     "Fwd IAT Total",
+     0.03613574430346489
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-pib",
+   "fold": "BenignTraffic2",
+   "train": [
+    60000,
+    41592
+   ],
+   "test": [
+    20000,
+    25249
+   ],
+   "auroc": 0.9759661610360806,
+   "flag_benign_capture": 0.05325,
+   "flag_attack_capture": 0.8826488177749614,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.7114914425427873,
+    "DDoS-ACK_Fragmentation4": 0.8617401668653158,
+    "DDoS-ACK_Fragmentation7": 0.9012681159420289,
+    "DDoS-ACK_Fragmentation9": 0.9114238410596026,
+    "DoS-HTTP_Flood1": 0.7669773635153129,
+    "DoS-SYN_Flood": 0.8907586206896552,
+    "DoS-SYN_Flood2": 0.8764516129032258,
+    "DoS-SYN_Flood4": 0.8927351062249295,
+    "DoS-UDP_Flood13": 0.9806529625151149,
+    "DoS-UDP_Flood14": 0.8810483870967742,
+    "DoS-UDP_Flood4": 0.8152753108348135,
+    "DoS-UDP_Flood8": 0.9350961538461539,
+    "DoS-UDP_Flood9": 0.9420289855072463
+   },
+   "top_features": [
+    [
+     "Subflow Bwd Packets",
+     0.18181854486465454
+    ],
+    [
+     "Packet Length Min",
+     0.1293289065361023
+    ],
+    [
+     "Fwd Packet Length Mean",
+     0.10399231314659119
+    ],
+    [
+     "Down/Up Ratio",
+     0.04282498359680176
+    ],
+    [
+     "Bwd Init Win Bytes",
+     0.03941519185900688
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-other",
+   "fold": "BenignTraffic2",
+   "train": [
+    60000,
+    204733
+   ],
+   "test": [
+    20000,
+    108202
+   ],
+   "auroc": 0.9588763865270513,
+   "flag_benign_capture": 0.06035,
+   "flag_attack_capture": 0.8340511265965509,
+   "flag_per_capture": {
+    "DDoS-ICMP_Flood14": 0.6364734299516909,
+    "DDoS-ICMP_Flood15": 0.6559665038381018,
+    "DDoS-ICMP_Flood16": 0.5834738617200674,
+    "DDoS-ICMP_Flood18": 0.8738317757009346,
+    "DDoS-ICMP_Flood2": 0.6450704225352113,
+    "DDoS-ICMP_Flood26": 0.9198019801980198,
+    "DDoS-ICMP_Flood3": 0.5648854961832062,
+    "DDoS-ICMP_Flood4": 0.7678571428571429,
+    "DDoS-ICMP_Flood5": 0.8345323741007195,
+    "DDoS-ICMP_Fragmentation10": 0.8851616062683644,
+    "DDoS-ICMP_Fragmentation11": 0.8026129228276281,
+    "DDoS-ICMP_Fragmentation16": 0.7327280317261532,
+    "DDoS-ICMP_Fragmentation17": 0.7931838660094345,
+    "DDoS-ICMP_Fragmentation4": 0.86545,
+    "DDoS-ICMP_Fragmentation6": 0.9332551319648094,
+    "MITM-ArpSpoofing": 0.8671,
+    "Mirai-greeth_flood": 0.8679245283018868,
+    "Mirai-greeth_flood13": 0.8459715639810427,
+    "Mirai-greeth_flood19": 0.8716216216216216,
+    "Mirai-greeth_flood23": 0.7909836065573771,
+    "Mirai-greeth_flood26": 0.8649789029535865,
+    "Mirai-greeth_flood27": 0.8734177215189873,
+    "Mirai-greeth_flood3": 0.8992248062015504,
+    "Mirai-greeth_flood7": 0.8287037037037037,
+    "Mirai-greeth_flood8": 0.8083333333333333
+   },
+   "top_features": [
+    [
+     "Bwd IAT Max",
+     0.07648422569036484
+    ],
+    [
+     "Fwd IAT Total",
+     0.06760206073522568
+    ],
+    [
+     "Packet Length Std",
+     0.05073801800608635
+    ],
+    [
+     "Packet Length Min",
+     0.04746914654970169
+    ],
+    [
+     "Down/Up Ratio",
+     0.0438719317317009
+    ]
+   ]
+  },
+  {
+   "analysis": "B2",
+   "label": "capture",
+   "fold": "BenignTraffic2",
+   "train": 1018215,
+   "flag_bencap": 0.1117,
+   "flag_bg": 0.8721253649644052,
+   "flag_bg_attackhost": 0.9560030381060003,
+   "flag_attack": 0.9999576923076923,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B2",
+   "label": "flow",
+   "fold": "BenignTraffic2",
+   "train": 1018215,
+   "flag_bencap": 0.00015,
+   "flag_bg": 0.00228241699066778,
+   "flag_bg_attackhost": 0.2909727496711806,
+   "flag_attack": 0.8276153846153846,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B1",
+   "fold": "BenignTraffic3",
+   "train": [
+    60000,
+    350753
+   ],
+   "test": [
+    20000,
+    202417
+   ],
+   "auroc": 0.9416244104991182,
+   "flag_benign_capture": 0.0949,
+   "flag_attack_capture": 0.8194865055800649,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.7595178597677495,
+    "DDoS-ACK_Fragmentation4": 0.8682498865527152,
+    "DDoS-ACK_Fragmentation7": 0.7917825537294564,
+    "DDoS-ACK_Fragmentation9": 0.7875222024866785,
+    "DoS-HTTP_Flood1": 0.7691,
+    "DoS-SYN_Flood": 0.8883314643215487,
+    "DoS-SYN_Flood2": 0.8725,
+    "DoS-SYN_Flood4": 0.82205,
+    "DoS-UDP_Flood13": 0.95815,
+    "DoS-UDP_Flood14": 0.5459,
+    "DoS-UDP_Flood4": 0.7992339189010699,
+    "DoS-UDP_Flood8": 0.8823,
+    "DoS-UDP_Flood9": 0.87305
+   },
+   "top_features": [
+    [
+     "Packet Length Min",
+     0.05712578818202019
+    ],
+    [
+     "Flow IAT Min",
+     0.04465102404356003
+    ],
+    [
+     "Fwd Packet Length Min",
+     0.04238440468907356
+    ],
+    [
+     "Fwd IAT Total",
+     0.039911024272441864
+    ],
+    [
+     "Bwd Packet/Bulk Avg",
+     0.0300657469779253
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-pib",
+   "fold": "BenignTraffic3",
+   "train": [
+    60000,
+    41592
+   ],
+   "test": [
+    20000,
+    25249
+   ],
+   "auroc": 0.9705956473523704,
+   "flag_benign_capture": 0.08045,
+   "flag_attack_capture": 0.8832032951800072,
+   "flag_per_capture": {
+    "DDoS-ACK_Fragmentation": 0.706601466992665,
+    "DDoS-ACK_Fragmentation4": 0.8820023837902264,
+    "DDoS-ACK_Fragmentation7": 0.8976449275362319,
+    "DDoS-ACK_Fragmentation9": 0.9139072847682119,
+    "DoS-HTTP_Flood1": 0.7869507323568575,
+    "DoS-SYN_Flood": 0.8971034482758621,
+    "DoS-SYN_Flood2": 0.8791935483870967,
+    "DoS-SYN_Flood4": 0.8815926311097905,
+    "DoS-UDP_Flood13": 0.9818621523579202,
+    "DoS-UDP_Flood14": 0.8961693548387096,
+    "DoS-UDP_Flood4": 0.8330373001776199,
+    "DoS-UDP_Flood8": 0.9338942307692307,
+    "DoS-UDP_Flood9": 0.9380764163372859
+   },
+   "top_features": [
+    [
+     "Subflow Bwd Packets",
+     0.14227676391601562
+    ],
+    [
+     "Packet Length Min",
+     0.13030314445495605
+    ],
+    [
+     "Fwd Packet Length Mean",
+     0.09789063036441803
+    ],
+    [
+     "Down/Up Ratio",
+     0.048922281712293625
+    ],
+    [
+     "Bwd Init Win Bytes",
+     0.04023268446326256
+    ]
+   ]
+  },
+  {
+   "analysis": "B1-other",
+   "fold": "BenignTraffic3",
+   "train": [
+    60000,
+    204733
+   ],
+   "test": [
+    20000,
+    108202
+   ],
+   "auroc": 0.9545814721539343,
+   "flag_benign_capture": 0.07645,
+   "flag_attack_capture": 0.8361860224395112,
+   "flag_per_capture": {
+    "DDoS-ICMP_Flood14": 0.6352657004830918,
+    "DDoS-ICMP_Flood15": 0.6706210746685276,
+    "DDoS-ICMP_Flood16": 0.6163575042158516,
+    "DDoS-ICMP_Flood18": 0.8637071651090342,
+    "DDoS-ICMP_Flood2": 0.7718309859154929,
+    "DDoS-ICMP_Flood26": 0.9138613861386139,
+    "DDoS-ICMP_Flood3": 0.5305343511450382,
+    "DDoS-ICMP_Flood4": 0.8363095238095238,
+    "DDoS-ICMP_Flood5": 0.8009592326139089,
+    "DDoS-ICMP_Fragmentation10": 0.8784688214169115,
+    "DDoS-ICMP_Fragmentation11": 0.8005874012558234,
+    "DDoS-ICMP_Fragmentation16": 0.7276142767689417,
+    "DDoS-ICMP_Fragmentation17": 0.7861875231886363,
+    "DDoS-ICMP_Fragmentation4": 0.86675,
+    "DDoS-ICMP_Fragmentation6": 0.9361876832844575,
+    "MITM-ArpSpoofing": 0.8844,
+    "Mirai-greeth_flood": 0.8930817610062893,
+    "Mirai-greeth_flood13": 0.8767772511848341,
+    "Mirai-greeth_flood19": 0.8445945945945946,
+    "Mirai-greeth_flood23": 0.8073770491803278,
+    "Mirai-greeth_flood26": 0.8818565400843882,
+    "Mirai-greeth_flood27": 0.879746835443038,
+    "Mirai-greeth_flood3": 0.8837209302325582,
+    "Mirai-greeth_flood7": 0.8518518518518519,
+    "Mirai-greeth_flood8": 0.8583333333333333
+   },
+   "top_features": [
+    [
+     "Fwd IAT Total",
+     0.07321632653474808
+    ],
+    [
+     "Packet Length Min",
+     0.04844606667757034
+    ],
+    [
+     "PSH Flag Count",
+     0.043820273131132126
+    ],
+    [
+     "Bwd Packets/s",
+     0.0385696180164814
+    ],
+    [
+     "Packet Length Std",
+     0.03799087926745415
+    ]
+   ]
+  },
+  {
+   "analysis": "B2",
+   "label": "capture",
+   "fold": "BenignTraffic3",
+   "train": 1018215,
+   "flag_bencap": 0.16535,
+   "flag_bg": 0.8561138639541145,
+   "flag_bg_attackhost": 0.9598932957892592,
+   "flag_attack": 0.9999576923076923,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  },
+  {
+   "analysis": "B2",
+   "label": "flow",
+   "fold": "BenignTraffic3",
+   "train": 1018215,
+   "flag_bencap": 0.0,
+   "flag_bg": 0.0024256855896490907,
+   "flag_bg_attackhost": 0.2967340360497212,
+   "flag_attack": 0.8289461538461539,
+   "n": {
+    "bencap": 20000,
+    "bg": 202417,
+    "bg_attackhost": 53981,
+    "attack": 260000
+   }
+  }
+ ]
+}

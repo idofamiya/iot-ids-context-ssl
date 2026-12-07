@@ -1,0 +1,30 @@
+~/miniconda3/envs/tab/lib/python3.10/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+Loaded 2,000,000 of 46,776,697 rows x 37 numeric + 0 categorical features in 7s
+seed=1 rows 2,000,000: fit 1,244,939, validation 272,886, test 482,175
+
+=== task=category (8 classes) labels=1%: fit 12,457 (tuning on 12,457), val 2,729, test 482,175
+  ft[sqrt]       val=0.4406  test macroF1=0.5477  benignR=0.5493  steps=4000  epochs=333.33  train_s=307.4
+Traceback (most recent call last):
+  File "~/ciciot2023/tuned_baselines.py", line 299, in <module>
+    main()
+  File "~/ciciot2023/tuned_baselines.py", line 283, in main
+    clf.fit(X_raw[fit][ctx], ytr[ctx])
+  File "~/miniconda3/envs/tab/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn_common_utils/telemetry/core/decorators.py", line 321, in wrapper
+    return _safe_call_with_telemetry(
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn_common_utils/telemetry/core/decorators.py", line 365, in _safe_call_with_telemetry
+    result = func(*args, **kwargs)
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn/classifier.py", line 763, in fit
+    ensemble_configs, X, y = self._initialize_dataset_preprocessing(
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn/classifier.py", line 642, in _initialize_dataset_preprocessing
+    X, y, feature_names, n_features, original_y_name = ensure_compatible_fit_inputs(
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn/validation.py", line 75, in ensure_compatible_fit_inputs
+    validate_dataset_size(
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn/validation.py", line 130, in validate_dataset_size
+    _validate_num_samples_and_features(
+  File "~/miniconda3/envs/tab/lib/python3.10/site-packages/tabpfn/validation.py", line 239, in _validate_num_samples_and_features
+    raise TabPFNValidationError(
+tabpfn.errors.TabPFNValidationError: Number of samples `10,001` in the input data is greater than the maximum number of samples `10,000` officially supported by TabPFN. Set `ignore_pretraining_limits=True` to override this error!

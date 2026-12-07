@@ -1,0 +1,27 @@
+seed=4 rows 2,000,000: fit 1,252,814, validation 264,427, test 482,759
+
+=== task=category (8 classes) labels=1%: fit 12,535 (tuning on 12,535), val 2,645, test 482,759
+  ft[sqrt]       val=0.6685  test macroF1=0.5332  benignR=0.5393  steps=4000  epochs=333.33  train_s=307.7
+  tabpfn         val=0.5038  test macroF1=0.5463  benignR=0.6467  context_rows=10000  val_rows_scored=2645  seconds=7306.6
+
+=== task=category (8 classes) labels=10%: fit 125,281 (tuning on 125,281), val 26,443, test 482,759
+  ft[sqrt]       val=0.4210  test macroF1=0.5879  benignR=0.6354  steps=4000  epochs=32.79  train_s=308.9
+  tabpfn: labels 10% not in --pfn-fractions, skipped
+
+=== task=category (8 classes) labels=100%: fit 1,252,814 (tuning on 299,999), val 264,427, test 482,759
+  ft[sqrt]       val=0.4276  test macroF1=0.6173  benignR=0.6591  steps=18345  epochs=15.0  train_s=1383.3
+  tabpfn: labels 100% not in --pfn-fractions, skipped
+
+=== task=label (34 classes) labels=1%: fit 12,597 (tuning on 12,597), val 2,643, test 482,759
+  ft[sqrt]       val=0.4985  test macroF1=0.4616  benignR=0.5294  steps=4000  epochs=333.33  train_s=308.6
+  tabpfn: 34 classes > 10, skipped
+
+=== task=label (34 classes) labels=10%: fit 125,284 (tuning on 125,284), val 26,444, test 482,759
+  ft[sqrt]       val=0.4285  test macroF1=0.4990  benignR=0.6374  steps=4000  epochs=32.79  train_s=309.0
+  tabpfn: 34 classes > 10, skipped
+
+=== task=label (34 classes) labels=100%: fit 1,252,814 (tuning on 300,001), val 264,427, test 482,759
+  ft[sqrt]       val=0.4191  test macroF1=0.5494  benignR=0.6567  steps=18345  epochs=15.0  train_s=1383.6
+  tabpfn: 34 classes > 10, skipped
+
+tuned.json in ~/ciciot2023/results/tuned_gpu_s4  (11328s)

@@ -1,0 +1,34 @@
+benign captures 4, clean attack captures 39 (held out 13), other attack captures 84 (held out 25)
+held out: DDoS-ACK_Fragmentation, DDoS-ACK_Fragmentation4, DDoS-ACK_Fragmentation7, DDoS-ACK_Fragmentation9, DDoS-ICMP_Flood14, DDoS-ICMP_Flood15, DDoS-ICMP_Flood16, DDoS-ICMP_Flood18, DDoS-ICMP_Flood2, DDoS-ICMP_Flood26, DDoS-ICMP_Flood3, DDoS-ICMP_Flood4, DDoS-ICMP_Flood5, DDoS-ICMP_Fragmentation10, DDoS-ICMP_Fragmentation11, DDoS-ICMP_Fragmentation16, DDoS-ICMP_Fragmentation17, DDoS-ICMP_Fragmentation4, DDoS-ICMP_Fragmentation6, DoS-HTTP_Flood1, DoS-SYN_Flood, DoS-SYN_Flood2, DoS-SYN_Flood4, DoS-UDP_Flood13, DoS-UDP_Flood14, DoS-UDP_Flood4, DoS-UDP_Flood8, DoS-UDP_Flood9, MITM-ArpSpoofing, Mirai-greeth_flood, Mirai-greeth_flood13, Mirai-greeth_flood19, Mirai-greeth_flood23, Mirai-greeth_flood26, Mirai-greeth_flood27, Mirai-greeth_flood3, Mirai-greeth_flood7, Mirai-greeth_flood8
+reading 398,545 rows of 27,809,999  17s
+features read 45s
+
+  fold BenignTraffic
+    B1        train 6,000/52,000 test 2,000/26,000  AUROC=0.7274  flagged: benign cap 0.476, attack-capture background 0.852  top Fwd IAT Total=0.05, Packet Length Max=0.05, Bwd Init Win Bytes=0.04
+    B1-pib    train 6,000/27,985 test 2,000/14,693  AUROC=0.8117  flagged: benign cap 0.439, attack-capture background 0.905  top Subflow Bwd Packets=0.22, Total Bwd packets=0.18, Packet Length Min=0.09
+    B1-other  train 6,000/58,959 test 2,000/23,102  AUROC=0.6745  flagged: benign cap 0.493, attack-capture background 0.875  top PSH Flag Count=0.24, Subflow Bwd Bytes=0.05, Subflow Fwd Bytes=0.05
+    B2 capture label: flagged benign cap 0.543, background 0.913, background of attack hosts 0.925, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.002, background of attack hosts 0.233, attack (recall) 0.914
+
+  fold BenignTraffic1
+    B1        train 6,000/52,000 test 2,000/26,000  AUROC=0.9332  flagged: benign cap 0.125, attack-capture background 0.834  top Fwd IAT Total=0.04, Bwd Packet/Bulk Avg=0.04, Packet Length Max=0.04
+    B1-pib    train 6,000/27,985 test 2,000/14,693  AUROC=0.9660  flagged: benign cap 0.091, attack-capture background 0.881  top Subflow Bwd Packets=0.19, Packet Length Min=0.09, Bwd Header Length=0.09
+    B1-other  train 6,000/58,959 test 2,000/23,102  AUROC=0.9274  flagged: benign cap 0.147, attack-capture background 0.817  top PSH Flag Count=0.20, Subflow Bwd Bytes=0.12, Protocol=0.06
+    B2 capture label: flagged benign cap 0.230, background 0.907, background of attack hosts 0.935, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.001, background 0.002, background of attack hosts 0.236, attack (recall) 0.920
+
+  fold BenignTraffic2
+    B1        train 6,000/52,000 test 2,000/26,000  AUROC=0.9323  flagged: benign cap 0.122, attack-capture background 0.828  top SYN Flag Count=0.05, Bwd Packet/Bulk Avg=0.05, Fwd Packet Length Min=0.03
+    B1-pib    train 6,000/27,985 test 2,000/14,693  AUROC=0.9674  flagged: benign cap 0.088, attack-capture background 0.879  top Subflow Bwd Packets=0.16, Packet Length Min=0.10, Bwd Header Length=0.10
+    B1-other  train 6,000/58,959 test 2,000/23,102  AUROC=0.9353  flagged: benign cap 0.136, attack-capture background 0.823  top PSH Flag Count=0.22, Subflow Bwd Bytes=0.09, CWR Flag Count=0.04
+    B2 capture label: flagged benign cap 0.226, background 0.896, background of attack hosts 0.932, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.001, background 0.002, background of attack hosts 0.236, attack (recall) 0.915
+
+  fold BenignTraffic3
+    B1        train 6,000/52,000 test 2,000/26,000  AUROC=0.9272  flagged: benign cap 0.144, attack-capture background 0.831  top SYN Flag Count=0.06, Fwd IAT Total=0.04, Packet Length Max=0.04
+    B1-pib    train 6,000/27,985 test 2,000/14,693  AUROC=0.9659  flagged: benign cap 0.116, attack-capture background 0.889  top Subflow Bwd Packets=0.23, Bwd Header Length=0.10, Packet Length Min=0.10
+    B1-other  train 6,000/58,959 test 2,000/23,102  AUROC=0.9234  flagged: benign cap 0.171, attack-capture background 0.823  top PSH Flag Count=0.20, Subflow Bwd Bytes=0.09, Protocol=0.06
+    B2 capture label: flagged benign cap 0.263, background 0.895, background of attack hosts 0.940, attack (recall) 1.000
+    B2 flow    label: flagged benign cap 0.000, background 0.002, background of attack hosts 0.237, attack (recall) 0.918
+
+diad_leak.json in ~/ciciot2023/results/diadleak_smoke  (59s)

@@ -1,0 +1,34 @@
+=== UNSW-NB15 seed 42 2026-12-03 16:48:43
+ok
+=== UNSW-NB15 seed 1 2026-12-03 17:23:35
+ok
+=== UNSW-NB15 seed 2 2026-12-03 17:59:09
+ok
+=== UNSW-NB15 seed 3 2026-12-03 18:33:29
+ok
+=== UNSW-NB15 seed 4 2026-12-03 19:08:12
+ok
+=== IoT-23 seed 42 2026-12-03 19:43:45
+ok
+=== IoT-23 seed 1 2026-12-03 20:39:26
+ok
+=== IoT-23 seed 2 2026-12-03 21:34:12
+FAILED
+=== IoT-23 seed 3 2026-12-03 21:57:41
+ok
+=== IoT-23 seed 4 2026-12-03 22:54:28
+ok
+ALLDONE 2026-12-03 23:49:20
+=== rerun IoT-23 s2 (stratify fix) 2026-12-03 23:50:47
+skip UNSW-NB15 42
+skip UNSW-NB15 1
+skip UNSW-NB15 2
+skip UNSW-NB15 3
+skip UNSW-NB15 4
+skip IoT-23 42
+skip IoT-23 1
+=== IoT-23 seed 2 2026-12-03 23:50:47
+ok
+skip IoT-23 3
+skip IoT-23 4
+ALLDONE 2026-12-04 00:45:52

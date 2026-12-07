@@ -1,0 +1,164 @@
+numeric ['Protocol', 'Flow Duration', 'Total Fwd Packet', 'Total Bwd packets', 'Total Length of Fwd Packet', 'Total Length of Bwd Packet', 'Fwd Packet Length Max', 'Fwd Packet Length Min', 'Fwd Packet Length Mean', 'Fwd Packet Length Std', 'Bwd Packet Length Max', 'Bwd Packet Length Min', 'Bwd Packet Length Mean', 'Bwd Packet Length Std', 'Flow Bytes/s', 'Flow Packets/s', 'Flow IAT Mean', 'Flow IAT Std', 'Flow IAT Max', 'Flow IAT Min', 'Fwd IAT Total', 'Fwd IAT Mean', 'Fwd IAT Std', 'Fwd IAT Max', 'Fwd IAT Min', 'Bwd IAT Total', 'Bwd IAT Mean', 'Bwd IAT Std', 'Bwd IAT Max', 'Bwd IAT Min', 'Fwd PSH Flags', 'Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd Header Length', 'Bwd Header Length', 'Fwd Packets/s', 'Bwd Packets/s', 'Packet Length Min', 'Packet Length Max', 'Packet Length Mean', 'Packet Length Std', 'Packet Length Variance', 'FIN Flag Count', 'SYN Flag Count', 'RST Flag Count', 'PSH Flag Count', 'ACK Flag Count', 'URG Flag Count', 'CWR Flag Count', 'ECE Flag Count', 'Down/Up Ratio', 'Average Packet Size', 'Fwd Segment Size Avg', 'Bwd Segment Size Avg', 'Fwd Bytes/Bulk Avg', 'Fwd Packet/Bulk Avg', 'Fwd Bulk Rate Avg', 'Bwd Bytes/Bulk Avg', 'Bwd Packet/Bulk Avg', 'Bwd Bulk Rate Avg', 'Subflow Fwd Packets', 'Subflow Fwd Bytes', 'Subflow Bwd Packets', 'Subflow Bwd Bytes', 'FWD Init Win Bytes', 'Bwd Init Win Bytes', 'Fwd Act Data Pkts', 'Fwd Seg Size Min', 'Active Mean', 'Active Std', 'Active Max', 'Active Min', 'Idle Mean', 'Idle Std', 'Idle Max', 'Idle Min']
+categorical []
+clean captures 43 of 127
+sampled 1,724,402 of 27,809,999 flows (724,402 benign, 1,000,000 attack) 7s
+held-out capture flows 500,476: attack 233,954 of 1,000,000, background benign 266,522; 4 benign folds: BenignTraffic=20,000, BenignTraffic1=20,000, BenignTraffic2=20,000, BenignTraffic3=20,000
+  DDoS-ACK_Fragmentation     file holdout: 4/13 files in test (25% of rows); test: DDoS-ACK_Fragmentation10, DDoS-ACK_Fragmentation3, DDoS-ACK_Fragmentation4, DDoS-ACK_Fragmentation7
+  DDoS-HTTP_Flood            block split inside 1 file(s): last 20% of rows in test; test: DDoS-HTTP_Flood-
+  DoS-HTTP_Flood             block split inside 2 file(s): last 20% of rows in test; test: DoS-HTTP_Flood, DoS-HTTP_Flood1
+  DoS-SYN_Flood              file holdout: 1/8 files in test (24% of rows); test: DoS-SYN_Flood
+  DoS-UDP_Flood              file holdout: 9/15 files in test (30% of rows); test: DoS-UDP_Flood10, DoS-UDP_Flood11, DoS-UDP_Flood12, DoS-UDP_Flood14, DoS-UDP_Flood16, DoS-UDP_Flood3, DoS-UDP_Flood7, DoS-UDP_Flood8, DoS-UDP_Flood9
+  BenignTraffic                        183,630 flows,  20,000 sampled,  138,865 vote rows  5s
+  BenignTraffic1                        84,526 flows,  20,000 sampled,   62,228 vote rows  5s
+  BenignTraffic2                        91,279 flows,  20,000 sampled,   65,079 vote rows  5s
+  BenignTraffic3                        38,895 flows,  20,000 sampled,   34,019 vote rows  5s
+  DDoS-ACK_Fragmentation               323,886 flows,  43,022 sampled,   17,743 vote rows  10s
+  DDoS-ACK_Fragmentation1              137,172 flows,  25,412 sampled,   14,714 vote rows  6s
+  DDoS-ACK_Fragmentation10             166,796 flows,  32,770 sampled,  164,622 vote rows  8s
+  DDoS-ACK_Fragmentation11             198,622 flows,  28,259 sampled,   12,096 vote rows  7s
+  DDoS-ACK_Fragmentation12              37,292 flows,  10,133 sampled,    7,491 vote rows  2s
+  DDoS-ACK_Fragmentation2              121,409 flows,  25,338 sampled,   16,012 vote rows  6s
+  DDoS-ACK_Fragmentation3              174,443 flows,  33,511 sampled,  172,678 vote rows  8s
+  DDoS-ACK_Fragmentation4              152,216 flows,  24,406 sampled,  150,496 vote rows  6s
+  DDoS-ACK_Fragmentation5              209,344 flows,  25,371 sampled,    7,499 vote rows  6s
+  DDoS-ACK_Fragmentation6              209,790 flows,  25,004 sampled,    7,198 vote rows  6s
+  DDoS-ACK_Fragmentation7              127,543 flows,  19,950 sampled,  126,339 vote rows  5s
+  DDoS-ACK_Fragmentation8              179,379 flows,  22,886 sampled,    7,874 vote rows  5s
+  DDoS-ACK_Fragmentation9              412,194 flows,  53,339 sampled,   37,068 vote rows  13s
+  DDoS-HTTP_Flood-                     505,720 flows, 220,000 sampled,  203,469 vote rows  51s
+  DoS-HTTP_Flood                       932,513 flows, 134,598 sampled,  204,702 vote rows  32s
+  DoS-HTTP_Flood1                      710,231 flows, 105,402 sampled,  156,871 vote rows  25s
+  DoS-SYN_Flood                      3,990,181 flows,  67,709 sampled, 1,875,290 vote rows  25s
+  DoS-SYN_Flood1                     1,373,103 flows,  35,200 sampled,   27,583 vote rows  10s
+  DoS-SYN_Flood2                     2,130,835 flows,  46,097 sampled,   35,071 vote rows  15s
+  DoS-SYN_Flood3                     1,923,524 flows,  43,382 sampled,   40,950 vote rows  14s
+  DoS-SYN_Flood4                     2,169,821 flows,  46,586 sampled,   36,314 vote rows  15s
+  DoS-SYN_Flood5                     1,795,088 flows,  40,022 sampled,   20,012 vote rows  13s
+  DoS-SYN_Flood6                     1,503,778 flows,  38,453 sampled,   24,509 vote rows  12s
+  DoS-SYN_Flood7                     1,404,314 flows,  36,285 sampled,   25,190 vote rows  11s
+  DoS-UDP_Flood                        934,001 flows,  53,661 sampled,   17,350 vote rows  14s
+  DoS-UDP_Flood10                       61,907 flows,  21,570 sampled,   56,372 vote rows  5s
+  DoS-UDP_Flood11                       57,086 flows,  21,273 sampled,   53,151 vote rows  5s
+  DoS-UDP_Flood12                       50,017 flows,  21,035 sampled,   46,923 vote rows  5s
+  DoS-UDP_Flood13                       59,885 flows,  21,510 sampled,   25,159 vote rows  5s
+  DoS-UDP_Flood14                       64,565 flows,  21,048 sampled,   59,879 vote rows  5s
+  DoS-UDP_Flood15                       66,453 flows,  21,820 sampled,   28,196 vote rows  5s
+  DoS-UDP_Flood16                       35,173 flows,  16,995 sampled,   33,066 vote rows  4s
+  DoS-UDP_Flood3                       589,185 flows,  35,091 sampled,  517,253 vote rows  9s
+  DoS-UDP_Flood4                       901,794 flows,  52,652 sampled,   17,519 vote rows  14s
+  DoS-UDP_Flood5                       842,995 flows,  46,415 sampled,   12,938 vote rows  12s
+  DoS-UDP_Flood6                       862,694 flows,  46,123 sampled,   14,108 vote rows  12s
+  DoS-UDP_Flood7                       539,459 flows,  38,264 sampled,  477,028 vote rows  10s
+  DoS-UDP_Flood8                        74,524 flows,  21,855 sampled,   67,583 vote rows  5s
+  DoS-UDP_Flood9                        70,798 flows,  21,955 sampled,   64,478 vote rows  5s
+features: row 77, context 147, vote store 5,182,985 rows; read + context 455s
+
+  fold BenignTraffic: train 1,203,926 (437,880 benign, 766,046 attack), test 520,476 (266,522 background + 20,000 capture benign; 0.020 / 0.000 of them in src windows with attack flows)
+    top features src60_n=0.471, Fwd Packet Length Max=0.074, slice60_n=0.055, dst60_n=0.029, Fwd Packet Length Min=0.024, FWD Init Win Bytes=0.019, src60_share_syn=0.014, dst60_share_udp=0.012, src60_mean_pkts=0.010, src60_std_dur=0.009
+    xgb-row    [none] F1=0.9245 attR=0.9614 benR bg/cap=0.8874/0.9948 AUC bg/cap=0.9727/0.9990 benR@.99 bg/cap=0.8468/0.9831 benR mixed/pure=0.5243/0.9020 8s
+    xgb-vote   [none] F1=0.9374 attR=0.9775 benR bg/cap=0.8979/0.9994 AUC bg/cap=0.9750/0.9998 benR@.99 bg/cap=0.8819/0.9988 benR mixed/pure=0.3835/0.9150 8s
+    rf-row     [none] F1=0.8859 attR=0.8687 benR bg/cap=0.8952/0.9972 AUC bg/cap=0.9432/0.9955 benR@.99 bg/cap=0.8207/0.9526 benR mixed/pure=0.7170/0.9059 45s
+    rf-vote    [none] F1=0.8999 attR=0.8984 benR bg/cap=0.8955/0.9995 AUC bg/cap=0.9640/0.9998 benR@.99 bg/cap=0.8494/0.9963 benR mixed/pure=0.5878/0.9088 45s
+    ctx-src10  [none] F1=0.9236 attR=0.9403 benR bg/cap=0.9042/0.9997 AUC bg/cap=0.9830/0.9999 benR@.99 bg/cap=0.8480/0.9995 benR mixed/pure=0.5837/0.9172 6s
+    ctx-all10  [none] F1=0.9121 attR=0.9068 benR bg/cap=0.9118/0.9996 AUC bg/cap=0.9787/0.9998 benR@.99 bg/cap=0.8151/0.9976 benR mixed/pure=0.7240/0.9216 9s
+    ctx-all60  [none] F1=0.9308 attR=0.9837 benR bg/cap=0.8795/1.0000 AUC bg/cap=0.9908/1.0000 benR@.99 bg/cap=0.8475/1.0000 benR mixed/pure=0.5369/0.8947 9s
+    ens        [none] F1=0.9383 attR=0.9872 benR bg/cap=0.8911/1.0000 AUC bg/cap=0.9867/1.0000 benR@.99 bg/cap=0.8703/1.0000 benR mixed/pure=0.5490/0.9055 17s
+    xgb-row    [sqrt] F1=0.9239 attR=0.9546 benR bg/cap=0.8923/0.9962 AUC bg/cap=0.9736/0.9992 benR@.99 bg/cap=0.8473/0.9929 benR mixed/pure=0.5295/0.9067 8s
+    xgb-vote   [sqrt] F1=0.9368 attR=0.9733 benR bg/cap=0.9006/0.9994 AUC bg/cap=0.9754/0.9998 benR@.99 bg/cap=0.8691/0.9973 benR mixed/pure=0.3870/0.9175 8s
+    rf-row     [sqrt] F1=0.8844 attR=0.8652 benR bg/cap=0.8955/0.9974 AUC bg/cap=0.9426/0.9955 benR@.99 bg/cap=0.8202/0.9676 benR mixed/pure=0.7199/0.9061 44s
+    rf-vote    [sqrt] F1=0.8969 attR=0.8914 benR bg/cap=0.8959/0.9995 AUC bg/cap=0.9634/0.9998 benR@.99 bg/cap=0.8559/0.9968 benR mixed/pure=0.6058/0.9089 44s
+    ctx-src10  [sqrt] F1=0.9257 attR=0.9431 benR bg/cap=0.9058/0.9997 AUC bg/cap=0.9840/0.9999 benR@.99 bg/cap=0.8577/0.9996 benR mixed/pure=0.5538/0.9193 6s
+    ctx-all10  [sqrt] F1=0.9119 attR=0.9012 benR bg/cap=0.9165/0.9996 AUC bg/cap=0.9798/0.9999 benR@.99 bg/cap=0.8213/0.9986 benR mixed/pure=0.7533/0.9256 9s
+    ctx-all60  [sqrt] F1=0.9342 attR=0.9831 benR bg/cap=0.8866/1.0000 AUC bg/cap=0.9915/1.0000 benR@.99 bg/cap=0.8538/1.0000 benR mixed/pure=0.4440/0.9032 9s
+    ens        [sqrt] F1=0.9467 attR=0.9867 benR bg/cap=0.9080/1.0000 AUC bg/cap=0.9876/1.0000 benR@.99 bg/cap=0.8765/1.0000 benR mixed/pure=0.5413/0.9216 17s
+    xgb-row    [bal ] F1=0.9178 attR=0.9331 benR bg/cap=0.8993/0.9976 AUC bg/cap=0.9737/0.9991 benR@.99 bg/cap=0.8488/0.9933 benR mixed/pure=0.5728/0.9126 8s
+    xgb-vote   [bal ] F1=0.9310 attR=0.9566 benR bg/cap=0.9040/0.9994 AUC bg/cap=0.9758/0.9998 benR@.99 bg/cap=0.8761/0.9987 benR mixed/pure=0.4237/0.9201 8s
+    rf-row     [bal ] F1=0.8842 attR=0.8651 benR bg/cap=0.8951/0.9976 AUC bg/cap=0.9433/0.9955 benR@.99 bg/cap=0.8198/0.9555 benR mixed/pure=0.7235/0.9057 44s
+    rf-vote    [bal ] F1=0.8960 attR=0.8890 benR bg/cap=0.8964/0.9995 AUC bg/cap=0.9639/0.9998 benR@.99 bg/cap=0.8552/0.9971 benR mixed/pure=0.6084/0.9093 44s
+    ctx-src10  [bal ] F1=0.9245 attR=0.9308 benR bg/cap=0.9146/0.9997 AUC bg/cap=0.9841/0.9999 benR@.99 bg/cap=0.8735/0.9996 benR mixed/pure=0.6746/0.9252 6s
+    ctx-all10  [bal ] F1=0.9125 attR=0.8973 benR bg/cap=0.9214/0.9997 AUC bg/cap=0.9798/0.9999 benR@.99 bg/cap=0.8265/0.9988 benR mixed/pure=0.7419/0.9304 9s
+    ctx-all60  [bal ] F1=0.9355 attR=0.9781 benR bg/cap=0.8937/1.0000 AUC bg/cap=0.9907/1.0000 benR@.99 bg/cap=0.8479/1.0000 benR mixed/pure=0.5081/0.9087 9s
+    ens        [bal ] F1=0.9449 attR=0.9807 benR bg/cap=0.9098/1.0000 AUC bg/cap=0.9872/1.0000 benR@.99 bg/cap=0.8680/1.0000 benR mixed/pure=0.5878/0.9224 17s
+
+  fold BenignTraffic1: train 1,203,926 (437,880 benign, 766,046 attack), test 520,476 (266,522 background + 20,000 capture benign; 0.020 / 0.000 of them in src windows with attack flows)
+    top features src60_n=0.484, Fwd Packet Length Max=0.056, slice60_n=0.054, Fwd Packet Length Min=0.039, dst60_n=0.028, FWD Init Win Bytes=0.022, dst60_share_udp=0.012, src60_share_syn=0.011, src60_std_dur=0.011, src60_mean_pkts=0.010
+    xgb-row    [none] F1=0.9239 attR=0.9614 benR bg/cap=0.8867/0.9892 AUC bg/cap=0.9733/0.9983 benR@.99 bg/cap=0.8416/0.9819 benR mixed/pure=0.4821/0.9018 8s
+    xgb-vote   [none] F1=0.9368 attR=0.9771 benR bg/cap=0.8973/0.9982 AUC bg/cap=0.9754/0.9997 benR@.99 bg/cap=0.8717/0.9966 benR mixed/pure=0.3816/0.9144 8s
+    rf-row     [none] F1=0.8871 attR=0.8725 benR bg/cap=0.8945/0.9920 AUC bg/cap=0.9429/0.9949 benR@.99 bg/cap=0.8213/0.9805 benR mixed/pure=0.7056/0.9051 45s
+    rf-vote    [none] F1=0.9002 attR=0.8992 benR bg/cap=0.8954/0.9984 AUC bg/cap=0.9640/0.9996 benR@.99 bg/cap=0.8560/0.9937 benR mixed/pure=0.5898/0.9087 45s
+    ctx-src10  [none] F1=0.9243 attR=0.9429 benR bg/cap=0.9032/0.9988 AUC bg/cap=0.9836/0.9998 benR@.99 bg/cap=0.8668/0.9983 benR mixed/pure=0.6008/0.9158 6s
+    ctx-all10  [none] F1=0.9084 attR=0.9102 benR bg/cap=0.9014/0.9989 AUC bg/cap=0.9793/0.9998 benR@.99 bg/cap=0.8269/0.9977 benR mixed/pure=0.7413/0.9114 9s
+    ctx-all60  [none] F1=0.9314 attR=0.9815 benR bg/cap=0.8827/1.0000 AUC bg/cap=0.9907/1.0000 benR@.99 bg/cap=0.8589/0.9999 benR mixed/pure=0.5103/0.8982 9s
+    ens        [none] F1=0.9413 attR=0.9869 benR bg/cap=0.8973/1.0000 AUC bg/cap=0.9874/1.0000 benR@.99 bg/cap=0.8815/1.0000 benR mixed/pure=0.5395/0.9115 17s
+    xgb-row    [sqrt] F1=0.9253 attR=0.9578 benR bg/cap=0.8925/0.9911 AUC bg/cap=0.9759/0.9987 benR@.99 bg/cap=0.8440/0.9827 benR mixed/pure=0.5223/0.9067 8s
+    xgb-vote   [sqrt] F1=0.9373 attR=0.9741 benR bg/cap=0.9008/0.9987 AUC bg/cap=0.9773/0.9998 benR@.99 bg/cap=0.8666/0.9949 benR mixed/pure=0.3853/0.9177 8s
+    rf-row     [sqrt] F1=0.8848 attR=0.8660 benR bg/cap=0.8958/0.9949 AUC bg/cap=0.9426/0.9949 benR@.99 bg/cap=0.8200/0.9802 benR mixed/pure=0.7391/0.9058 44s
+    rf-vote    [sqrt] F1=0.8978 attR=0.8930 benR bg/cap=0.8962/0.9986 AUC bg/cap=0.9634/0.9996 benR@.99 bg/cap=0.8487/0.9939 benR mixed/pure=0.6079/0.9091 44s
+    ctx-src10  [sqrt] F1=0.9269 attR=0.9452 benR bg/cap=0.9064/0.9987 AUC bg/cap=0.9839/0.9998 benR@.99 bg/cap=0.8707/0.9983 benR mixed/pure=0.5802/0.9192 6s
+    ctx-all10  [sqrt] F1=0.9094 attR=0.9043 benR bg/cap=0.9089/0.9990 AUC bg/cap=0.9791/0.9998 benR@.99 bg/cap=0.8218/0.9975 benR mixed/pure=0.7638/0.9181 9s
+    ctx-all60  [sqrt] F1=0.9363 attR=0.9817 benR bg/cap=0.8920/0.9999 AUC bg/cap=0.9917/1.0000 benR@.99 bg/cap=0.8515/0.9998 benR mixed/pure=0.5590/0.9061 9s
+    ens        [sqrt] F1=0.9461 attR=0.9860 benR bg/cap=0.9074/1.0000 AUC bg/cap=0.9881/1.0000 benR@.99 bg/cap=0.8826/0.9999 benR mixed/pure=0.5726/0.9205 17s
+    xgb-row    [bal ] F1=0.9210 attR=0.9405 benR bg/cap=0.8993/0.9941 AUC bg/cap=0.9773/0.9987 benR@.99 bg/cap=0.8479/0.9846 benR mixed/pure=0.5537/0.9127 8s
+    xgb-vote   [bal ] F1=0.9353 attR=0.9668 benR bg/cap=0.9035/0.9986 AUC bg/cap=0.9791/0.9997 benR@.99 bg/cap=0.8706/0.9959 benR mixed/pure=0.3914/0.9201 8s
+    rf-row     [bal ] F1=0.8867 attR=0.8705 benR bg/cap=0.8952/0.9953 AUC bg/cap=0.9431/0.9951 benR@.99 bg/cap=0.8197/0.9803 benR mixed/pure=0.7159/0.9058 44s
+    rf-vote    [bal ] F1=0.8984 attR=0.8942 benR bg/cap=0.8963/0.9988 AUC bg/cap=0.9638/0.9996 benR@.99 bg/cap=0.8621/0.9952 benR mixed/pure=0.6034/0.9093 44s
+    ctx-src10  [bal ] F1=0.9247 attR=0.9329 benR bg/cap=0.9131/0.9989 AUC bg/cap=0.9830/0.9998 benR@.99 bg/cap=0.8502/0.9982 benR mixed/pure=0.6586/0.9241 6s
+    ctx-all10  [bal ] F1=0.9085 attR=0.8923 benR bg/cap=0.9180/0.9989 AUC bg/cap=0.9789/0.9997 benR@.99 bg/cap=0.8212/0.9980 benR mixed/pure=0.7729/0.9266 9s
+    ctx-all60  [bal ] F1=0.9394 attR=0.9789 benR bg/cap=0.9006/1.0000 AUC bg/cap=0.9911/1.0000 benR@.99 bg/cap=0.8538/0.9998 benR mixed/pure=0.5289/0.9148 9s
+    ens        [bal ] F1=0.9510 attR=0.9839 benR bg/cap=0.9188/1.0000 AUC bg/cap=0.9883/1.0000 benR@.99 bg/cap=0.8884/0.9999 benR mixed/pure=0.5717/0.9313 17s
+
+  fold BenignTraffic2: train 1,203,926 (437,880 benign, 766,046 attack), test 520,476 (266,522 background + 20,000 capture benign; 0.020 / 0.000 of them in src windows with attack flows)
+    top features src60_n=0.483, Fwd Packet Length Max=0.060, slice60_n=0.059, dst60_n=0.027, Fwd Packet Length Min=0.026, FWD Init Win Bytes=0.019, src60_share_syn=0.013, dst60_share_udp=0.013, src60_std_dur=0.011, src60_mean_pkts=0.009
+    xgb-row    [none] F1=0.9250 attR=0.9631 benR bg/cap=0.8875/0.9870 AUC bg/cap=0.9736/0.9984 benR@.99 bg/cap=0.8407/0.9792 benR mixed/pure=0.5214/0.9016 8s
+    xgb-vote   [none] F1=0.9369 attR=0.9776 benR bg/cap=0.8968/0.9994 AUC bg/cap=0.9755/0.9996 benR@.99 bg/cap=0.8576/0.9911 benR mixed/pure=0.3826/0.9140 8s
+    rf-row     [none] F1=0.8868 attR=0.8718 benR bg/cap=0.8945/0.9914 AUC bg/cap=0.9426/0.9943 benR@.99 bg/cap=0.8214/0.9779 benR mixed/pure=0.7059/0.9051 45s
+    rf-vote    [none] F1=0.8991 attR=0.8966 benR bg/cap=0.8956/0.9991 AUC bg/cap=0.9636/0.9995 benR@.99 bg/cap=0.8516/0.9903 benR mixed/pure=0.5975/0.9087 45s
+    ctx-src10  [none] F1=0.9264 attR=0.9454 benR bg/cap=0.9051/1.0000 AUC bg/cap=0.9835/1.0000 benR@.99 bg/cap=0.8640/0.9999 benR mixed/pure=0.5997/0.9178 6s
+    ctx-all10  [none] F1=0.9110 attR=0.9077 benR bg/cap=0.9089/1.0000 AUC bg/cap=0.9788/0.9998 benR@.99 bg/cap=0.7951/0.9968 benR mixed/pure=0.7410/0.9186 9s
+    ctx-all60  [none] F1=0.9265 attR=0.9802 benR bg/cap=0.8743/1.0000 AUC bg/cap=0.9902/1.0000 benR@.99 bg/cap=0.8456/1.0000 benR mixed/pure=0.5242/0.8900 9s
+    ens        [none] F1=0.9378 attR=0.9850 benR bg/cap=0.8920/1.0000 AUC bg/cap=0.9865/1.0000 benR@.99 bg/cap=0.8735/1.0000 benR mixed/pure=0.5463/0.9063 17s
+    xgb-row    [sqrt] F1=0.9245 attR=0.9567 benR bg/cap=0.8919/0.9902 AUC bg/cap=0.9752/0.9986 benR@.99 bg/cap=0.8434/0.9807 benR mixed/pure=0.5262/0.9059 8s
+    xgb-vote   [sqrt] F1=0.9365 attR=0.9725 benR bg/cap=0.9007/0.9994 AUC bg/cap=0.9766/0.9996 benR@.99 bg/cap=0.8641/0.9933 benR mixed/pure=0.3870/0.9176 8s
+    rf-row     [sqrt] F1=0.8847 attR=0.8661 benR bg/cap=0.8953/0.9940 AUC bg/cap=0.9432/0.9945 benR@.99 bg/cap=0.8202/0.9774 benR mixed/pure=0.7286/0.9056 44s
+    rf-vote    [sqrt] F1=0.8976 attR=0.8929 benR bg/cap=0.8959/0.9993 AUC bg/cap=0.9639/0.9995 benR@.99 bg/cap=0.8478/0.9885 benR mixed/pure=0.6007/0.9090 44s
+    ctx-src10  [sqrt] F1=0.9246 attR=0.9406 benR bg/cap=0.9058/1.0000 AUC bg/cap=0.9822/1.0000 benR@.99 bg/cap=0.8623/0.9999 benR mixed/pure=0.6156/0.9181 6s
+    ctx-all10  [sqrt] F1=0.9082 attR=0.9033 benR bg/cap=0.9073/1.0000 AUC bg/cap=0.9780/0.9999 benR@.99 bg/cap=0.8212/0.9988 benR mixed/pure=0.7506/0.9170 9s
+    ctx-all60  [sqrt] F1=0.9290 attR=0.9821 benR bg/cap=0.8774/1.0000 AUC bg/cap=0.9910/1.0000 benR@.99 bg/cap=0.8473/1.0000 benR mixed/pure=0.4646/0.8941 9s
+    ens        [sqrt] F1=0.9475 attR=0.9860 benR bg/cap=0.9102/1.0000 AUC bg/cap=0.9873/1.0000 benR@.99 bg/cap=0.8731/1.0000 benR mixed/pure=0.5546/0.9234 17s
+    xgb-row    [bal ] F1=0.9194 attR=0.9368 benR bg/cap=0.8995/0.9938 AUC bg/cap=0.9751/0.9986 benR@.99 bg/cap=0.8319/0.9713 benR mixed/pure=0.5631/0.9127 8s
+    xgb-vote   [bal ] F1=0.9347 attR=0.9655 benR bg/cap=0.9034/0.9996 AUC bg/cap=0.9766/0.9996 benR@.99 bg/cap=0.8616/0.9917 benR mixed/pure=0.3947/0.9201 8s
+    rf-row     [bal ] F1=0.8852 attR=0.8676 benR bg/cap=0.8951/0.9946 AUC bg/cap=0.9427/0.9944 benR@.99 bg/cap=0.8064/0.9741 benR mixed/pure=0.7199/0.9056 44s
+    rf-vote    [bal ] F1=0.8967 attR=0.8905 benR bg/cap=0.8963/0.9993 AUC bg/cap=0.9632/0.9995 benR@.99 bg/cap=0.8437/0.9878 benR mixed/pure=0.6119/0.9091 44s
+    ctx-src10  [bal ] F1=0.9182 attR=0.9199 benR bg/cap=0.9119/1.0000 AUC bg/cap=0.9820/1.0000 benR@.99 bg/cap=0.8455/0.9997 benR mixed/pure=0.6648/0.9230 6s
+    ctx-all10  [bal ] F1=0.9081 attR=0.8909 benR bg/cap=0.9184/1.0000 AUC bg/cap=0.9781/1.0000 benR@.99 bg/cap=0.8074/0.9990 benR mixed/pure=0.7705/0.9271 9s
+    ctx-all60  [bal ] F1=0.9402 attR=0.9764 benR bg/cap=0.9045/1.0000 AUC bg/cap=0.9905/1.0000 benR@.99 bg/cap=0.8590/1.0000 benR mixed/pure=0.5435/0.9183 9s
+    ens        [bal ] F1=0.9481 attR=0.9804 benR bg/cap=0.9164/1.0000 AUC bg/cap=0.9874/1.0000 benR@.99 bg/cap=0.8810/1.0000 benR mixed/pure=0.5927/0.9286 17s
+
+  fold BenignTraffic3: train 1,203,926 (437,880 benign, 766,046 attack), test 520,476 (266,522 background + 20,000 capture benign; 0.020 / 0.000 of them in src windows with attack flows)
+    top features src60_n=0.481, slice60_n=0.056, Fwd Packet Length Max=0.055, Fwd Packet Length Min=0.031, dst60_n=0.028, FWD Init Win Bytes=0.021, dst60_share_udp=0.013, src60_share_syn=0.012, src60_std_dur=0.011, slice60_nu_dst_ip=0.010
+    xgb-row    [none] F1=0.9232 attR=0.9599 benR bg/cap=0.8866/0.9879 AUC bg/cap=0.9737/0.9984 benR@.99 bg/cap=0.8436/0.9806 benR mixed/pure=0.5223/0.9009 8s
+    xgb-vote   [none] F1=0.9368 attR=0.9774 benR bg/cap=0.8970/0.9993 AUC bg/cap=0.9757/0.9997 benR@.99 bg/cap=0.8672/0.9947 benR mixed/pure=0.3824/0.9142 8s
+    rf-row     [none] F1=0.8876 attR=0.8737 benR bg/cap=0.8944/0.9903 AUC bg/cap=0.9425/0.9943 benR@.99 bg/cap=0.8210/0.9786 benR mixed/pure=0.7026/0.9049 45s
+    rf-vote    [none] F1=0.9016 attR=0.9022 benR bg/cap=0.8952/0.9992 AUC bg/cap=0.9639/0.9996 benR@.99 bg/cap=0.8511/0.9892 benR mixed/pure=0.5808/0.9087 45s
+    ctx-src10  [none] F1=0.9294 attR=0.9542 benR bg/cap=0.9030/1.0000 AUC bg/cap=0.9844/1.0000 benR@.99 bg/cap=0.8653/1.0000 benR mixed/pure=0.5806/0.9162 6s
+    ctx-all10  [none] F1=0.9091 attR=0.9107 benR bg/cap=0.9023/1.0000 AUC bg/cap=0.9791/1.0000 benR@.99 bg/cap=0.8268/0.9997 benR mixed/pure=0.7131/0.9129 9s
+    ctx-all60  [none] F1=0.9297 attR=0.9822 benR bg/cap=0.8787/1.0000 AUC bg/cap=0.9902/1.0000 benR@.99 bg/cap=0.8528/1.0000 benR mixed/pure=0.5310/0.8940 9s
+    ens        [none] F1=0.9400 attR=0.9875 benR bg/cap=0.8942/1.0000 AUC bg/cap=0.9868/1.0000 benR@.99 bg/cap=0.8799/1.0000 benR mixed/pure=0.5465/0.9084 17s
+    xgb-row    [sqrt] F1=0.9197 attR=0.9454 benR bg/cap=0.8929/0.9864 AUC bg/cap=0.9730/0.9982 benR@.99 bg/cap=0.8394/0.9797 benR mixed/pure=0.5448/0.9062 8s
+    xgb-vote   [sqrt] F1=0.9332 attR=0.9647 benR bg/cap=0.9011/0.9993 AUC bg/cap=0.9751/0.9997 benR@.99 bg/cap=0.8647/0.9927 benR mixed/pure=0.4082/0.9176 8s
+    rf-row     [sqrt] F1=0.8851 attR=0.8671 benR bg/cap=0.8952/0.9942 AUC bg/cap=0.9426/0.9944 benR@.99 bg/cap=0.8185/0.9780 benR mixed/pure=0.7159/0.9057 44s
+    rf-vote    [sqrt] F1=0.8988 attR=0.8956 benR bg/cap=0.8958/0.9994 AUC bg/cap=0.9638/0.9996 benR@.99 bg/cap=0.8515/0.9905 benR mixed/pure=0.5979/0.9089 44s
+    ctx-src10  [sqrt] F1=0.9238 attR=0.9359 benR bg/cap=0.9085/1.0000 AUC bg/cap=0.9835/1.0000 benR@.99 bg/cap=0.8562/1.0000 benR mixed/pure=0.6167/0.9206 6s
+    ctx-all10  [sqrt] F1=0.9091 attR=0.8996 benR bg/cap=0.9124/1.0000 AUC bg/cap=0.9789/1.0000 benR@.99 bg/cap=0.8254/0.9998 benR mixed/pure=0.7631/0.9216 9s
+    ctx-all60  [sqrt] F1=0.9389 attR=0.9804 benR bg/cap=0.8984/1.0000 AUC bg/cap=0.9913/1.0000 benR@.99 bg/cap=0.8518/1.0000 benR mixed/pure=0.5524/0.9123 9s
+    ens        [sqrt] F1=0.9460 attR=0.9821 benR bg/cap=0.9107/1.0000 AUC bg/cap=0.9868/1.0000 benR@.99 bg/cap=0.8715/1.0000 benR mixed/pure=0.5737/0.9236 17s
+    xgb-row    [bal ] F1=0.9217 attR=0.9444 benR bg/cap=0.8972/0.9940 AUC bg/cap=0.9743/0.9985 benR@.99 bg/cap=0.8440/0.9808 benR mixed/pure=0.5505/0.9107 8s
+    xgb-vote   [bal ] F1=0.9351 attR=0.9662 benR bg/cap=0.9034/0.9997 AUC bg/cap=0.9763/0.9996 benR@.99 bg/cap=0.8706/0.9959 benR mixed/pure=0.3929/0.9201 8s
+    rf-row     [bal ] F1=0.8852 attR=0.8673 benR bg/cap=0.8953/0.9946 AUC bg/cap=0.9431/0.9945 benR@.99 bg/cap=0.8185/0.9786 benR mixed/pure=0.7196/0.9057 44s
+    rf-vote    [bal ] F1=0.8972 attR=0.8916 benR bg/cap=0.8964/0.9995 AUC bg/cap=0.9639/0.9997 benR@.99 bg/cap=0.8572/0.9911 benR mixed/pure=0.6071/0.9093 44s
+    ctx-src10  [bal ] F1=0.9174 attR=0.9179 benR bg/cap=0.9121/1.0000 AUC bg/cap=0.9810/1.0000 benR@.99 bg/cap=0.8659/1.0000 benR mixed/pure=0.6705/0.9230 6s
+    ctx-all10  [bal ] F1=0.9109 attR=0.8920 benR bg/cap=0.9230/1.0000 AUC bg/cap=0.9785/1.0000 benR@.99 bg/cap=0.8056/0.9997 benR mixed/pure=0.7732/0.9314 9s
+    ctx-all60  [bal ] F1=0.9377 attR=0.9777 benR bg/cap=0.8984/1.0000 AUC bg/cap=0.9907/1.0000 benR@.99 bg/cap=0.8452/1.0000 benR mixed/pure=0.5356/0.9126 9s
+    ens        [bal ] F1=0.9505 attR=0.9810 benR bg/cap=0.9204/1.0000 AUC bg/cap=0.9871/1.0000 benR@.99 bg/cap=0.8725/1.0000 benR mixed/pure=0.5675/0.9329 17s
+
+diad_window.json in ~/ciciot2023/results/diadwin_s2  (1394s)
